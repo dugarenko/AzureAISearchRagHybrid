@@ -1,0 +1,214 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>tune</mat-icon>
+      {{ i18n.t('page.ragSettings') }}
+    </h1>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-center">
+      <mat-spinner diameter="56" />
+    </div>
+  } @else {
+
+    <div class="layout">
+      <mat-card class="selector-card">
+        <mat-card-header>
+          <mat-card-title>{{ i18n.t('ragSettings.profiles.title') }}</mat-card-title>
+          <span class="spacer"></span>
+          <button mat-icon-button color="primary" (click)="startCreating()"
+                  [matTooltip]="i18n.t('ragSettings.profiles.new')"
+                  [disabled]="isCreating()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </mat-card-header>
+
+        <mat-card-content>
+          @if (isCreating()) {
+            <div class="new-profile-form" [formGroup]="newProfileForm">
+              <mat-form-field appearance="outline" class="new-profile-input">
+                <mat-label>{{ i18n.t('ragSettings.profiles.newName') }}</mat-label>
+                <input matInput formControlName="name" (keyup.enter)="createProfile()" />
+              </mat-form-field>
+              <div class="new-profile-actions">
+                <button mat-stroked-button (click)="cancelCreating()" [disabled]="isSaving()">
+                  {{ i18n.t('common.cancel') }}
+                </button>
+                <button mat-raised-button color="primary" (click)="createProfile()" [disabled]="isSaving()">
+                  @if (isSaving()) { <mat-spinner diameter="16" /> }
+                  @else { <span>{{ i18n.t('ragSettings.profiles.create') }}</span> }
+                </button>
+              </div>
+            </div>
+          }
+
+          @if (settings().length === 0) {
+            <div class="empty-profiles">
+              <mat-icon>tune</mat-icon>
+              <span>{{ i18n.t('ragSettings.profiles.empty') }}</span>
+            </div>
+          } @else {
+            <div class="settings-list">
+              @for (s of settings(); track s.id) {
+                <div class="profile-row" [class.active]="selectedSetting()?.id === s.id">
+                  <button mat-button class="profile-btn" (click)="selectSetting(s)">
+                    @if (s.isDefault) {
+                      <mat-icon class="default-icon">star</mat-icon>
+                    } @else {
+                      <mat-icon class="default-icon inactive">star_border</mat-icon>
+                    }
+                    <span class="profile-name">{{ s.name }}</span>
+                  </button>
+                  <button mat-icon-button class="delete-btn"
+                          [disabled]="s.isDefault || isDeleting()"
+                          [matTooltip]="s.isDefault ? i18n.t('ragSettings.profiles.cannotDeleteDefault') : i18n.t('ragSettings.profiles.delete')"
+                          (click)="deleteProfile(s)">
+                    <mat-icon>delete_outline</mat-icon>
+                  </button>
+                </div>
+              }
+            </div>
+          }
+
+        </mat-card-content>
+      </mat-card>
+
+      @if (selectedSetting()) {
+        <mat-card class="form-card">
+          <mat-card-header>
+            <mat-card-title>{{ selectedSetting()?.name }}</mat-card-title>
+            @if (selectedSetting()?.isDefault) {
+              <mat-chip class="default-chip">
+                <mat-icon>star</mat-icon>
+                {{ i18n.t('common.defaultFemale') }}
+              </mat-chip>
+            }
+          </mat-card-header>
+
+          <mat-card-content>
+            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-body">
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ i18n.t('ragSettings.form.configName') }}</mat-label>
+                <input matInput formControlName="name" />
+              </mat-form-field>
+
+              <mat-divider />
+
+              <h3 class="section-title">{{ i18n.t('ragSettings.sections.chunking') }}</h3>
+
+              <div class="slider-row">
+                <label class="slider-label">
+                  {{ i18n.t('ragSettings.form.chunkSize') }}
+                  <span class="slider-value">{{ form.value.chunkSize }}</span>
+                </label>
+                <mat-slider min="100" max="4000" step="100" discrete [displayWith]="formatSliderLabel">
+                  <input matSliderThumb formControlName="chunkSize" />
+                </mat-slider>
+                <div class="slider-bounds"><span>100</span><span>4000</span></div>
+              </div>
+
+              <div class="slider-row">
+                <label class="slider-label">
+                  {{ i18n.t('ragSettings.form.chunkOverlap') }}
+                  <span class="slider-value">{{ form.value.chunkOverlap }}</span>
+                </label>
+                <mat-slider min="0" max="500" step="10" discrete [displayWith]="formatSliderLabel">
+                  <input matSliderThumb formControlName="chunkOverlap" />
+                </mat-slider>
+                <div class="slider-bounds"><span>0</span><span>500</span></div>
+              </div>
+
+              <mat-divider />
+
+              <h3 class="section-title">{{ i18n.t('ragSettings.sections.search') }}</h3>
+
+              <div class="slider-row">
+                <label class="slider-label">
+                  {{ i18n.t('ragSettings.form.topK') }}
+                  <span class="slider-value">{{ form.value.topK }}</span>
+                </label>
+                <mat-slider min="1" max="20" step="1" discrete [displayWith]="formatSliderLabel">
+                  <input matSliderThumb formControlName="topK" />
+                </mat-slider>
+                <div class="slider-bounds"><span>1</span><span>20</span></div>
+              </div>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ i18n.t('ragSettings.form.searchIndex') }}</mat-label>
+                <mat-select formControlName="searchIndexId">
+                  @for (idx of searchIndexes(); track idx.id) {
+                    <mat-option [value]="idx.id">{{ idx.name }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-divider />
+
+              <h3 class="section-title">{{ i18n.t('ragSettings.sections.model') }}</h3>
+
+              <div class="slider-row">
+                <label class="slider-label">
+                  {{ i18n.t('ragSettings.form.temperature') }}
+                  <span class="slider-value">{{ form.value.temperature }}</span>
+                </label>
+                <mat-slider min="0" max="2" step="0.1" discrete [displayWith]="formatSliderLabel">
+                  <input matSliderThumb formControlName="temperature" />
+                </mat-slider>
+                <div class="slider-bounds"><span>0</span><span>2</span></div>
+              </div>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ i18n.t('ragSettings.form.maxTokens') }}</mat-label>
+                <input matInput type="number" formControlName="maxTokens" min="1" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ i18n.t('ragSettings.form.embeddingModel') }}</mat-label>
+                <mat-select formControlName="embeddingModelId">
+                  @for (model of embeddingModels(); track model.id) {
+                    <mat-option [value]="model.id">{{ model.name }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ i18n.t('ragSettings.form.chatModel') }}</mat-label>
+                <mat-select formControlName="chatModelId">
+                  @for (model of chatModels(); track model.id) {
+                    <mat-option [value]="model.id">{{ model.name }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-divider />
+
+              <div class="toggle-row">
+                <mat-slide-toggle formControlName="isDefault" color="primary">
+                  {{ i18n.t('ragSettings.form.setDefault') }}
+                </mat-slide-toggle>
+              </div>
+
+              <div class="form-actions">
+                <button mat-raised-button color="primary" type="submit" [disabled]="isSaving()">
+                  @if (isSaving()) {
+                    <mat-spinner diameter="20" />
+                  } @else {
+                    <ng-container>
+                      <mat-icon>save</mat-icon>
+                      <span>{{ i18n.t('ragSettings.form.save') }}</span>
+                    </ng-container>
+                  }
+                </button>
+              </div>
+
+            </form>
+          </mat-card-content>
+        </mat-card>
+      }
+
+    </div>
+  }
+</div>

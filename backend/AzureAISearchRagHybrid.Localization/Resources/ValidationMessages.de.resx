@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>Das Feld '{PropertyName}' ist erforderlich.</value>
+  </data>
+  <data name="Validation_MaxLength" xml:space="preserve">
+    <value>Das Feld '{PropertyName}' darf höchstens {MaxLength} Zeichen haben.</value>
+  </data>
+  <data name="Validation_MinLength" xml:space="preserve">
+    <value>Das Feld '{PropertyName}' muss mindestens {MinLength} Zeichen haben.</value>
+  </data>
+  <data name="Validation_EmailInvalid" xml:space="preserve">
+    <value>Das Feld '{PropertyName}' muss eine gültige E-Mail-Adresse sein.</value>
+  </data>
+  <data name="Validation_InvalidRange" xml:space="preserve">
+    <value>Das Feld '{PropertyName}' muss zwischen {From} und {To} liegen.</value>
+  </data>
+  <data name="Validation_InvalidEnumValue" xml:space="preserve">
+    <value>Das Feld '{PropertyName}' enthält einen ungültigen Wert.</value>
+  </data>
+  <data name="Validation_PasswordTooShort" xml:space="preserve">
+    <value>Das Passwort muss mindestens 8 Zeichen haben.</value>
+  </data>
+  <data name="Validation_PasswordComplexity" xml:space="preserve">
+    <value>Das Passwort muss Groß- und Kleinbuchstaben sowie eine Ziffer enthalten.</value>
+  </data>
+  <data name="Validation_QuestionTooLong" xml:space="preserve">
+    <value>Die Frage darf höchstens 4000 Zeichen haben.</value>
+  </data>
+  <data name="Validation_GreaterThan" xml:space="preserve">
+    <value>Das Feld '{PropertyName}' muss größer als {ComparisonValue} sein.</value>
+  </data>
+  <data name="Validation_ChunkOverlapLessThanChunkSize" xml:space="preserve">
+    <value>ChunkOverlap muss kleiner als ChunkSize sein.</value>
+  </data>
+  <data name="Validation_InvalidLanguage" xml:space="preserve">
+    <value>Die Sprache muss eine der folgenden sein: {0}.</value>
+  </data>
+  <data name="Validation_InvalidTheme" xml:space="preserve">
+    <value>Das Design muss eines der folgenden sein: {0}.</value>
+  </data>
+  <data name="Validation_FileTooLarge" xml:space="preserve">
+    <value>Die Datei darf {0} MB nicht überschreiten.</value>
+  </data>
+  <data name="Validation_FileTypeNotSupported" xml:space="preserve">
+    <value>Dateityp '{0}' wird nicht unterstützt. Erlaubt: {1}.</value>
+  </data>
+  <data name="Validation_FileEmpty" xml:space="preserve">
+    <value>Die Datei darf nicht leer sein.</value>
+  </data>
+  <data name="Validation_InvalidDataSourceType" xml:space="preserve">
+    <value>Der Typ muss ein gültiger DataSourceType-Wert ({0}) sein.</value>
+  </data>
+</root>

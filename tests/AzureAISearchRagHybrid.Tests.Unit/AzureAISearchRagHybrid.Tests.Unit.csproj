@@ -1,0 +1,598 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="coverage\**" />
+    <Compile Remove="TestResults\**" />
+    <EmbeddedResource Remove="coverage\**" />
+    <EmbeddedResource Remove="TestResults\**" />
+    <None Remove="coverage\**" />
+    <None Remove="TestResults\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Api\ApiControllerBaseTests.Positive.cs">
+      <DependentUpon>ApiControllerBaseTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Api\ApiControllerBaseTests.Negative.cs">
+      <DependentUpon>ApiControllerBaseTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Api\CorrelationIdMiddlewareTests.Positive.cs">
+      <DependentUpon>CorrelationIdMiddlewareTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Api\CorrelationIdMiddlewareTests.Negative.cs">
+      <DependentUpon>CorrelationIdMiddlewareTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Api\ExceptionMiddlewareTests.Positive.cs">
+      <DependentUpon>ExceptionMiddlewareTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Api\ExceptionMiddlewareTests.Negative.cs">
+      <DependentUpon>ExceptionMiddlewareTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\LoginCommandValidatorTests.Positive.cs">
+      <DependentUpon>LoginCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\LoginCommandValidatorTests.Negative.cs">
+      <DependentUpon>LoginCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\CreateAiModelCommandHandlerTests.Positive.cs">
+      <DependentUpon>CreateAiModelCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\CreateAiModelCommandHandlerTests.Negative.cs">
+      <DependentUpon>CreateAiModelCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\CreateAiModelCommandValidatorTests.Positive.cs">
+      <DependentUpon>CreateAiModelCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\CreateAiModelCommandValidatorTests.Negative.cs">
+      <DependentUpon>CreateAiModelCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\DeleteAiModelCommandHandlerTests.Positive.cs">
+      <DependentUpon>DeleteAiModelCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\DeleteAiModelCommandHandlerTests.Negative.cs">
+      <DependentUpon>DeleteAiModelCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\GetAiModelsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetAiModelsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\GetAiModelsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetAiModelsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\GetAllAiModelsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetAllAiModelsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\GetAllAiModelsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetAllAiModelsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\UpdateAiModelCommandHandlerTests.Positive.cs">
+      <DependentUpon>UpdateAiModelCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\UpdateAiModelCommandHandlerTests.Negative.cs">
+      <DependentUpon>UpdateAiModelCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\UpdateAiModelCommandValidatorTests.Positive.cs">
+      <DependentUpon>UpdateAiModelCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\AiModels\UpdateAiModelCommandValidatorTests.Negative.cs">
+      <DependentUpon>UpdateAiModelCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\CreateDataSourceCommandHandlerTests.Positive.cs">
+      <DependentUpon>CreateDataSourceCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\CreateDataSourceCommandHandlerTests.Negative.cs">
+      <DependentUpon>CreateDataSourceCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\CreateDataSourceCommandValidatorTests.Positive.cs">
+      <DependentUpon>CreateDataSourceCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\CreateDataSourceCommandValidatorTests.Negative.cs">
+      <DependentUpon>CreateDataSourceCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\DeleteDataSourceCommandHandlerTests.Positive.cs">
+      <DependentUpon>DeleteDataSourceCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\DeleteDataSourceCommandHandlerTests.Negative.cs">
+      <DependentUpon>DeleteDataSourceCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\GetDataSourceByIdQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetDataSourceByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\GetDataSourceByIdQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetDataSourceByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\GetDataSourcesQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetDataSourcesQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\GetDataSourcesQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetDataSourcesQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\UpdateDataSourceCommandHandlerTests.Positive.cs">
+      <DependentUpon>UpdateDataSourceCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSources\UpdateDataSourceCommandHandlerTests.Negative.cs">
+      <DependentUpon>UpdateDataSourceCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\CreatePromptTemplateCommandHandlerTests.Positive.cs">
+      <DependentUpon>CreatePromptTemplateCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\CreatePromptTemplateCommandHandlerTests.Negative.cs">
+      <DependentUpon>CreatePromptTemplateCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\CreatePromptTemplateCommandValidatorTests.Positive.cs">
+      <DependentUpon>CreatePromptTemplateCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\CreatePromptTemplateCommandValidatorTests.Negative.cs">
+      <DependentUpon>CreatePromptTemplateCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\DeletePromptTemplateCommandHandlerTests.Positive.cs">
+      <DependentUpon>DeletePromptTemplateCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\DeletePromptTemplateCommandHandlerTests.Negative.cs">
+      <DependentUpon>DeletePromptTemplateCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\GetPromptTemplateByIdQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetPromptTemplateByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\GetPromptTemplateByIdQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetPromptTemplateByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\GetPromptTemplatesQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetPromptTemplatesQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\GetPromptTemplatesQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetPromptTemplatesQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\UpdatePromptTemplateCommandHandlerTests.Positive.cs">
+      <DependentUpon>UpdatePromptTemplateCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\UpdatePromptTemplateCommandHandlerTests.Negative.cs">
+      <DependentUpon>UpdatePromptTemplateCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\UpdatePromptTemplateCommandValidatorTests.Positive.cs">
+      <DependentUpon>UpdatePromptTemplateCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\PromptTemplates\UpdatePromptTemplateCommandValidatorTests.Negative.cs">
+      <DependentUpon>UpdatePromptTemplateCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ApplicationSettings\GetApplicationSettingsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetApplicationSettingsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ApplicationSettings\GetApplicationSettingsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetApplicationSettingsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ApplicationSettings\UpdateApplicationSettingCommandHandlerTests.Positive.cs">
+      <DependentUpon>UpdateApplicationSettingCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ApplicationSettings\UpdateApplicationSettingCommandHandlerTests.Negative.cs">
+      <DependentUpon>UpdateApplicationSettingCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ApplicationSettings\UpdateApplicationSettingCommandValidatorTests.Positive.cs">
+      <DependentUpon>UpdateApplicationSettingCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ApplicationSettings\UpdateApplicationSettingCommandValidatorTests.Negative.cs">
+      <DependentUpon>UpdateApplicationSettingCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DataSourceTypes\GetDataSourceTypesQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetDataSourceTypesQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Diagnostics\GetDiagnosticsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetDiagnosticsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Diagnostics\GetDiagnosticsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetDiagnosticsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\ApproveDocumentCommandHandlerTests.Positive.cs">
+      <DependentUpon>ApproveDocumentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\ApproveDocumentCommandHandlerTests.Negative.cs">
+      <DependentUpon>ApproveDocumentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\GetReviewDetailQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetReviewDetailQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\GetReviewDetailQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetReviewDetailQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\GetReviewQueueQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetReviewQueueQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\GetReviewQueueQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetReviewQueueQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\RejectDocumentCommandHandlerTests.Positive.cs">
+      <DependentUpon>RejectDocumentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\RejectDocumentCommandHandlerTests.Negative.cs">
+      <DependentUpon>RejectDocumentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\RejectDocumentCommandValidatorTests.Positive.cs">
+      <DependentUpon>RejectDocumentCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\DocumentReviews\RejectDocumentCommandValidatorTests.Negative.cs">
+      <DependentUpon>RejectDocumentCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\CancelImportJobCommandHandlerTests.Positive.cs">
+      <DependentUpon>CancelImportJobCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\CancelImportJobCommandHandlerTests.Negative.cs">
+      <DependentUpon>CancelImportJobCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\GetImportJobByIdQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetImportJobByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\GetImportJobByIdQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetImportJobByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\GetImportJobsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetImportJobsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\GetImportJobsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetImportJobsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\StartImportJobCommandHandlerTests.Positive.cs">
+      <DependentUpon>StartImportJobCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\ImportJobs\StartImportJobCommandHandlerTests.Negative.cs">
+      <DependentUpon>StartImportJobCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SecurityIncidents\GetSecurityIncidentsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetSecurityIncidentsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SecurityIncidents\AcknowledgeIncidentCommandHandlerTests.Positive.cs">
+      <DependentUpon>AcknowledgeIncidentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SecurityIncidents\AcknowledgeIncidentCommandHandlerTests.Negative.cs">
+      <DependentUpon>AcknowledgeIncidentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SecurityIncidents\ResolveIncidentCommandHandlerTests.Positive.cs">
+      <DependentUpon>ResolveIncidentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SecurityIncidents\ResolveIncidentCommandHandlerTests.Negative.cs">
+      <DependentUpon>ResolveIncidentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\CreateSearchIndexCommandHandlerTests.Positive.cs">
+      <DependentUpon>CreateSearchIndexCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\CreateSearchIndexCommandHandlerTests.Negative.cs">
+      <DependentUpon>CreateSearchIndexCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\CreateSearchIndexCommandValidatorTests.Positive.cs">
+      <DependentUpon>CreateSearchIndexCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\CreateSearchIndexCommandValidatorTests.Negative.cs">
+      <DependentUpon>CreateSearchIndexCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\DeleteSearchIndexCommandHandlerTests.Positive.cs">
+      <DependentUpon>DeleteSearchIndexCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\DeleteSearchIndexCommandHandlerTests.Negative.cs">
+      <DependentUpon>DeleteSearchIndexCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\GetSearchIndexByIdQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetSearchIndexByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\GetSearchIndexByIdQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetSearchIndexByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\GetSearchIndexesQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetSearchIndexesQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\GetSearchIndexesQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetSearchIndexesQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\UpdateSearchIndexCommandHandlerTests.Positive.cs">
+      <DependentUpon>UpdateSearchIndexCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\UpdateSearchIndexCommandHandlerTests.Negative.cs">
+      <DependentUpon>UpdateSearchIndexCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\UpdateSearchIndexCommandValidatorTests.Positive.cs">
+      <DependentUpon>UpdateSearchIndexCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\SearchIndexes\UpdateSearchIndexCommandValidatorTests.Negative.cs">
+      <DependentUpon>UpdateSearchIndexCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\CreateRagSettingsCommandHandlerTests.Positive.cs">
+      <DependentUpon>CreateRagSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\CreateRagSettingsCommandHandlerTests.Negative.cs">
+      <DependentUpon>CreateRagSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\CreateRagSettingsCommandValidatorTests.Positive.cs">
+      <DependentUpon>CreateRagSettingsCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\CreateRagSettingsCommandValidatorTests.Negative.cs">
+      <DependentUpon>CreateRagSettingsCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\DeleteRagSettingsCommandHandlerTests.Positive.cs">
+      <DependentUpon>DeleteRagSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\DeleteRagSettingsCommandHandlerTests.Negative.cs">
+      <DependentUpon>DeleteRagSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\GetRagSettingByIdQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetRagSettingByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\GetRagSettingByIdQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetRagSettingByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\GetRagSettingsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetRagSettingsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\GetRagSettingsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetRagSettingsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\UpdateRagSettingsCommandHandlerTests.Positive.cs">
+      <DependentUpon>UpdateRagSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\RagSettings\UpdateRagSettingsCommandHandlerTests.Negative.cs">
+      <DependentUpon>UpdateRagSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Users\BlockUserCommandHandlerTests.Positive.cs">
+      <DependentUpon>BlockUserCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Users\BlockUserCommandHandlerTests.Negative.cs">
+      <DependentUpon>BlockUserCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Users\GetUsersQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetUsersQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Users\GetUsersQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetUsersQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Users\UnblockUserCommandHandlerTests.Positive.cs">
+      <DependentUpon>UnblockUserCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\Users\UnblockUserCommandHandlerTests.Negative.cs">
+      <DependentUpon>UnblockUserCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\UpdateRagSettingsValidatorTests.Positive.cs">
+      <DependentUpon>UpdateRagSettingsValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Admin\UpdateRagSettingsValidatorTests.Negative.cs">
+      <DependentUpon>UpdateRagSettingsValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ActivateAccountCommandHandlerTests.Positive.cs">
+      <DependentUpon>ActivateAccountCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ActivateAccountCommandHandlerTests.Negative.cs">
+      <DependentUpon>ActivateAccountCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ActivateAccountCommandValidatorTests.Positive.cs">
+      <DependentUpon>ActivateAccountCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ActivateAccountCommandValidatorTests.Negative.cs">
+      <DependentUpon>ActivateAccountCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ChangePasswordCommandHandlerTests.Positive.cs">
+      <DependentUpon>ChangePasswordCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ChangePasswordCommandHandlerTests.Negative.cs">
+      <DependentUpon>ChangePasswordCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ChangePasswordCommandValidatorTests.Positive.cs">
+      <DependentUpon>ChangePasswordCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\ChangePasswordCommandValidatorTests.Negative.cs">
+      <DependentUpon>ChangePasswordCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\LoginCommandHandlerTests.Positive.cs">
+      <DependentUpon>LoginCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\LoginCommandHandlerTests.Negative.cs">
+      <DependentUpon>LoginCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\RefreshCommandHandlerTests.Positive.cs">
+      <DependentUpon>RefreshCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\RefreshCommandHandlerTests.Negative.cs">
+      <DependentUpon>RefreshCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\RegisterCommandHandlerTests.Positive.cs">
+      <DependentUpon>RegisterCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\RegisterCommandHandlerTests.Negative.cs">
+      <DependentUpon>RegisterCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\RegisterCommandValidatorTests.Positive.cs">
+      <DependentUpon>RegisterCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Auth\RegisterCommandValidatorTests.Negative.cs">
+      <DependentUpon>RegisterCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Chat\SendMessageCommandHandlerTests.Positive.cs">
+      <DependentUpon>SendMessageCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Chat\SendMessageCommandHandlerTests.Negative.cs">
+      <DependentUpon>SendMessageCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Chat\SendMessageCommandValidatorTests.Positive.cs">
+      <DependentUpon>SendMessageCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Chat\SendMessageCommandValidatorTests.Negative.cs">
+      <DependentUpon>SendMessageCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Common\LoggingBehaviorTests.Positive.cs">
+      <DependentUpon>LoggingBehaviorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Common\PerformanceBehaviorTests.Positive.cs">
+      <DependentUpon>PerformanceBehaviorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Common\ValidationBehaviorTests.Positive.cs">
+      <DependentUpon>ValidationBehaviorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Common\ValidationBehaviorTests.Negative.cs">
+      <DependentUpon>ValidationBehaviorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\CreateConversationCommandHandlerTests.Positive.cs">
+      <DependentUpon>CreateConversationCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\CreateConversationCommandHandlerTests.Negative.cs">
+      <DependentUpon>CreateConversationCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\DeleteConversationCommandHandlerTests.Positive.cs">
+      <DependentUpon>DeleteConversationCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\DeleteConversationCommandHandlerTests.Negative.cs">
+      <DependentUpon>DeleteConversationCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\GetConversationByIdQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetConversationByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\GetConversationByIdQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetConversationByIdQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\GetConversationsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetConversationsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\GetConversationsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetConversationsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\RenameConversationCommandHandlerTests.Positive.cs">
+      <DependentUpon>RenameConversationCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Conversations\RenameConversationCommandHandlerTests.Negative.cs">
+      <DependentUpon>RenameConversationCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Documents\GetMyDocumentsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetMyDocumentsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Documents\GetMyDocumentsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetMyDocumentsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Documents\UploadDocumentCommandHandlerTests.Positive.cs">
+      <DependentUpon>UploadDocumentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Documents\UploadDocumentCommandHandlerTests.Negative.cs">
+      <DependentUpon>UploadDocumentCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Documents\UploadDocumentCommandValidatorTests.Positive.cs">
+      <DependentUpon>UploadDocumentCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\Documents\UploadDocumentCommandValidatorTests.Negative.cs">
+      <DependentUpon>UploadDocumentCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\UserSettings\GetUserSettingsQueryHandlerTests.Positive.cs">
+      <DependentUpon>GetUserSettingsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\UserSettings\GetUserSettingsQueryHandlerTests.Negative.cs">
+      <DependentUpon>GetUserSettingsQueryHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\UserSettings\UpdateUserSettingsCommandHandlerTests.Positive.cs">
+      <DependentUpon>UpdateUserSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\UserSettings\UpdateUserSettingsCommandHandlerTests.Negative.cs">
+      <DependentUpon>UpdateUserSettingsCommandHandlerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\UserSettings\UpdateUserSettingsCommandValidatorTests.Positive.cs">
+      <DependentUpon>UpdateUserSettingsCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Application\UserSettings\UpdateUserSettingsCommandValidatorTests.Negative.cs">
+      <DependentUpon>UpdateUserSettingsCommandValidatorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Common\PagedResultTests.Positive.cs">
+      <DependentUpon>PagedResultTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Common\PagedResultTests.Negative.cs">
+      <DependentUpon>PagedResultTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Common\ResultTests.Positive.cs">
+      <DependentUpon>ResultTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Common\ValidationErrorTests.Positive.cs">
+      <DependentUpon>ValidationErrorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Common\ValidationErrorTests.Negative.cs">
+      <DependentUpon>ValidationErrorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\ResourceKeyCoverageTests.Positive.cs">
+      <DependentUpon>ResourceKeyCoverageTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\StaticLocalizerTests.Positive.cs">
+      <DependentUpon>StaticLocalizerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\StaticLocalizerTests.Negative.cs">
+      <DependentUpon>StaticLocalizerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Import\DocumentChunkerTests.Positive.cs">
+      <DependentUpon>DocumentChunkerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Import\DocumentChunkerTests.Negative.cs">
+      <DependentUpon>DocumentChunkerTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Import\ImporterFactoryTests.Positive.cs">
+      <DependentUpon>ImporterFactoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Import\ImporterFactoryTests.Negative.cs">
+      <DependentUpon>ImporterFactoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\OpenAI\RagPromptBuilderTests.Positive.cs">
+      <DependentUpon>RagPromptBuilderTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\OpenAI\RagPromptBuilderTests.Negative.cs">
+      <DependentUpon>RagPromptBuilderTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Rag\RagOrchestratorTests.Positive.cs">
+      <DependentUpon>RagOrchestratorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Rag\RagOrchestratorTests.Negative.cs">
+      <DependentUpon>RagOrchestratorTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Search\SearchIndexSchemaBuilderTests.Positive.cs">
+      <DependentUpon>SearchIndexSchemaBuilderTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Search\SearchIndexSchemaBuilderTests.Negative.cs">
+      <DependentUpon>SearchIndexSchemaBuilderTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Security\CurrentUserServiceTests.Positive.cs">
+      <DependentUpon>CurrentUserServiceTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Security\CurrentUserServiceTests.Negative.cs">
+      <DependentUpon>CurrentUserServiceTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Security\JwtTokenServiceTests.Positive.cs">
+      <DependentUpon>JwtTokenServiceTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Security\JwtTokenServiceTests.Negative.cs">
+      <DependentUpon>JwtTokenServiceTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Security\PasswordHasherTests.Positive.cs">
+      <DependentUpon>PasswordHasherTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Security\PasswordHasherTests.Negative.cs">
+      <DependentUpon>PasswordHasherTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Localization\LogLocalizationServiceTests.Positive.cs">
+      <DependentUpon>LogLocalizationServiceTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Infrastructure\Localization\LogLocalizationServiceTests.Negative.cs">
+      <DependentUpon>LogLocalizationServiceTests.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.4.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="FluentAssertions" Version="7.0.0" />
+    <PackageReference Include="FluentValidation" Version="12.1.1" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Api\AzureAISearchRagHybrid.Api.csproj" />
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Application\AzureAISearchRagHybrid.Application.csproj" />
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Infrastructure\AzureAISearchRagHybrid.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Core\AzureAISearchRagHybrid.Core.csproj" />
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Localization\AzureAISearchRagHybrid.Localization.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,120 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="coverage\**" />
+    <Compile Remove="TestResults\**" />
+    <EmbeddedResource Remove="coverage\**" />
+    <EmbeddedResource Remove="TestResults\**" />
+    <None Remove="coverage\**" />
+    <None Remove="TestResults\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Repositories\AiModelsRepositoryTests.Positive.cs">
+      <DependentUpon>AiModelsRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\AiModelsRepositoryTests.Negative.cs">
+      <DependentUpon>AiModelsRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\ApplicationSettingRepositoryTests.Positive.cs">
+      <DependentUpon>ApplicationSettingRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\ApplicationSettingRepositoryTests.Negative.cs">
+      <DependentUpon>ApplicationSettingRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\ConversationRepositoryTests.Positive.cs">
+      <DependentUpon>ConversationRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\ConversationRepositoryTests.Negative.cs">
+      <DependentUpon>ConversationRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\DataSourceRepositoryTests.Positive.cs">
+      <DependentUpon>DataSourceRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\DataSourceRepositoryTests.Negative.cs">
+      <DependentUpon>DataSourceRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\DataSourceTypeRepositoryTests.Positive.cs">
+      <DependentUpon>DataSourceTypeRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\DataSourceTypeRepositoryTests.Negative.cs">
+      <DependentUpon>DataSourceTypeRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\DocumentUploadRepositoryTests.Positive.cs">
+      <DependentUpon>DocumentUploadRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\DocumentUploadRepositoryTests.Negative.cs">
+      <DependentUpon>DocumentUploadRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\ImportJobRepositoryTests.Positive.cs">
+      <DependentUpon>ImportJobRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\ImportJobRepositoryTests.Negative.cs">
+      <DependentUpon>ImportJobRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\PromptTemplateRepositoryTests.Positive.cs">
+      <DependentUpon>PromptTemplateRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\PromptTemplateRepositoryTests.Negative.cs">
+      <DependentUpon>PromptTemplateRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\RagSettingsRepositoryTests.Positive.cs">
+      <DependentUpon>RagSettingsRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\RagSettingsRepositoryTests.Negative.cs">
+      <DependentUpon>RagSettingsRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\SearchIndexRepositoryTests.Positive.cs">
+      <DependentUpon>SearchIndexRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\SearchIndexRepositoryTests.Negative.cs">
+      <DependentUpon>SearchIndexRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\SourceDocumentRepositoryTests.Positive.cs">
+      <DependentUpon>SourceDocumentRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\SourceDocumentRepositoryTests.Negative.cs">
+      <DependentUpon>SourceDocumentRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\UserRepositoryTests.Positive.cs">
+      <DependentUpon>UserRepositoryTests.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Repositories\UserRepositoryTests.Negative.cs">
+      <DependentUpon>UserRepositoryTests.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.4.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="FluentAssertions" Version="7.0.0" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Testcontainers.MsSql" Version="3.10.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.14" />
+    <PackageReference Include="Microsoft.SqlServer.DacFx" Version="170.3.93" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Infrastructure\AzureAISearchRagHybrid.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Core\AzureAISearchRagHybrid.Core.csproj" />
+    <ProjectReference Include="..\..\backend\AzureAISearchRagHybrid.Localization\AzureAISearchRagHybrid.Localization.csproj" />
+  </ItemGroup>
+
+  <!--
+    Osadza ścieżkę do katalogu Scripts/Versions projektu bazodanowego w assembly.
+    DatabaseFixture odczytuje ją w runtime przez AssemblyMetadataAttribute.
+  -->
+  <ItemGroup>
+    <AssemblyMetadata Include="DbScriptsVersionsPath"
+                      Value="$(MSBuildThisFileDirectory)..\..\database\AzureAISearchRagHybrid.DB\Scripts\Versions" />
+  </ItemGroup>
+</Project>

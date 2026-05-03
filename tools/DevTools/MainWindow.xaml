@@ -1,0 +1,269 @@
+<Window
+	x:Class="DevTools.MainWindow"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="DevTools"
+	Width="750"
+	Height="650"
+	MinWidth="750"
+	MinHeight="650"
+	Background="#F8FAFC"
+	FontFamily="Segoe UI"
+	ResizeMode="CanResizeWithGrip"
+	WindowStartupLocation="CenterScreen">
+
+	<Window.Resources>
+		<BooleanToVisibilityConverter x:Key="BoolToVis" />
+	</Window.Resources>
+
+	<Grid Margin="24,20,24,24">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="20" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="16" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+
+		<!--  Nagłówek  -->
+		<StackPanel Grid.Row="0">
+			<TextBlock
+				FontSize="20"
+				FontWeight="Bold"
+				Foreground="{StaticResource TextPrimaryBrush}"
+				Text="DevTools" />
+			<TextBlock
+				Margin="0,2,0,0"
+				FontSize="12"
+				Foreground="{StaticResource TextSecondaryBrush}"
+				Text="Narzędzia deweloperskie — generowanie sekretów i hashy" />
+		</StackPanel>
+
+		<Separator
+			Grid.Row="1"
+			VerticalAlignment="Center"
+			Style="{StaticResource Divider}" />
+
+		<!--  Sekcja: JWT Secret  -->
+		<Border
+			Grid.Row="2"
+			Padding="20"
+			Background="White"
+			BorderBrush="{StaticResource BorderBrush}"
+			BorderThickness="1"
+			CornerRadius="10">
+			<StackPanel>
+
+				<StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+					<Border
+						Margin="0,0,10,0"
+						Padding="8,4"
+						Background="#EFF6FF"
+						CornerRadius="6">
+						<TextBlock
+							VerticalAlignment="Center"
+							FontSize="16"
+							Text="🔑" />
+					</Border>
+					<StackPanel VerticalAlignment="Center">
+						<TextBlock
+							FontSize="15"
+							FontWeight="SemiBold"
+							Foreground="{StaticResource TextPrimaryBrush}"
+							Text="JWT Secret" />
+						<TextBlock
+							FontSize="11"
+							Foreground="{StaticResource TextSecondaryBrush}"
+							Text="Authentication:Jwt:Secret — klucz HMAC-SHA256 (512-bit)" />
+					</StackPanel>
+				</StackPanel>
+
+				<!--  Wynik  -->
+				<TextBox
+					x:Name="JwtSecretBox"
+					Height="54"
+					Margin="0,0,0,10"
+					Foreground="{StaticResource TextSecondaryBrush}"
+					Style="{StaticResource ResultBox}"
+					Text="Naciśnij przycisk, aby wygenerować klucz..."
+					VerticalScrollBarVisibility="Auto" />
+
+				<!--  Przyciski  -->
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="8" />
+						<ColumnDefinition Width="Auto" />
+					</Grid.ColumnDefinitions>
+
+					<Button
+						x:Name="GenerateJwtBtn"
+						Grid.Column="0"
+						Click="GenerateJwt_Click"
+						Content="Generuj nowy klucz"
+						Style="{StaticResource PrimaryButton}" />
+
+					<Button
+						x:Name="CopyJwtBtn"
+						Grid.Column="2"
+						Click="CopyJwt_Click"
+						Content="Kopiuj"
+						IsEnabled="False"
+						Style="{StaticResource CopyButton}" />
+				</Grid>
+
+				<!--  Status JWT  -->
+				<TextBlock
+					x:Name="JwtStatusText"
+					Margin="0,8,0,0"
+					FontSize="11"
+					Visibility="Hidden" />
+
+			</StackPanel>
+		</Border>
+
+		<!--  Sekcja: BCrypt Hash  -->
+		<Border
+			Grid.Row="4"
+			Padding="20"
+			Background="White"
+			BorderBrush="{StaticResource BorderBrush}"
+			BorderThickness="1"
+			CornerRadius="10">
+			<StackPanel>
+
+				<StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+					<Border
+						Margin="0,0,10,0"
+						Padding="8,4"
+						Background="#F0FDF4"
+						CornerRadius="6">
+						<TextBlock
+							VerticalAlignment="Center"
+							FontSize="16"
+							Text="🔒" />
+					</Border>
+					<StackPanel VerticalAlignment="Center">
+						<TextBlock
+							FontSize="15"
+							FontWeight="SemiBold"
+							Foreground="{StaticResource TextPrimaryBrush}"
+							Text="BCrypt Password Hash" />
+						<TextBlock
+							FontSize="11"
+							Foreground="{StaticResource TextSecondaryBrush}"
+							Text="PasswordHash — algorytm BCrypt, work factor 12" />
+					</StackPanel>
+				</StackPanel>
+
+				<!--  Input hasła  -->
+				<Grid Margin="0,0,0,10">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="8" />
+						<ColumnDefinition Width="Auto" />
+					</Grid.ColumnDefinitions>
+
+					<PasswordBox
+						x:Name="PasswordInput"
+						Grid.Column="0"
+						KeyDown="PasswordInput_KeyDown"
+						PasswordChar="●"
+						Style="{StaticResource InputPassword}" />
+
+					<ToggleButton
+						x:Name="ShowPasswordToggle"
+						Grid.Column="2"
+						Padding="10,8"
+						Checked="ShowPassword_Checked"
+						Cursor="Hand"
+						ToolTip="Pokaż/ukryj hasło"
+						Unchecked="ShowPassword_Unchecked">
+						<ToggleButton.Style>
+							<Style TargetType="ToggleButton">
+								<Setter Property="Template">
+									<Setter.Value>
+										<ControlTemplate TargetType="ToggleButton">
+											<Border
+												x:Name="border"
+												Padding="{TemplateBinding Padding}"
+												Background="White"
+												BorderBrush="{StaticResource BorderBrush}"
+												BorderThickness="1"
+												CornerRadius="6">
+												<ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+											</Border>
+											<ControlTemplate.Triggers>
+												<Trigger Property="IsMouseOver" Value="True">
+													<Setter TargetName="border" Property="Background" Value="#F1F5F9" />
+												</Trigger>
+												<Trigger Property="IsChecked" Value="True">
+													<Setter TargetName="border" Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+												</Trigger>
+											</ControlTemplate.Triggers>
+										</ControlTemplate>
+									</Setter.Value>
+								</Setter>
+							</Style>
+						</ToggleButton.Style>
+						<TextBlock
+							x:Name="ShowPasswordIcon"
+							FontSize="14"
+							Text="👁" />
+					</ToggleButton>
+				</Grid>
+
+				<!--  Pole widocznego hasła (gdy toggle włączony)  -->
+				<TextBox
+					x:Name="PasswordVisibleInput"
+					Margin="0,0,0,10"
+					KeyDown="PasswordInput_KeyDown"
+					Style="{StaticResource InputBox}"
+					Visibility="Collapsed" />
+
+				<!--  Wynik hasha  -->
+				<TextBox
+					x:Name="HashResultBox"
+					Height="54"
+					Margin="0,0,0,10"
+					Foreground="{StaticResource TextSecondaryBrush}"
+					Style="{StaticResource ResultBox}"
+					Text="Wpisz hasło i naciśnij przycisk, aby wygenerować hash..."
+					VerticalScrollBarVisibility="Auto" />
+
+				<!--  Przyciski  -->
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" />
+						<ColumnDefinition Width="8" />
+						<ColumnDefinition Width="Auto" />
+					</Grid.ColumnDefinitions>
+
+					<Button
+						x:Name="GenerateHashBtn"
+						Grid.Column="0"
+						Click="GenerateHash_Click"
+						Content="Generuj hash"
+						Style="{StaticResource PrimaryButton}" />
+
+					<Button
+						x:Name="CopyHashBtn"
+						Grid.Column="2"
+						Click="CopyHash_Click"
+						Content="Kopiuj"
+						IsEnabled="False"
+						Style="{StaticResource CopyButton}" />
+				</Grid>
+
+				<!--  Status Hash  -->
+				<TextBlock
+					x:Name="HashStatusText"
+					Margin="0,8,0,0"
+					FontSize="11"
+					Visibility="Hidden" />
+
+			</StackPanel>
+		</Border>
+
+	</Grid>
+</Window>

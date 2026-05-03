@@ -1,0 +1,9 @@
+﻿### Kroki — aktualizacja encji (z katalogu głównego repozytorium)
+
+# 1. Scaffold — nadpisuje encje w AzureAISearchRagHybrid.Core/Entities/ oraz AzureAISearchRagHybrid.Infrastructure.AppDbContext.cs.
+     Polecenie należy uruchomić w konsoli Visual Studio "Package Manager Console"
+     (Tools > NuGet Package Manager > Package Manager Console) z ustawionym projektem
+     domyślnym na AzureAISearchRagHybrid.Infrastructure.
+
+     Polecenie:
+     dotnet ef dbcontext scaffold "Server=.\SQL2025;Database=AzureAISearchRagHybrid;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer --project backend/AzureAISearchRagHybrid.Infrastructure --output-dir ../AzureAISearchRagHybrid.Core/Entities --namespace AzureAISearchRagHybrid.Core.Entities --context AppDbContext --context-dir . --context-namespace AzureAISearchRagHybrid.Infrastructure --data-annotations --no-onconfiguring --force

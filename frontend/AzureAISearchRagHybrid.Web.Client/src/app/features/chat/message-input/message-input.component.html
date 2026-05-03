@@ -1,0 +1,28 @@
+<div class="input-container">
+  <mat-form-field appearance="outline" class="input-field">
+    <textarea
+      matInput
+      [formControl]="messageControl"
+      [placeholder]="i18n.t('chat.input.placeholder')"
+      rows="1"
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="1"
+      cdkAutosizeMaxRows="5"
+      (keydown)="onKeyDown($event)"
+      [maxlength]="maxLength"
+      [attr.aria-label]="i18n.t('chat.input.aria')">
+    </textarea>
+    <mat-hint align="end">{{ charCount() }}/{{ maxLength }}</mat-hint>
+  </mat-form-field>
+
+  <button
+    mat-fab
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="messageControl.disabled || !messageControl.value?.trim()"
+    [matTooltip]="i18n.t('chat.input.send')"
+    [attr.aria-label]="i18n.t('chat.input.sendAria')"
+    class="send-btn">
+    <mat-icon>arrow_upward</mat-icon>
+  </button>
+</div>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet test *)",
+      "Bash(npx ng *)",
+      "Bash(netstat -ano)",
+      "PowerShell(netsh int ipv4 show excludedportrange protocol=tcp)"
+    ]
+  }
+}

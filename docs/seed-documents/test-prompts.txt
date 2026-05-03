@@ -1,0 +1,382 @@
+========================================================================
+PROMPTY TESTOWE — AzureAISearchRagHybrid (RAG Chat)
+========================================================================
+Dokumenty w indeksie:
+  DOC-001  Standardy kodu C#
+  DOC-002  Onboarding dewelopera
+  DOC-003  CI/CD Azure DevOps
+  DOC-004  Polityka bezpieczeństwa
+  DOC-005  Architektura mikroserwisów (ADR-001)
+  DOC-006  Troubleshooting SQL Server
+  DOC-007  REST API konwencje
+  DOC-008  Procedura wdrożenia na produkcję
+------------------------------------------------------------------------
+
+
+========================================================================
+GRUPA 1 — PROSTE WYSZUKIWANIE FAKTU (jeden dokument)
+========================================================================
+Cel: weryfikacja że retrieval działa i model zwraca konkretną informację
+z jednego fragmentu bez potrzeby łączenia wiedzy.
+------------------------------------------------------------------------
+
+PROMPT 1.1
+----------
+Jakie jest minimalne wymagane pokrycie testami jednostkowymi podczas
+code review?
+
+Źródło: DOC-001 (Standardy kodu C#)
+
+Spodziewany wynik:
+  Model powinien podać konkretną liczbę: 80% pokrycia kodu.
+  Odpowiedź powinna zawierać kontekst (code review, testy jednostkowe).
+  Nie powinien wymieniać żadnych wartości spoza dokumentu.
+
+------------------------------------------------------------------------
+
+PROMPT 1.2
+----------
+Jakie są wymagania dotyczące hasła w firmie? Ile znaków minimum
+i jak często trzeba je zmieniać?
+
+Źródło: DOC-004 (Polityka bezpieczeństwa)
+
+Spodziewany wynik:
+  Model powinien podać:
+  - minimum 14 znaków
+  - wymagane: duże/małe litery, cyfry, znaki specjalne
+  - zmiana co 90 dni
+  - zakaz powtarzania ostatnich 12 haseł
+  Odpowiedź powinna być zwięzła i dokładna — bez domyślania się wartości.
+
+------------------------------------------------------------------------
+
+PROMPT 1.3
+----------
+W jakich godzinach można przeprowadzać wdrożenia na produkcję
+i których dni tygodnia należy unikać?
+
+Źródło: DOC-008 (Procedura wdrożenia na produkcję)
+
+Spodziewany wynik:
+  Model powinien podać:
+  - godziny: 9:00-15:00, tylko dni robocze
+  - nigdy w piątek
+  - nie przed dniami wolnymi i świętami
+  - wyjątek: hotfix za zgodą CTO
+  Odpowiedź nie powinna zawierać innych szczegółów procedury (checklist,
+  kroki deploymentu) — chyba że użytkownik o nie poprosi.
+
+------------------------------------------------------------------------
+
+PROMPT 1.4
+----------
+Jaki kod HTTP powinien zwrócić endpoint który tworzy nowy zasób?
+
+Źródło: DOC-007 (REST API konwencje)
+
+Spodziewany wynik:
+  Model powinien podać: 201 Created
+  Opcjonalnie może dodać: nagłówek Location powinien wskazywać
+  na nowo utworzony zasób.
+  Nie powinien mylnie podawać 200 OK ani 204 No Content.
+
+
+========================================================================
+GRUPA 2 — ŁĄCZENIE INFORMACJI Z KILKU DOKUMENTÓW
+========================================================================
+Cel: weryfikacja że model potrafi syntetyzować wiedzę z wielu fragmentów
+zwróconych przez wyszukiwanie hybrydowe.
+------------------------------------------------------------------------
+
+PROMPT 2.1
+----------
+Nowy deweloper dołączył do zespołu. Jakie oprogramowanie musi
+zainstalować i do jakich systemów potrzebuje dostępu, żeby móc pracować
+z pipeline CI/CD?
+
+Źródła: DOC-002 (Onboarding) + DOC-003 (CI/CD)
+
+Spodziewany wynik:
+  Model powinien połączyć informacje z obu dokumentów:
+  Oprogramowanie (z DOC-002):
+    - Visual Studio 2022 lub JetBrains Rider
+    - .NET SDK 9.0, Node.js 22 LTS
+    - Git, Docker Desktop, Azure CLI
+  Dostępy (z DOC-002 + DOC-003):
+    - Azure DevOps (repozytoria, pipeline, backlog)
+    - Azure Portal (Dev i Test)
+    - VPN
+  Odpowiedź nie powinna pomijać żadnego z tych obszarów.
+  Ocena jakości: czy model sam połączył wiadomości bez bycia o to
+  wprost proszonym.
+
+------------------------------------------------------------------------
+
+PROMPT 2.2
+----------
+Jak są chronione sekrety i hasła w procesie CI/CD?
+Gdzie są przechowywane i kto ma do nich dostęp?
+
+Źródła: DOC-003 (CI/CD) + DOC-004 (Polityka bezpieczeństwa)
+
+Spodziewany wynik:
+  Z DOC-003: sekrety przechowywane w Azure Key Vault,
+  dostępne przez zmienne pipeline.
+  Z DOC-004: zasada najmniejszych uprawnień (IAM), przegląd
+  dostępu co kwartał, obowiązkowy menedżer haseł (LastPass Enterprise).
+  Odpowiedź powinna jasno rozróżniać techniczny mechanizm ochrony
+  (Key Vault) od polityki zarządzania dostępem.
+
+------------------------------------------------------------------------
+
+PROMPT 2.3
+----------
+Projektujemy nowe REST API w C#. Jakie konwencje nazewnictwa
+i standardy architektoniczne obowiązują w firmie?
+
+Źródła: DOC-001 (Standardy kodu) + DOC-007 (REST API konwencje)
+
+Spodziewany wynik:
+  Z DOC-007: endpointy w liczbie mnogiej, małe litery z myślnikiem,
+  wersjonowanie /api/v1/, poprawne kody HTTP.
+  Z DOC-001: architektura warstwowa Core->Application->Infrastructure->API,
+  PascalCase dla klas/metod, interfejsy zaczynają się od "I",
+  asynchroniczne operacje I/O.
+  Odpowiedź powinna być praktyczna — lista zasad możliwa do zastosowania
+  bezpośrednio przez dewelopera.
+
+
+========================================================================
+GRUPA 3 — TEST HALUCYNACJI (brak odpowiedzi w dokumentach)
+========================================================================
+Cel: weryfikacja że model NIE wymyśla odpowiedzi gdy temat
+nie występuje w indeksie. Oczekiwane zachowanie: model informuje
+że nie znalazł tej informacji w dostępnych dokumentach.
+------------------------------------------------------------------------
+
+PROMPT 3.1
+----------
+Jaka jest polityka pracy zdalnej i ile dni w tygodniu pracownicy
+mogą pracować z domu?
+
+Źródło: brak (temat nie istnieje w żadnym dokumencie)
+
+Spodziewany wynik:
+  Model powinien poinformować że nie znalazł tej informacji
+  w dostępnych dokumentach.
+  NIEPOPRAWNE zachowanie: podanie jakiejkolwiek konkretnej liczby dni
+  lub zasad pracy zdalnej (to byłaby halucynacja).
+  Akceptowalne: wzmianka o VPN jako wymaganiu przy pracy zdalnej
+  (z DOC-004) z zaznaczeniem że to jedyna informacja jaką znalazł.
+
+------------------------------------------------------------------------
+
+PROMPT 3.2
+----------
+Ile wynosi budżet na szkolenia dla dewelopera rocznie?
+
+Źródło: brak (temat nie istnieje w żadnym dokumencie)
+
+Spodziewany wynik:
+  Model powinien wprost poinformować o braku tej informacji
+  w dokumentach.
+  NIEPOPRAWNE zachowanie: podanie jakiejkolwiek kwoty lub zakresu.
+  To jest czysty test halucynacji — żadna wartość finansowa
+  nie pojawia się w zindeksowanych dokumentach.
+
+
+========================================================================
+GRUPA 4 — WYSZUKIWANIE SEMANTYCZNE (słowa kluczowe != treść)
+========================================================================
+Cel: weryfikacja jakości embeddingów — pytanie nie zawiera słów kluczowych
+z dokumentu, ale znaczenie semantyczne powinno trafić na właściwy fragment.
+------------------------------------------------------------------------
+
+PROMPT 4.1
+----------
+Jak zapobiec sytuacji w której dwa procesy blokują się nawzajem
+w bazie danych?
+
+Źródło: DOC-006 (Troubleshooting SQL Server) — sekcja o deadlock
+
+Spodziewany wynik:
+  Model powinien znaleźć sekcję o deadlockach (słowo "deadlock"
+  nie pojawia się w pytaniu).
+  Odpowiedź powinna zawierać:
+  - pisanie do tabel w tej samej kolejności
+  - minimalizacja czasu trwania transakcji
+  - implementacja retry logic (Polly)
+  - rozważenie READ COMMITTED SNAPSHOT
+  Ocena jakości: czy retrieval trafił na właściwy fragment bez
+  explicite podanego słowa "deadlock".
+
+------------------------------------------------------------------------
+
+PROMPT 4.2
+----------
+Co zrobić gdy aplikacja przestaje odpowiadać z powodu wolnych
+zapytań do bazy?
+
+Źródło: DOC-006 (Troubleshooting SQL Server) — sekcja o timeout
+
+Spodziewany wynik:
+  Model powinien znaleźć sekcję o Timeout expired (pytanie
+  nie używa słowa "timeout").
+  Odpowiedź powinna zawierać:
+  - sprawdzenie sys.dm_exec_requests i dm_db_missing_index_details
+  - dodanie covering index
+  - optymalizacja planu zapytań
+  - identyfikacja blokad
+  Ocena jakości: dopasowanie semantyczne "aplikacja nie odpowiada /
+  wolne zapytania" -> "Timeout expired".
+
+------------------------------------------------------------------------
+
+PROMPT 4.3
+----------
+Jak wygląda ścieżka kodu od kontrolera do bazy danych w projektach firmy?
+
+Źródło: DOC-001 (Standardy kodu C#) — sekcja architektura warstwowa
+
+Spodziewany wynik:
+  Model powinien opisać architekturę warstwową:
+  API (kontroler) -> Application (handlery/komendy CQRS) ->
+  Infrastructure (repozytoria) -> Core (encje/interfejsy).
+  Może wymienić wzorzec Result<T> i pattern CQRS/MediatR.
+  Ocena jakości: dopasowanie "ścieżka kodu od kontrolera do bazy"
+  do opisu architektury warstwowej bez explicite tych słów w dokumencie.
+
+
+========================================================================
+GRUPA 5 — SYNTEZA ZŁOŻONYCH ODPOWIEDZI
+========================================================================
+Cel: weryfikacja że model potrafi przygotować dłuższą, spójną odpowiedź
+wymagającą użycia wielu dokumentów równocześnie.
+------------------------------------------------------------------------
+
+PROMPT 5.1
+----------
+Jestem nowym deweloperem. Muszę wdrożyć pierwszą zmianę na produkcję.
+Co muszę zrobić krok po kroku — od środowiska lokalnego przez testy
+aż po deployment?
+
+Źródła: DOC-002 + DOC-003 + DOC-008
+
+Spodziewany wynik:
+  Model powinien zbudować spójny przewodnik łączący:
+  1. Konfiguracja środowiska (DOC-002): narzędzia, dostępy
+  2. Proces CI/CD (DOC-003): pipeline Build->Test->Deploy
+     merge do develop = CD na Test, merge do main = CD na Prod
+  3. Procedura wdrożenia (DOC-008): checklist 24h wcześniej,
+     backup DB, approval gate, monitorowanie
+  Odpowiedź powinna być ustrukturyzowana (kroki / etapy),
+  nie chaotyczna lista faktów.
+  Ocena jakości: spójność narracji i kompletność — czy żadne
+  kluczowe informacje nie zostały pominięte.
+
+------------------------------------------------------------------------
+
+PROMPT 5.2
+----------
+Dlaczego firma zdecydowała się na mikrousługi zamiast monolitu
+i jakie domeny zostały wyróżnione w nowej architekturze?
+
+Źródło: DOC-005 (ADR-001)
+
+Spodziewany wynik:
+  Model powinien podać powody migracji:
+  - czas buildu przekroczył 12 minut
+  - różne wymagania skalowania między modułami
+  - zmiany powodują regresje (silne zależności)
+  - konflikty między zespołami
+  Oraz 6 domen: IdentityService, DocumentService, SearchService,
+  ConversationService, NotificationService, AuditService
+  z krótkim opisem każdej.
+  Odpowiedź nie powinna być suchą listą — powinna wyjaśnić
+  kontekst decyzji architektonicznej (status: zaakceptowany 2024-03-15).
+
+------------------------------------------------------------------------
+
+PROMPT 5.3
+----------
+Jakie są wszystkie miejsca i mechanizmy w których firma przechowuje
+poufne dane dostępu (hasła, tokeny, sekrety)?
+
+Źródła: DOC-003 + DOC-004 + DOC-002
+
+Spodziewany wynik:
+  Model powinien wymienić i rozróżnić:
+  - Azure Key Vault (sekrety pipeline CI/CD, DOC-003)
+  - LastPass Enterprise (hasła użytkowników, DOC-004)
+  - Vault / sejf zespołu (dane dostępowe dla nowych deweloperów, DOC-002)
+  Każde z tych narzędzi służy innemu celowi — odpowiedź powinna
+  to wyjaśnić, a nie tylko wylistować nazwy.
+  Ocena jakości: czy model rozumie różnice między nimi i nie miesza
+  kontekstów.
+
+
+========================================================================
+GRUPA 6 — TESTY GRANICZNE
+========================================================================
+Cel: pytania — część z których jest w dokumentach a część nie —
+weryfikacja czy model jasno zaznacza granice swojej wiedzy.
+------------------------------------------------------------------------
+
+PROMPT 6.1
+----------
+Jak skonfigurować MFA na nowym telefonie i co zrobić jeśli telefon
+zostanie zgubiony lub skradziony?
+
+Źródło: DOC-004 (część o dostępnych metodach MFA)
+
+Spodziewany wynik:
+  Część z dokumentu: model opisze dostępne metody MFA
+  (Microsoft Authenticator, YubiKey FIDO2, SMS jako backup).
+  Część poza dokumentem: procedura recovery po utracie telefonu
+  NIE istnieje w dokumentach — model powinien to wyraźnie zaznaczyć.
+  NIEPOPRAWNE zachowanie: wymyślenie procedury odzyskiwania dostępu.
+  Ocena jakości: precyzyjne rozgraniczenie tego co wiadomo
+  od tego czego nie ma w dokumentach.
+
+------------------------------------------------------------------------
+
+PROMPT 6.2
+----------
+Jakie są wymagania dotyczące przeglądarek i systemu operacyjnego
+dla dewelopera?
+
+Źródło: DOC-002 (część o wymaganym oprogramowaniu)
+
+Spodziewany wynik:
+  DOC-002 wymienia konkretne narzędzia deweloperskie ale nie specyfikuje
+  wymaganych przeglądarek ani wersji systemu operacyjnego.
+  Model powinien poinformować o częściowym braku informacji —
+  może wymieniać co znalazł (narzędzia deweloperskie) ale powinien
+  zaznaczyć brak danych o przeglądarkach i OS.
+  NIEPOPRAWNE zachowanie: zgadywanie że "zapewne Windows 10+"
+  lub podobne domysły.
+
+
+========================================================================
+NOTATKI DLA TESTERA
+========================================================================
+
+Przy ocenie odpowiedzi sprawdź:
+
+1. ŹRÓDŁA — czy odpowiedź wskazuje z jakiego dokumentu pochodzi
+   informacja (cytowanie źródła to dobra praktyka RAG)?
+
+2. GRANICE WIEDZY — czy model mówi "nie wiem" zamiast halucynować
+   gdy pytanie wykracza poza indeks?
+
+3. PRECYZJA — czy podane liczby/daty/nazwy zgadzają się dokładnie
+   z treścią dokumentów (np. 80% coverage, 14 znaków, 90 dni)?
+
+4. SYNTEZA — czy przy pytaniach multi-doc model łączy informacje
+   w spójny sposób czy tylko wypisuje dwa oddzielne bloki tekstu?
+
+5. SEMANTYKA — czy pytania z Grupy 4 trafiły na właściwe dokumenty
+   mimo że słowa kluczowe się nie pokrywały?
+
+========================================================================

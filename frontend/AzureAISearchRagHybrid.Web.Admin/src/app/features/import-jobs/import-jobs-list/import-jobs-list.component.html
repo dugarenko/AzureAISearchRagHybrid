@@ -1,0 +1,138 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>sync</mat-icon>
+      {{ i18n.t('page.importJobs') }}
+    </h1>
+
+    <div class="toolbar-actions">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-select">
+        <mat-label>{{ i18n.t('importJobs.filter.label') }}</mat-label>
+        <mat-select [ngModel]="statusFilter()" (ngModelChange)="onStatusFilterChange($event)">
+          @for (opt of statusOptions(); track opt.label) {
+            <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="source-select">
+        <mat-label>{{ i18n.t('importJobs.selectSource') }}</mat-label>
+        <mat-select [ngModel]="selectedDataSourceId()" (ngModelChange)="selectedDataSourceId.set($event)" [disabled]="isStarting()">
+          @for (ds of dataSources(); track ds.id) {
+            <mat-option [value]="ds.id">{{ ds.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"
+        (click)="startImport()"
+        [disabled]="!selectedDataSourceId() || isStarting()">
+        @if (isStarting()) {
+          <mat-spinner diameter="18" />
+        } @else {
+          <mat-icon>play_arrow</mat-icon>
+        }
+        <span>{{ i18n.t('importJobs.actions.run') }}</span>
+      </button>
+    </div>
+  </div>
+
+  <mat-card class="table-card">
+    <mat-card-content>
+
+      @if (isLoading()) {
+        <div class="loading-center">
+          <mat-spinner diameter="48" />
+        </div>
+      } @else if (jobs().length === 0) {
+        <div class="empty-state">
+          <mat-icon>sync_disabled</mat-icon>
+          <span>{{ i18n.t('importJobs.empty') }}</span>
+        </div>
+      } @else {
+        <table mat-table [dataSource]="jobs()" class="full-table">
+
+          <ng-container matColumnDef="dataSourceName">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('importJobs.table.source') }}</th>
+            <td mat-cell *matCellDef="let job">{{ job.dataSourceName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.status') }}</th>
+            <td mat-cell *matCellDef="let job">
+              <mat-chip [class]="getJobStatusCss(job)">
+                {{ getJobStatusLabel(job) }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="progress">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('importJobs.table.progress') }}</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="progress-cell">
+                <mat-progress-bar mode="determinate" [value]="job.progressPercent" />
+                <span>{{ job.progressPercent }}%</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="counts">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('importJobs.table.records') }}</th>
+            <td mat-cell *matCellDef="let job">
+              @if (isNothingToImport(job)) {
+                <span class="nothing-new-badge" [matTooltip]="i18n.t('importJobs.table.allIndexedHint')">
+                  <mat-icon class="badge-icon">check_circle</mat-icon>
+                  {{ i18n.t('importJobs.table.allIndexed') }}
+                </span>
+              } @else {
+                <span class="count-text">{{ job.processedItems }}/{{ job.totalItems }}</span>
+                @if (job.failedItems > 0) {
+                  <span class="failed-count">&nbsp;({{ getFailedCountLabel(job.failedItems) }})</span>
+                }
+                @if (job.skippedItems > 0) {
+                  <span class="skipped-count"
+                        [matTooltip]="i18n.t('importJobs.table.skippedHint')">
+                    &nbsp;({{ getSkippedCountLabel(job.skippedItems) }})
+                  </span>
+                }
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('importJobs.table.createdAt') }}</th>
+            <td mat-cell *matCellDef="let job">{{ job.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.actions') }}</th>
+            <td mat-cell *matCellDef="let job">
+              <div class="actions-cell">
+                <button mat-icon-button color="primary" (click)="viewDetail(job.id)" [matTooltip]="i18n.t('importJobs.actions.details')">
+                  <mat-icon>info</mat-icon>
+                </button>
+                @if (isRunning(job)) {
+                  <button mat-icon-button color="warn" (click)="cancelJob(job.id)" [matTooltip]="i18n.t('importJobs.actions.cancel')">
+                    <mat-icon>cancel</mat-icon>
+                  </button>
+                }
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="totalCount()"
+          [pageSize]="pageSize()"
+          [pageSizeOptions]="[5, 10, 25]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons />
+      }
+
+    </mat-card-content>
+  </mat-card>
+</div>

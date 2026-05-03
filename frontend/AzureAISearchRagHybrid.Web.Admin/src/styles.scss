@@ -1,0 +1,674 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$admin-typography: mat.m2-define-typography-config(
+  $font-family: 'Manrope, "Segoe UI", sans-serif'
+);
+
+$light-primary: mat.m2-define-palette(mat.$m2-blue-palette, 600, 400, 800);
+$light-accent: mat.m2-define-palette(mat.$m2-cyan-palette, 600, 300, 800);
+$light-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+$light-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $light-primary,
+    accent: $light-accent,
+    warn: $light-warn
+  ),
+  typography: $admin-typography,
+  density: 0
+));
+
+@include mat.all-component-themes($light-theme);
+
+$dark-primary: mat.m2-define-palette(mat.$m2-blue-palette, 300, 200, 400);
+$dark-accent: mat.m2-define-palette(mat.$m2-cyan-palette, 300, 200, 400);
+$dark-warn: mat.m2-define-palette(mat.$m2-red-palette, 300, 200, 400);
+
+$dark-theme: mat.m2-define-dark-theme((
+  color: (
+    primary: $dark-primary,
+    accent: $dark-accent,
+    warn: $dark-warn
+  ),
+  typography: $admin-typography,
+  density: 0
+));
+
+:root {
+  --bg-canvas: #f4f7fb;
+  --bg-sidebar: #ffffff;
+  --bg-toolbar: color-mix(in srgb, #ffffff 92%, transparent);
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f8fbff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --icon-primary: #1e293b;
+  --icon-muted: #64748b;
+
+  --accent-500: #2563eb;
+  --accent-600: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --chat-bubble-icon-color: #1e40af;
+  --chat-assistant-bubble-bg: #dbeafe;
+  --chat-assistant-bubble-border: rgba(37, 99, 235, 0.38);
+  --chat-assistant-bubble-color: #1e3a8a;
+
+  --success-600: #15803d;
+  --success-700: #065f46;
+  --danger-600: #dc2626;
+  --danger-700: #7f1d1d;
+  --warning-500: #d97706;
+  --warning-600: #b45309;
+
+  --success-soft: rgba(21, 128, 61, 0.16);
+  --danger-soft: rgba(220, 38, 38, 0.16);
+  --warning-soft: rgba(180, 83, 9, 0.16);
+  --danger-soft-bg: #fef2f2;
+  --danger-soft-border: #fecaca;
+
+  --icon-disabled: #d1d5db;
+  --accent-200: #bfdbfe;
+  --accent-700: #1d4ed8;
+
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --shadow-color: rgba(15, 23, 42, 0.35);
+
+  --status-active-bg: #dcfce7;
+  --status-active-color: #166534;
+  --status-inactive-bg: #f1f5f9;
+  --status-inactive-color: #475569;
+  --status-pending-bg: #fff7ed;
+  --status-pending-color: #9a3412;
+  --status-running-bg: #dbeafe;
+  --status-running-color: #1e3a8a;
+  --status-completed-bg: #dcfce7;
+  --status-completed-color: #166534;
+  --status-failed-bg: #fee2e2;
+  --status-failed-color: #991b1b;
+  --status-cancelled-bg: #f1f5f9;
+  --status-cancelled-color: #475569;
+  --status-partial-bg: #fef3c7;
+  --status-partial-color: #92400e;
+
+  --type-chat-bg: #dbeafe;
+  --type-chat-color: #1e3a8a;
+  --type-embedding-bg: #ede9fe;
+  --type-embedding-color: #4c1d95;
+
+  --mdc-elevated-card-container-color: var(--bg-surface);
+  --mdc-outlined-card-container-color: var(--bg-surface);
+  --mat-table-background-color: var(--bg-surface);
+  --mat-paginator-container-background-color: var(--bg-surface);
+  --mat-menu-container-color: var(--bg-surface);
+  --mdc-dialog-container-color: var(--bg-surface);
+  --mat-select-panel-background-color: var(--bg-surface);
+}
+
+body[data-theme='light'] {
+  color-scheme: light;
+}
+
+body[data-theme='dark'] {
+  color-scheme: dark;
+  @include mat.all-component-colors($dark-theme);
+
+  & {
+    --bg-canvas: #060b15;
+    --bg-sidebar: #0d1626;
+    --bg-toolbar: color-mix(in srgb, #0d1626 88%, transparent);
+    --bg-surface: #101b2e;
+    --bg-surface-muted: #172338;
+
+    --text-primary: #e2e8f0;
+    --text-secondary: #a8b3c7;
+    --text-muted: #8fa0bc;
+
+    --icon-primary: #dbe7ff;
+    --icon-muted: #9fb0cc;
+
+    --accent-500: #60a5fa;
+    --accent-600: #93c5fd;
+    --accent-soft: rgba(96, 165, 250, 0.18);
+    --chat-bubble-icon-color: #bfdbfe;
+    --chat-assistant-bubble-bg: rgba(96, 165, 250, 0.3);
+    --chat-assistant-bubble-border: rgba(147, 197, 253, 0.58);
+    --chat-assistant-bubble-color: #eff6ff;
+
+    --success-600: #4ade80;
+    --success-700: #6ee7b7;
+    --danger-600: #fb7185;
+    --danger-700: #fca5a5;
+    --warning-500: #fcd34d;
+    --warning-600: #fbbf24;
+
+    --success-soft: rgba(74, 222, 128, 0.18);
+    --danger-soft: rgba(251, 113, 133, 0.18);
+    --warning-soft: rgba(251, 191, 36, 0.18);
+    --danger-soft-bg: rgba(251, 113, 133, 0.1);
+    --danger-soft-border: rgba(251, 113, 133, 0.25);
+
+    --icon-disabled: rgba(148, 163, 184, 0.35);
+    --accent-200: rgba(96, 165, 250, 0.3);
+    --accent-700: #60a5fa;
+
+    --border-subtle: rgba(148, 163, 184, 0.24);
+    --border-strong: rgba(148, 163, 184, 0.34);
+    --shadow-color: rgba(2, 8, 23, 0.7);
+
+    --status-active-bg: rgba(74, 222, 128, 0.2);
+    --status-active-color: #86efac;
+    --status-inactive-bg: rgba(148, 163, 184, 0.2);
+    --status-inactive-color: #cbd5e1;
+    --status-pending-bg: rgba(251, 146, 60, 0.2);
+    --status-pending-color: #fdba74;
+    --status-running-bg: rgba(96, 165, 250, 0.24);
+    --status-running-color: #bfdbfe;
+    --status-completed-bg: rgba(74, 222, 128, 0.2);
+    --status-completed-color: #86efac;
+    --status-failed-bg: rgba(251, 113, 133, 0.22);
+    --status-failed-color: #fda4af;
+    --status-cancelled-bg: rgba(148, 163, 184, 0.2);
+    --status-cancelled-color: #cbd5e1;
+    --status-partial-bg: rgba(251, 191, 36, 0.22);
+      --status-partial-color: #fde68a;
+
+      --type-chat-bg: rgba(96, 165, 250, 0.24);
+      --type-chat-color: #bfdbfe;
+      --type-embedding-bg: rgba(167, 139, 250, 0.22);
+      --type-embedding-color: #ddd6fe;
+
+    --mdc-elevated-card-container-color: var(--bg-surface);
+    --mdc-outlined-card-container-color: var(--bg-surface);
+    --mat-table-background-color: var(--bg-surface);
+    --mat-table-header-headline-color: var(--text-secondary);
+    --mat-table-row-item-label-text-color: var(--text-primary);
+    --mat-table-row-item-outline-color: var(--border-subtle);
+    --mat-paginator-container-background-color: var(--bg-surface);
+    --mat-paginator-container-text-color: var(--text-secondary);
+    --mat-menu-container-color: var(--bg-surface-muted);
+    --mat-menu-item-label-text-color: var(--text-primary);
+    --mat-menu-item-icon-color: var(--icon-primary);
+    --mdc-dialog-container-color: var(--bg-surface);
+    --mdc-dialog-subhead-color: var(--text-primary);
+    --mdc-dialog-supporting-text-color: var(--text-secondary);
+    --mdc-outlined-text-field-label-text-color: var(--text-secondary);
+    --mdc-outlined-text-field-outline-color: var(--border-strong);
+    --mdc-outlined-text-field-hover-outline-color: var(--accent-500);
+    --mdc-outlined-text-field-input-text-color: var(--text-primary);
+    --mat-select-trigger-text-color: var(--text-primary);
+    --mat-select-panel-background-color: var(--bg-surface-muted);
+    --mat-option-label-text-color: var(--text-primary);
+    --mdc-chip-label-text-color: var(--text-primary);
+    --mdc-list-list-item-label-text-color: var(--text-primary);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(37, 99, 235, 0.12), transparent 40%),
+    radial-gradient(circle at 92% 8%, rgba(14, 165, 233, 0.1), transparent 36%);
+}
+
+body[data-theme='dark']::before {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(96, 165, 250, 0.14), transparent 40%),
+    radial-gradient(circle at 92% 8%, rgba(34, 211, 238, 0.1), transparent 36%);
+}
+
+app-root {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.mat-drawer-container,
+.mat-drawer-content,
+mat-sidenav-content,
+main {
+  background: transparent !important;
+}
+
+.mat-mdc-card {
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 16px 32px -28px var(--shadow-color);
+  border-radius: 14px !important;
+}
+
+.page-title,
+.page-header h1,
+.section-title,
+.component-name,
+mat-card-title,
+mat-card-subtitle,
+th,
+td,
+.mat-mdc-header-cell,
+.mat-mdc-cell {
+  color: var(--text-primary);
+}
+
+.description-text,
+.component-sub,
+.stat-label,
+.stat-sub,
+.slider-bounds,
+.slider-label,
+.empty-state,
+.empty-message,
+.mat-mdc-paginator,
+.mat-mdc-form-field-hint,
+.description {
+  color: var(--text-secondary) !important;
+}
+
+body[data-theme='dark'] {
+  .page-title,
+  .section-title,
+  .component-name,
+  .stat-value,
+  .component-value,
+  .log-value,
+  .source-title {
+    color: var(--text-primary) !important;
+  }
+
+  .description-text,
+  .component-sub,
+  .description,
+  .stat-label,
+  .stat-sub,
+  .slider-bounds,
+  .slider-label,
+  .empty-message,
+  .hint,
+  .meta,
+  .progress-cell span {
+    color: var(--text-secondary) !important;
+  }
+
+  .component-item,
+  .summary-card,
+  .chunk-preview,
+  .job-summary,
+  .preview-block {
+    background: var(--bg-surface-muted) !important;
+    border-color: var(--border-subtle) !important;
+  }
+
+  .new-profile-form,
+  .form-actions {
+    border-color: var(--border-subtle) !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 42%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 65%, transparent);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.flex-spacer {
+  flex: 1 1 auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+.mb-8 {
+  margin-bottom: 8px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.mb-24 {
+  margin-bottom: 24px;
+}
+
+// ─── Chip helpers ────────────────────────────────────────────────────────────
+// Shared mat-chip colour classes used across all list tables.
+// Each class sets BOTH the MDC CSS variable (--mdc-chip-label-text-color) that
+// Angular Material uses internally AND the legacy `color` property so the chip
+// looks correct in every theme / dark-mode variant.
+
+@mixin chip-colors($bg-var, $color-var) {
+  --mdc-chip-label-text-color: var(#{$color-var}) !important;
+  background-color: var(#{$bg-var}) !important;
+  color: var(#{$color-var}) !important;
+}
+
+// Boolean active / inactive
+.chip-active   { @include chip-colors(--status-active-bg,    --status-active-color); }
+.chip-inactive { @include chip-colors(--status-inactive-bg,  --status-inactive-color); }
+
+// "Default" / star chip (prompt templates)
+.chip-default,
+.default-chip {
+  @include chip-colors(--status-partial-bg, --status-partial-color);
+
+  .mdc-evolution-chip__text-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+
+    .mat-icon {
+      font-size: 14px !important;
+      width: 14px !important;
+      height: 14px !important;
+      line-height: 14px !important;
+    }
+  }
+}
+
+// Named status chips (document-reviews, import-jobs)
+.status-pending   { @include chip-colors(--status-pending-bg,   --status-pending-color); }
+.status-approved  { @include chip-colors(--status-active-bg,    --status-active-color); }
+.status-rejected  { @include chip-colors(--status-failed-bg,    --status-failed-color); }
+.status-indexing  { @include chip-colors(--status-running-bg,   --status-running-color); }
+.status-indexed   { @include chip-colors(--status-completed-bg, --status-completed-color); }
+.status-running   { @include chip-colors(--status-running-bg,   --status-running-color); }
+.status-completed { @include chip-colors(--status-completed-bg, --status-completed-color); }
+.status-failed    { @include chip-colors(--status-failed-bg,    --status-failed-color); }
+.status-partial   { @include chip-colors(--status-partial-bg,   --status-partial-color); }
+.status-cancelled { @include chip-colors(--status-cancelled-bg, --status-cancelled-color); }
+
+// AI model type chips
+.type-chat      { @include chip-colors(--type-chat-bg,      --type-chat-color); }
+.type-embedding { @include chip-colors(--type-embedding-bg, --type-embedding-color); }
+
+// Icons inside any of these chips inherit the chip text colour
+.chip-active, .chip-inactive,
+.chip-default, .default-chip,
+.status-pending, .status-approved, .status-rejected,
+.status-indexing, .status-indexed,
+.status-running, .status-completed, .status-failed,
+.status-partial, .status-cancelled,
+.type-chat, .type-embedding {
+  .mat-icon { color: inherit !important; vertical-align: middle; }
+}
+
+.health-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  .health-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    &.healthy {
+      background-color: var(--success-600);
+    }
+
+    &.unhealthy {
+      background-color: var(--danger-600);
+    }
+
+    &.unknown {
+      background-color: var(--text-muted);
+    }
+  }
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+}
+
+.admin-table {
+  width: 100%;
+
+  .mat-column-actions {
+    width: 120px;
+    text-align: right;
+  }
+}
+
+table.full-table {
+  width: 100%;
+
+  .mat-column-actions {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+    vertical-align: middle;
+  }
+
+  td.mat-mdc-cell.mat-column-actions .actions-cell,
+  td.mat-mdc-cell.mat-column-actions .actions-wrap {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+}
+
+.form-container {
+  max-width: 800px;
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: flex-end;
+  }
+}
+
+.monospace-field textarea {
+  font-family: 'Fira Code', Consolas, monospace !important;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.snackbar-success {
+  --mdc-snackbar-container-color: #166534;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #991b1b;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.snackbar-warning {
+  --mdc-snackbar-container-color: #9a3412;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+
+.progress-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  mat-progress-bar {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .progress-label {
+    font-size: 0.75rem;
+    min-width: 36px;
+    text-align: right;
+    color: var(--text-secondary);
+  }
+}
+
+.loading-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg-canvas) 75%, transparent);
+  z-index: 10;
+}
+
+.toolbar-picker-menu {
+  .mat-mdc-menu-content {
+    padding: 4px;
+  }
+
+  .toolbar-picker-item {
+    min-height: 38px;
+    border-radius: 8px;
+  }
+
+  .toolbar-picker-item .mat-mdc-menu-item-text {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .menu-item-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .check-icon {
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--accent-500);
+  }
+}
+
+.theme-picker-menu {
+  min-width: 220px;
+
+  .theme-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid var(--border-strong);
+  }
+
+  .menu-item-trailing {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .theme-type-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--icon-muted);
+  }
+
+  .menu-item-trailing .check-icon {
+    margin-left: 0;
+  }
+}
+
+.language-picker-menu {
+  min-width: 180px;
+}
+
+button.mat-mdc-raised-button,
+button.mat-mdc-unelevated-button,
+button.mat-mdc-stroked-button {
+  .mat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 1;
+    vertical-align: middle;
+    transform: translateY(-1px);
+  }
+
+  .mat-icon + span {
+    margin-left: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}

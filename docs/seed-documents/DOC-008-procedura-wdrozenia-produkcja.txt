@@ -1,0 +1,92 @@
+Procedura wdrożenia na środowisko produkcyjne
+
+Kategoria: devops
+Typ: procedure
+Tagi: deployment, checklist, rollback, produkcja, release, wdrożenie, serwis
+
+== Cel dokumentu ==
+
+Dokument opisuje krok po kroku procedurę bezpiecznego wdrożenia aplikacji na środowisko produkcyjne. Wszystkie wdrożenia produkcyjne muszą przebiegać zgodnie z tą procedurą. Pominięcie kroków jest niedopuszczalne i może skutkować incydentem P1.
+
+== Harmonogram wdrożeń ==
+
+Wdrożenia produkcyjne odbywają się wyłącznie:
+- W godzinach 9:00–15:00 w dni robocze (czas polskiej strefy czasowej)
+- Minimum 2 dni robocze po zakończeniu testów na środowisku testowym
+- Nie w piątek (ze względu na brak wsparcia w weekend)
+- Nie w przeddzień dni wolnych ani świąt
+
+Wdrożenia awaryjne (hotfix) mogą być wykonane poza harmonogramem wyłącznie za zgodą CTO i z udziałem osoby on-call.
+
+== Lista kontrolna przed wdrożeniem (pre-deployment checklist) ==
+
+Minimum 24 godziny przed wdrożeniem:
+[ ] Zgłoszenie wdrożenia w systemie Change Management (JIRA - typ: Deployment)
+[ ] Powiadomienie team leadów wszystkich zespołów
+[ ] Potwierdzenie od QA że testy regresji przeszły pomyślnie na środowisku testowym
+[ ] Weryfikacja że pipeline CI zakończył się sukcesem na branchu main
+[ ] Sprawdzenie czy wymagane są migracje bazy danych — jeśli tak, backup musi być wykonany tuż przed wdrożeniem
+
+Minimum 2 godziny przed wdrożeniem:
+[ ] Backup bazy produkcyjnej (weryfikacja że backup z ostatnich 30 min jest dostępny w Azure)
+[ ] Powiadomienie użytkowników przez system (jeśli planowana przerwa techniczna)
+[ ] Upewnienie się że Dev Lead i osoba on-call są dostępni przez cały czas wdrożenia
+[ ] Przygotowanie i przetestowanie planu rollback
+
+== Procedura wdrożenia krok po kroku ==
+
+Krok 1: Uruchom pipeline produkcyjny w Azure DevOps (branch: main, pipeline: Deploy-Production).
+Krok 2: Poczekaj na approval gate — zatwierdź wdrożenie w Azure DevOps (wymaga roli Release Manager).
+Krok 3: Monitoruj postęp deployu — obserwuj logi w Azure DevOps i Azure Portal.
+Krok 4: Jeśli wdrożenie obejmuje migracje bazy danych — monitoruj logi migracji szczególnie uważnie. Przy błędzie migracji NATYCHMIAST zatrzymaj wdrożenie i uruchom rollback.
+Krok 5: Po deployu do slotu staging — wykonaj smoke testy (lista poniżej) PRZED swapem slotów.
+Krok 6: Jeśli smoke testy przeszły — zatwierdź swap slotów (staging → production) w Azure Portal.
+Krok 7: Wykonaj smoke testy na docelowym środowisku produkcyjnym po swapie.
+Krok 8: Monitoruj Application Insights przez 30 minut po wdrożeniu — zwróć uwagę na wzrost błędów 5xx i anomalie w czasie odpowiedzi.
+
+== Smoke testy ==
+
+Po każdym deploymencie sprawdź manualnie lub automatycznie:
+- GET /health → 200 OK, status "Healthy"
+- GET /api/v1/conversations (z ważnym tokenem) → 200 OK
+- POST /api/v1/auth/login (testowe konto QA) → 200 OK z tokenem
+- GET /swagger → strona Swagger UI ładuje się (tylko na staging)
+- Sprawdź ostatnie 5 minut w Application Insights — brak nowych wyjątków
+
+== Procedura rollback ==
+
+Jeśli po wdrożeniu pojawią się problemy:
+
+Rollback szybki (do 5 minut, bez cofania migracji bazy):
+1. Azure Portal → App Service → Deployment slots → Swap z powrotem (Production → Staging)
+2. Potwierdź że swap się zakończył (status aplikacji = Running)
+3. Wykonaj smoke testy po rollbacku
+4. Zgłoś incydent w JIRA z tagiem Production-Incident
+
+Rollback pełny (gdy migracja bazy jest problemem):
+1. Zatrzymaj aplikację (Azure Portal → Stop)
+2. Przywróć bazę z backupu (Azure Portal → SQL Database → Restore — wybierz punkt przed wdrożeniem)
+3. Sprawdź z DBA że dane po przywróceniu są spójne
+4. Cofnij deployment do poprzedniej wersji artefaktu w Azure DevOps
+5. Uruchom aplikację i wykonaj smoke testy
+UWAGA: Rollback pełny może trwać 20-40 minut i wymaga akceptacji CTO.
+
+== Monitoring po wdrożeniu ==
+
+Przez pierwsze 2 godziny po wdrożeniu:
+- Sprawdzaj Application Insights co 15 minut
+- Monitoruj kanał Teams #deployments i #monitoring
+- Bądź dostępny na telefonie
+
+Alerty wymagające natychmiastowej reakcji:
+- Error rate > 5% (baseline < 0.5%)
+- Średni czas odpowiedzi > 3s (baseline < 500ms)
+- Dostępność aplikacji < 99.9%
+
+== Dokumentacja po wdrożeniu ==
+
+Po każdym udanym wdrożeniu:
+[ ] Zamknij zgłoszenie Change Management w JIRA jako "Completed"
+[ ] Zaktualizuj changelog w CHANGELOG.md w repozytorium
+[ ] Powiadom team leadów że wdrożenie zakończone sukcesem
+[ ] Zaktualizuj wersję w Confluence (strona "Wersje środowisk")

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e2f0ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)"/>
+  <path d="M20 22.5a2.5 2.5 0 0 1 2.5-2.5h6.2a2.5 2.5 0 0 1 2.5 2.5v2.2a2.5 2.5 0 0 1-2.5 2.5h-6.2a2.5 2.5 0 0 1-2.5-2.5z" fill="url(#chip)"/>
+  <path d="M20 32a2.5 2.5 0 0 1 2.5-2.5h6.2a2.5 2.5 0 0 1 2.5 2.5v2.2a2.5 2.5 0 0 1-2.5 2.5h-6.2A2.5 2.5 0 0 1 20 34.2z" fill="url(#chip)"/>
+  <path d="M20 41.5a2.5 2.5 0 0 1 2.5-2.5h6.2a2.5 2.5 0 0 1 2.5 2.5v2.2a2.5 2.5 0 0 1-2.5 2.5h-6.2a2.5 2.5 0 0 1-2.5-2.5z" fill="url(#chip)"/>
+  <path d="M35.5 22.7a2.2 2.2 0 0 1 2.2-2.2h5a2.2 2.2 0 0 1 2.2 2.2v2.1a2.2 2.2 0 0 1-2.2 2.2h-5a2.2 2.2 0 0 1-2.2-2.2z" fill="#f8fbff" opacity=".96"/>
+  <path d="M35.5 31.9a2.2 2.2 0 0 1 2.2-2.2h5a2.2 2.2 0 0 1 2.2 2.2V34a2.2 2.2 0 0 1-2.2 2.2h-5a2.2 2.2 0 0 1-2.2-2.2z" fill="#f8fbff" opacity=".96"/>
+  <path d="M35.5 41.1a2.2 2.2 0 0 1 2.2-2.2h5a2.2 2.2 0 0 1 2.2 2.2v2.1a2.2 2.2 0 0 1-2.2 2.2h-5a2.2 2.2 0 0 1-2.2-2.2z" fill="#f8fbff" opacity=".96"/>
+  <path d="M31.2 24.6h3.2M31.2 33.6h3.2M31.2 42.7h3.2" stroke="#cfe5ff" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,98 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>people</mat-icon>
+      {{ i18n.t('page.users') }}
+    </h1>
+  </div>
+
+  <mat-card class="table-card">
+    <mat-card-content>
+
+      @if (isLoading()) {
+        <div class="loading-center">
+          <mat-spinner diameter="48" />
+        </div>
+      } @else if (users().length === 0) {
+        <div class="empty-state">
+          <mat-icon>people_outline</mat-icon>
+          <span>{{ i18n.t('users.empty') }}</span>
+        </div>
+      } @else {
+        <table mat-table [dataSource]="users()" class="full-table">
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('users.table.name') }}</th>
+            <td mat-cell *matCellDef="let user">
+              {{ user.firstName }} {{ user.lastName }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('users.table.email') }}</th>
+            <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="roles">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('users.table.roles') }}</th>
+            <td mat-cell *matCellDef="let user">
+              <div class="roles-cell">
+                @for (role of user.roles; track role) {
+                  <mat-chip class="chip-role">{{ role }}</mat-chip>
+                }
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('users.table.status') }}</th>
+            <td mat-cell *matCellDef="let user">
+              <mat-chip [class]="USER_STATUS_CSS[getStatus(user)]">
+                {{ i18n.t(getStatusLabelKey(user)) }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('users.table.createdAt') }}</th>
+            <td mat-cell *matCellDef="let user">{{ user.createdAt | date:'dd.MM.yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.actions') }}</th>
+            <td mat-cell *matCellDef="let user">
+              <div class="actions-cell">
+                @if (!user.isBlocked) {
+                  <button mat-icon-button color="warn"
+                    (click)="blockUser(user)"
+                    [matTooltip]="i18n.t('users.actions.block')">
+                    <mat-icon>block</mat-icon>
+                  </button>
+                } @else {
+                  <button mat-icon-button color="primary"
+                    (click)="unblockUser(user)"
+                    [matTooltip]="i18n.t('users.actions.unblock')">
+                    <mat-icon>lock_open</mat-icon>
+                  </button>
+                }
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="totalCount()"
+          [pageSize]="pageSize()"
+          [pageSizeOptions]="[5, 10, 25]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons />
+      }
+
+    </mat-card-content>
+  </mat-card>
+
+</div>

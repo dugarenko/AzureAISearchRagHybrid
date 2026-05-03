@@ -1,0 +1,70 @@
+<div class="settings-container">
+  <div class="settings-toolbar">
+    <button mat-icon-button (click)="onBack()" [attr.aria-label]="i18n.t('settings.back')">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span class="page-title">{{ i18n.t('settings.pageTitle') }}</span>
+  </div>
+
+  <mat-card class="settings-card">
+    <mat-card-header>
+      <mat-card-title>{{ i18n.t('settings.cardTitle') }}</mat-card-title>
+      <mat-card-subtitle>{{ i18n.t('settings.cardSubtitle') }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="settingsForm" (ngSubmit)="onSubmit()" class="settings-form">
+        <section class="form-section">
+          <h3 class="section-title">
+            <mat-icon>chat</mat-icon>
+            {{ i18n.t('settings.section.chat') }}
+          </h3>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('settings.defaultConversationTitle') }}</mat-label>
+            <input matInput formControlName="defaultConversationTitle" [placeholder]="i18n.t('settings.defaultConversationPlaceholder')" maxlength="100" />
+            <mat-icon matPrefix>title</mat-icon>
+            <mat-hint align="end">{{ settingsForm.get('defaultConversationTitle')?.value?.length ?? 0 }}/100</mat-hint>
+            @if (settingsForm.get('defaultConversationTitle')?.hasError('required')) {
+              <mat-error>{{ i18n.t('settings.validation.required') }}</mat-error>
+            }
+            @if (settingsForm.get('defaultConversationTitle')?.hasError('maxlength')) {
+              <mat-error>{{ i18n.t('settings.validation.maxLength100') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('settings.maxMessages') }}</mat-label>
+            <input matInput type="number" formControlName="maxMessages" min="5" max="500" />
+            <mat-icon matPrefix>format_list_numbered</mat-icon>
+            <mat-hint>{{ i18n.t('settings.maxMessagesHint') }}</mat-hint>
+            @if (settingsForm.get('maxMessages')?.hasError('required')) {
+              <mat-error>{{ i18n.t('settings.validation.required') }}</mat-error>
+            }
+            @if (settingsForm.get('maxMessages')?.hasError('min')) {
+              <mat-error>{{ i18n.t('settings.validation.min5') }}</mat-error>
+            }
+            @if (settingsForm.get('maxMessages')?.hasError('max')) {
+              <mat-error>{{ i18n.t('settings.validation.max500') }}</mat-error>
+            }
+          </mat-form-field>
+        </section>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="onBack()">{{ i18n.t('settings.cancel') }}</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="settingsForm.invalid || isLoading()">
+            @if (isLoading()) {
+              <mat-spinner diameter="20" class="btn-spinner" />
+              <span>{{ i18n.t('settings.saving') }}</span>
+            } @else {
+              <ng-container>
+                <mat-icon>save</mat-icon>
+                <span>{{ i18n.t('settings.save') }}</span>
+              </ng-container>
+            }
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

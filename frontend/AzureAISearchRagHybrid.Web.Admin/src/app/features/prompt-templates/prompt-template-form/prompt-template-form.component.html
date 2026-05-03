@@ -1,0 +1,113 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>{{ isEditMode() ? 'edit' : 'add_circle' }}</mat-icon>
+      {{ isEditMode() ? i18n.t('promptTemplateForm.titleEdit') : i18n.t('promptTemplateForm.titleNew') }}
+    </h1>
+    <button mat-stroked-button color="primary" type="button" (click)="openPreview()">
+      <mat-icon>visibility</mat-icon>
+      {{ i18n.t('promptTemplateForm.preview') }}
+    </button>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+
+      @if (isLoading()) {
+        <div class="loading-center">
+          <mat-spinner diameter="48" />
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-body">
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('promptTemplateForm.name') }}</mat-label>
+            <input matInput formControlName="name" />
+            @if (nameControl.hasError('required') && nameControl.touched) {
+              <mat-error>{{ i18n.t('promptTemplateForm.errors.nameRequired') }}</mat-error>
+            }
+            @if (nameControl.hasError('minlength') && nameControl.touched) {
+              <mat-error>{{ i18n.t('promptTemplateForm.errors.nameMin') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('common.description') }}</mat-label>
+            <textarea matInput formControlName="description" rows="2" [placeholder]="i18n.t('promptTemplateForm.descriptionPlaceholder')"></textarea>
+          </mat-form-field>
+
+          <mat-divider />
+
+          <div class="textarea-field">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ i18n.t('promptTemplateForm.systemPrompt') }}</mat-label>
+              <textarea
+                matInput
+                formControlName="systemPrompt"
+                rows="10"
+                class="mono-textarea"
+                [placeholder]="i18n.t('promptTemplateForm.systemPromptPlaceholder')"></textarea>
+              <mat-hint align="end">{{ i18n.t('promptTemplateForm.charCount', { count: systemPromptLength() }) }}</mat-hint>
+              @if (systemPromptControl.hasError('required') && systemPromptControl.touched) {
+                <mat-error>{{ i18n.t('promptTemplateForm.errors.systemPromptRequired') }}</mat-error>
+              }
+              @if (systemPromptControl.hasError('minlength') && systemPromptControl.touched) {
+                <mat-error>{{ i18n.t('promptTemplateForm.errors.systemPromptMin') }}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="textarea-field">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ i18n.t('promptTemplateForm.contextTemplate') }}</mat-label>
+              <textarea
+                matInput
+                formControlName="contextTemplate"
+                rows="8"
+                class="mono-textarea"
+                [placeholder]="i18n.t('promptTemplateForm.contextTemplatePlaceholder')"></textarea>
+              <mat-hint align="end">{{ i18n.t('promptTemplateForm.charCount', { count: contextTemplateLength() }) }}</mat-hint>
+              @if (contextTemplateControl.hasError('required') && contextTemplateControl.touched) {
+                <mat-error>{{ i18n.t('promptTemplateForm.errors.contextTemplateRequired') }}</mat-error>
+              }
+              @if (contextTemplateControl.hasError('minlength') && contextTemplateControl.touched) {
+                <mat-error>{{ i18n.t('promptTemplateForm.errors.contextTemplateMin') }}</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <mat-divider />
+
+          <div class="toggles-row">
+            <mat-slide-toggle formControlName="isDefault" color="primary">
+              {{ i18n.t('promptTemplateForm.default') }}
+            </mat-slide-toggle>
+            <mat-slide-toggle formControlName="isActive" color="primary">
+              {{ i18n.t('promptTemplateForm.active') }}
+            </mat-slide-toggle>
+          </div>
+
+          <div class="form-actions">
+            <button mat-stroked-button type="button" (click)="onCancel()">
+              <mat-icon>arrow_back</mat-icon>
+              {{ i18n.t('common.cancel') }}
+            </button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="isSaving()">
+              @if (isSaving()) {
+                <mat-spinner diameter="20" />
+              } @else {
+                <ng-container>
+                  <mat-icon>save</mat-icon>
+                  <span>{{ i18n.t('common.save') }}</span>
+                </ng-container>
+              }
+            </button>
+          </div>
+
+        </form>
+      }
+
+    </mat-card-content>
+  </mat-card>
+</div>

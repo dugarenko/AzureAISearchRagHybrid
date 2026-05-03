@@ -1,0 +1,94 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>rate_review</mat-icon>
+      {{ i18n.t('page.documentReviews') }}
+    </h1>
+    <mat-form-field appearance="outline" class="filter-select">
+      <mat-label>{{ i18n.t('common.status') }}</mat-label>
+      <mat-select [(ngModel)]="statusFilter" (ngModelChange)="onFilterChange()">
+        @for (opt of statusOptions; track opt.value) {
+          <mat-option [value]="opt.value">{{ i18n.t(opt.labelKey) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-card class="table-card">
+    <mat-card-content>
+
+      @if (isLoading()) {
+        <div class="loading-center">
+          <mat-spinner diameter="48" />
+        </div>
+      } @else if (documents().length === 0) {
+        <div class="empty-state">
+          <mat-icon>task_alt</mat-icon>
+          <span>{{ i18n.t('documentReviews.empty') }}</span>
+        </div>
+      } @else {
+        <table mat-table [dataSource]="documents()" class="full-table">
+
+          <ng-container matColumnDef="fileName">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('documentReviews.table.file') }}</th>
+            <td mat-cell *matCellDef="let doc">
+              <span class="file-name" [matTooltip]="doc.fileName">{{ doc.fileName }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="uploadedBy">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('documentReviews.table.user') }}</th>
+            <td mat-cell *matCellDef="let doc">{{ doc.uploadedByEmail }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fileSize">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('documentReviews.table.size') }}</th>
+            <td mat-cell *matCellDef="let doc">{{ formatFileSize(doc.fileSizeBytes) }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.status') }}</th>
+            <td mat-cell *matCellDef="let doc">
+              <mat-chip [class]="DOCUMENT_REVIEW_STATUS_CSS[doc.status]">
+                {{ getStatusLabel(doc.status) }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('documentReviews.table.uploadedAt') }}</th>
+            <td mat-cell *matCellDef="let doc">{{ doc.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.actions') }}</th>
+            <td mat-cell *matCellDef="let doc">
+              <div class="actions-cell">
+                <button mat-icon-button color="primary"
+                  (click)="viewDetail(doc.id)"
+                  [matTooltip]="i18n.t('documentReviews.actions.review')">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+            class="clickable-row"
+            (click)="viewDetail(row.id)"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="totalCount()"
+          [pageSize]="pageSize()"
+          [pageSizeOptions]="[5, 10, 25]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons />
+      }
+
+    </mat-card-content>
+  </mat-card>
+
+</div>

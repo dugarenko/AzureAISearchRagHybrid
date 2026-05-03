@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Api_ConversationCreated" xml:space="preserve">
+    <value>Rozmowa została utworzona.</value>
+  </data>
+  <data name="Api_ConversationDeleted" xml:space="preserve">
+    <value>Rozmowa została usunięta.</value>
+  </data>
+  <data name="Api_MessageSent" xml:space="preserve">
+    <value>Wiadomość została wysłana.</value>
+  </data>
+  <data name="Api_ImportJobStarted" xml:space="preserve">
+    <value>Import został uruchomiony.</value>
+  </data>
+  <data name="Api_ImportJobCancelled" xml:space="preserve">
+    <value>Import został anulowany.</value>
+  </data>
+  <data name="Api_SettingsSaved" xml:space="preserve">
+    <value>Ustawienia zostały zapisane.</value>
+  </data>
+  <data name="Api_RefreshNotImplemented" xml:space="preserve">
+    <value>Rotacja tokenów odświeżania nie jest jeszcze zaimplementowana.</value>
+  </data>
+  <data name="Health_SearchStatusUnknown" xml:space="preserve">
+    <value>Nie można określić stanu składnika Azure Search.</value>
+  </data>
+  <data name="Health_SearchHealthy" xml:space="preserve">
+    <value>Usługa Azure AI Search działa prawidłowo.</value>
+  </data>
+  <data name="Health_SearchDegraded" xml:space="preserve">
+    <value>Usługa Azure AI Search jest zdegradowana.</value>
+  </data>
+  <data name="Health_SearchUnhealthy" xml:space="preserve">
+    <value>Usługa Azure AI Search jest niedostępna.</value>
+  </data>
+  <data name="Health_SearchException" xml:space="preserve">
+    <value>Sprawdzenie kondycji usługi Azure AI Search zgłosiło wyjątek.</value>
+  </data>
+  <data name="Swagger_ApiDescription" xml:space="preserve">
+    <value>Interfejs API RAG Hybrid Search oparty na Azure AI Search i Azure OpenAI.</value>
+  </data>
+  <data name="Swagger_JwtBearerDescription" xml:space="preserve">
+    <value>Wprowadź swój token JWT Bearer w polu poniżej.</value>
+  </data>
+  <data name="Api_DataSourceCreated" xml:space="preserve">
+    <value>Źródło danych zostało dodane.</value>
+  </data>
+  <data name="Api_DataSourceUpdated" xml:space="preserve">
+    <value>Źródło danych zostało zaktualizowane.</value>
+  </data>
+  <data name="Api_DataSourceDeleted" xml:space="preserve">
+    <value>Źródło danych zostało usunięte.</value>
+  </data>
+  <data name="Api_PromptTemplateCreated" xml:space="preserve">
+    <value>Szablon promptu został utworzony.</value>
+  </data>
+  <data name="Api_PromptTemplateUpdated" xml:space="preserve">
+    <value>Szablon promptu został zaktualizowany.</value>
+  </data>
+  <data name="Api_RagSettingsUpdated" xml:space="preserve">
+    <value>Ustawienia RAG zostały zaktualizowane.</value>
+  </data>
+  <data name="Api_DiagnosticsOk" xml:space="preserve">
+    <value>Wszystkie usługi działają prawidłowo.</value>
+  </data>
+  <data name="Api_DiagnosticsPartialFailure" xml:space="preserve">
+    <value>Część usług jest niedostępna.</value>
+  </data>
+
+  <!-- Diagnostics -->
+  <data name="Diagnostics_DatabaseConnected" xml:space="preserve">
+    <value>Połączenie z bazą danych powiodło się.</value>
+  </data>
+  <data name="Diagnostics_DatabaseConnectFailed" xml:space="preserve">
+    <value>Nie można połączyć się z bazą danych.</value>
+  </data>
+  <data name="Diagnostics_IndexAccessible" xml:space="preserve">
+    <value>Indeks '{0}' jest dostępny.</value>
+  </data>
+  <data name="Diagnostics_EmbeddingResponsive" xml:space="preserve">
+    <value>Usługa embeddingów odpowiada (model: {0}).</value>
+  </data>
+
+  <!-- Email -->
+  <data name="Email_ActivationSubject" xml:space="preserve">
+    <value>Aktywacja konta — Azure AI Search RAG</value>
+  </data>
+</root>

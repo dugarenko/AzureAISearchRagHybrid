@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <!-- Background glow -->
+  <circle cx="200" cy="140" r="130" fill="url(#glow3)" opacity="0.12"/>
+
+  <!-- Cloud shape -->
+  <path d="M130 170c-28 0-50-22-50-50 0-24 17-44 40-48 6-30 32-52 64-52 30 0 55 19 63 46 4-2 9-3 14-3 22 0 40 18 40 40s-18 40-40 40H130z" 
+        fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+
+  <!-- Inner cloud detail -->
+  <path d="M150 155c-16 0-28-12-28-28 0-14 10-26 24-28 4-18 19-30 38-30 17 0 32 11 37 27 2-1 5-2 8-2 12 0 22 10 22 22s-10 22-22 22H150z" 
+        fill="rgba(96,165,250,0.15)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+  <!-- Shield -->
+  <path d="M200 105l-30 14v28c0 22 13 42 30 50 17-8 30-28 30-50v-28l-30-14z" 
+        fill="rgba(96,165,250,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Shield checkmark -->
+  <path d="M188 138l8 8 16-16" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Server racks below cloud -->
+  <g>
+    <rect x="115" y="200" width="50" height="65" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <rect x="122" y="210" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="150" cy="213" r="2" fill="rgba(96,165,250,0.7)"/>
+    <rect x="122" y="222" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="150" cy="225" r="2" fill="rgba(74,222,128,0.7)"/>
+    <rect x="122" y="234" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="150" cy="237" r="2" fill="rgba(96,165,250,0.7)"/>
+    <rect x="122" y="246" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="150" cy="249" r="2" fill="rgba(74,222,128,0.7)"/>
+  </g>
+
+  <g>
+    <rect x="175" y="200" width="50" height="65" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <rect x="182" y="210" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="210" cy="213" r="2" fill="rgba(74,222,128,0.7)"/>
+    <rect x="182" y="222" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="210" cy="225" r="2" fill="rgba(96,165,250,0.7)"/>
+    <rect x="182" y="234" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="210" cy="237" r="2" fill="rgba(74,222,128,0.7)"/>
+    <rect x="182" y="246" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="210" cy="249" r="2" fill="rgba(96,165,250,0.7)"/>
+  </g>
+
+  <g>
+    <rect x="235" y="200" width="50" height="65" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+    <rect x="242" y="210" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="270" cy="213" r="2" fill="rgba(96,165,250,0.7)"/>
+    <rect x="242" y="222" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="270" cy="225" r="2" fill="rgba(74,222,128,0.7)"/>
+    <rect x="242" y="234" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="270" cy="237" r="2" fill="rgba(74,222,128,0.7)"/>
+    <rect x="242" y="246" width="36" height="6" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <circle cx="270" cy="249" r="2" fill="rgba(96,165,250,0.7)"/>
+  </g>
+
+  <!-- Connection lines cloud -> servers -->
+  <line x1="140" y1="170" x2="140" y2="200" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="200" y1="170" x2="200" y2="200" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="260" y1="170" x2="260" y2="200" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Label -->
+  <rect x="130" y="282" width="140" height="26" rx="13" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  <text x="200" y="299" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="11" font-weight="600" font-family="sans-serif" letter-spacing="0.05em">ENTERPRISE CLOUD</text>
+
+  <defs>
+    <radialGradient id="glow3" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

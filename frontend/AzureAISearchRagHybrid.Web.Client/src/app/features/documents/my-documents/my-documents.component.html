@@ -1,0 +1,168 @@
+<div class="documents-container">
+  <div class="documents-toolbar">
+    <button mat-icon-button (click)="onBack()" [attr.aria-label]="i18n.t('settings.back')">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <span class="page-title">{{ i18n.t('documents.title') }}</span>
+    <span class="spacer"></span>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="fileInput.click()"
+      [disabled]="isUploading()"
+      [attr.aria-label]="i18n.t('documents.upload')">
+      @if (isUploading()) {
+        <mat-spinner diameter="18" class="btn-spinner" />
+      } @else {
+        <mat-icon>upload_file</mat-icon>
+      }
+      <span>{{ isUploading() ? i18n.t('documents.uploading') : i18n.t('documents.upload') }}</span>
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".txt,text/plain"
+      multiple
+      class="hidden-input"
+      (change)="onFileSelected($event)" />
+  </div>
+
+  <div
+    class="drop-zone"
+    [class.drag-over]="isDragOver()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)">
+    <mat-icon class="drop-icon">cloud_upload</mat-icon>
+    <p class="drop-text">{{ i18n.t('documents.dropText') }}</p>
+    <p class="drop-hint">{{ i18n.t('documents.dropHint') }}</p>
+  </div>
+
+  <!-- Upload queue -->
+  @if (hasQueue()) {
+    <div class="queue-card-wrap">
+      <mat-card class="queue-card">
+        <mat-card-content>
+          <div class="queue-header">
+            <div class="queue-header-left">
+              <mat-icon class="queue-header-icon">queue</mat-icon>
+              <span class="queue-title">{{ i18n.t('documents.queue.title') }}</span>
+              <span class="queue-summary">
+                @if (isUploading()) {
+                  {{ i18n.t('documents.queue.inProgress') }}
+                } @else {
+                  {{ i18n.t('documents.queue.done', { success: successCount(), error: errorCount() }) }}
+                }
+              </span>
+            </div>
+            @if (!isUploading()) {
+              <button mat-icon-button
+                      class="queue-dismiss"
+                      [matTooltip]="i18n.t('documents.queue.dismiss')"
+                      (click)="dismissQueue()">
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+          </div>
+
+          <div class="queue-list">
+            @for (item of uploadQueue(); track item.name) {
+              <div class="queue-item" [class]="'queue-item--' + item.status">
+                <div class="queue-item-icon">
+                  @switch (item.status) {
+                    @case ('uploading') {
+                      <mat-spinner diameter="20" />
+                    }
+                    @case ('success') {
+                      <mat-icon class="status-icon status-icon--success">check_circle</mat-icon>
+                    }
+                    @case ('error') {
+                      <mat-icon class="status-icon status-icon--error">error</mat-icon>
+                    }
+                    @default {
+                      <mat-icon class="status-icon status-icon--pending">schedule</mat-icon>
+                    }
+                  }
+                </div>
+                <span class="queue-item-name" [matTooltip]="item.name">{{ item.name }}</span>
+                <span class="queue-item-size">{{ formatFileSize(item.size) }}</span>
+                <span class="queue-item-status">
+                  {{ i18n.t('documents.queue.status.' + item.status) }}
+                </span>
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <mat-spinner diameter="48" />
+    </div>
+  }
+
+  @if (isEmpty()) {
+    <mat-card class="empty-card">
+      <mat-card-content class="empty-content">
+        <mat-icon class="empty-icon">description</mat-icon>
+        <p class="empty-title">{{ i18n.t('documents.emptyTitle') }}</p>
+        <p class="empty-subtitle">{{ i18n.t('documents.emptySubtitle') }}</p>
+        <button mat-raised-button color="primary" (click)="fileInput.click()">
+          <mat-icon>upload_file</mat-icon>
+          {{ i18n.t('documents.emptyAction') }}
+        </button>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  @if (!isLoading() && documents().length > 0) {
+    <div class="documents-list">
+      @for (doc of documents(); track doc.id) {
+        <mat-card class="document-card">
+          <mat-card-content class="document-content">
+            <div class="document-icon-wrap">
+              <mat-icon class="document-icon">description</mat-icon>
+            </div>
+            <div class="document-info">
+              <span class="document-name" [matTooltip]="doc.fileName">{{ doc.fileName }}</span>
+              <div class="document-meta">
+                <span>{{ formatFileSize(doc.fileSizeBytes) }}</span>
+                <span class="meta-sep">&bull;</span>
+                <span>{{ doc.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+                @if (doc.reviewedAt) {
+                  <span class="meta-sep">&bull;</span>
+                  <span>{{ i18n.t('documents.reviewedAt') }}: {{ doc.reviewedAt | date:'dd.MM.yyyy' }}</span>
+                }
+              </div>
+              @if (doc.rejectionReason) {
+                <p class="rejection-reason">
+                  <mat-icon class="rejection-icon">info</mat-icon>
+                  {{ doc.rejectionReason }}
+                </p>
+              }
+            </div>
+            <div class="document-status">
+              <mat-chip [color]="getStatusColor(doc.status)" highlighted>
+                {{ getStatusLabel(doc.status) }}
+              </mat-chip>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <mat-paginator
+      [length]="totalCount()"
+      [pageSize]="pageSize()"
+      [pageIndex]="page() - 1"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+      [attr.aria-label]="i18n.t('documents.paginatorAria')" />
+  }
+</div>

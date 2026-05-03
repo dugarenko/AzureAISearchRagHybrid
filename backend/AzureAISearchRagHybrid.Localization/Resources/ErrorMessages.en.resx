@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationSetting_InvalidBooleanValue" xml:space="preserve">
+    <value>Value must be 'true' or 'false'.</value>
+  </data>
+  <data name="ApplicationSetting_InvalidIntegerValue" xml:space="preserve">
+    <value>Value must be a positive integer (> 0).</value>
+  </data>
+  <data name="ApplicationSetting_InvalidSelectValue" xml:space="preserve">
+    <value>The provided value is not allowed for this setting.</value>
+  </data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve">
+    <value>Invalid email or password.</value>
+  </data>
+  <data name="Auth_InvalidCurrentPassword" xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="Auth_InvalidActivationToken" xml:space="preserve">
+    <value>The activation link is invalid.</value>
+  </data>
+  <data name="Auth_ActivationTokenExpired" xml:space="preserve">
+    <value>The activation link has expired. Please register again.</value>
+  </data>
+  <data name="Auth_AccountAlreadyActive" xml:space="preserve">
+    <value>This account is already active.</value>
+  </data>
+  <data name="Auth_RefreshTokenInvalid" xml:space="preserve">
+    <value>The refresh token is invalid or has expired.</value>
+  </data>
+  <data name="Auth_RefreshTokenRevoked" xml:space="preserve">
+    <value>The refresh token has been revoked. Potential token theft detected � all sessions have been terminated.</value>
+  </data>
+  <data name="Auth_TokenRotationDisabled" xml:space="preserve">
+    <value>Token rotation is disabled.</value>
+  </data>
+  <data name="SecurityIncident_NotFound" xml:space="preserve">
+    <value>Security incident not found.</value>
+  </data>
+  <data name="SecurityIncident_AlreadyResolved" xml:space="preserve">
+    <value>This security incident is already resolved.</value>
+  </data>
+  <data name="Register_SuccessMessage" xml:space="preserve">
+    <value>Account created. Activation link has been sent to {0}.</value>
+  </data>
+  <data name="DataSource_Inactive" xml:space="preserve">
+    <value>The data source '{0}' is inactive and cannot be imported.</value>
+  </data>
+  <data name="ImportJob_AlreadyRunning" xml:space="preserve">
+    <value>An import job for data source '{0}' is already running.</value>
+  </data>
+  <data name="ImportJob_AlreadyCompleted" xml:space="preserve">
+    <value>The import job with id '{0}' is already in a terminal state ({1}) and cannot be cancelled.</value>
+  </data>
+  <data name="Config_ConnectionStringMissing" xml:space="preserve">
+    <value>Connection string 'Default' is not configured. Use User Secrets or Azure Key Vault.</value>
+  </data>
+  <data name="Config_SectionMissing" xml:space="preserve">
+    <value>Configuration section '{0}' is missing.</value>
+  </data>
+  <data name="RagSettings_SearchIndexNotConfigured" xml:space="preserve">
+    <value>Default RagSettings are not configured or search index name is not set.</value>
+  </data>
+  <data name="RagSettings_EmbeddingModelNotConfigured" xml:space="preserve">
+    <value>Default RagSettings are not configured or embedding model name is not set.</value>
+  </data>
+  <data name="Chat_DeploymentNameRequired" xml:space="preserve">
+    <value>ChatDeploymentName must be provided via RagSettings in the database.</value>
+  </data>
+  <data name="Import_EmbeddingGenerationFailed" xml:space="preserve">
+    <value>Embedding generation failed: {0}</value>
+  </data>
+  <data name="Import_SearchIndexingFailed" xml:space="preserve">
+    <value>Search indexing failed: {0}</value>
+  </data>
+  <data name="ImporterFactory_NoImporterForType" xml:space="preserve">
+    <value>No importer registered for DataSourceType: {0}</value>
+  </data>
+  <data name="AiModel_UsedByRagSettings" xml:space="preserve">
+    <value>Cannot delete an AI model that is referenced by one or more RAG settings profiles.</value>
+  </data>
+  <data name="RagSettings_IsDefault" xml:space="preserve">
+    <value>Cannot delete the default RAG settings profile. Assign a different default first.</value>
+  </data>
+  <data name="SearchIndex_UsedByRagSettings" xml:space="preserve">
+    <value>Cannot delete a search index that is referenced by one or more RAG settings profiles.</value>
+  </data>
+  <data name="PromptTemplate_IsDefault" xml:space="preserve">
+    <value>Cannot delete the default template. Set another template as default first.</value>
+  </data>
+  <data name="DocumentUpload_InvalidStatus" xml:space="preserve">
+    <value>Document is not awaiting review (current status: {0}).</value>
+  </data>
+  <data name="Exception_NotFoundById" xml:space="preserve">
+    <value>The '{0}' with id '{1}' was not found.</value>
+  </data>
+  <data name="Exception_NotFoundByName" xml:space="preserve">
+    <value>The '{0}' '{1}' was not found.</value>
+  </data>
+  <data name="Exception_Unauthorized" xml:space="preserve">
+    <value>The request is not authorized.</value>
+  </data>
+  <data name="Exception_AlreadyExists" xml:space="preserve">
+    <value>The '{0}' '{1}' already exists.</value>
+  </data>
+  <data name="Transaction_AlreadyInProgress" xml:space="preserve">
+    <value>A transaction is already in progress.</value>
+  </data>
+  <data name="Transaction_NotInProgress" xml:space="preserve">
+    <value>No transaction is in progress.</value>
+  </data>
+  <data name="IndexSchema_Empty" xml:space="preserve">
+    <value>IndexSchema is empty. Each SearchIndex row must contain a valid JSON schema from the database.</value>
+  </data>
+  <data name="IndexSchema_MissingVectorSearch" xml:space="preserve">
+    <value>IndexSchema JSON does not contain a 'vectorSearch' section.</value>
+  </data>
+  <data name="IndexSchema_MissingAlgorithmName" xml:space="preserve">
+    <value>IndexSchema JSON does not contain 'vectorSearch.algorithms[0].name'.</value>
+  </data>
+  <data name="IndexSchema_MissingProfileName" xml:space="preserve">
+    <value>IndexSchema JSON does not contain 'vectorSearch.profiles[0].name'.</value>
+  </data>
+  <data name="IndexSchema_MissingDimensions" xml:space="preserve">
+    <value>IndexSchema JSON does not contain a field with 'dimensions' (vector field).</value>
+  </data>
+  <data name="IndexSchema_MissingRequiredProperty" xml:space="preserve">
+    <value>IndexSchema JSON does not contain required property '{0}'.</value>
+  </data>
+  <data name="Error_NullValue" xml:space="preserve">
+    <value>A null value was provided.</value>
+  </data>
+  <data name="Error_Forbidden" xml:space="preserve">
+    <value>Access to the resource is forbidden.</value>
+  </data>
+  <data name="Error_InternalServerError" xml:space="preserve">
+    <value>An unexpected internal server error occurred.</value>
+  </data>
+  <data name="Error_ExternalServiceError" xml:space="preserve">
+    <value>External service '{0}' returned an error: {1}.</value>
+  </data>
+  <data name="Error_ExternalServiceTimeout" xml:space="preserve">
+    <value>External service '{0}' did not respond in time.</value>
+  </data>
+  <data name="Result_SuccessCannotHaveError" xml:space="preserve">
+    <value>A successful result cannot have an error.</value>
+  </data>
+  <data name="Result_FailureMustHaveError" xml:space="preserve">
+    <value>A failed result must have an error.</value>
+  </data>
+  <data name="Result_ValueAccessOnFailure" xml:space="preserve">
+    <value>Cannot access the value of a failed result.</value>
+  </data>
+  <data name="ValidationError_DefaultMessage" xml:space="preserve">
+    <value>One or more validation errors occurred.</value>
+  </data>
+  <data name="PagedResult_PageMustBePositive" xml:space="preserve">
+    <value>Page must be at least 1.</value>
+  </data>
+  <data name="PagedResult_PageSizeMustBePositive" xml:space="preserve">
+    <value>PageSize must be at least 1.</value>
+  </data>
+  <data name="Import_JobAlreadyInTerminalState" xml:space="preserve">
+    <value>Import job {0} is already in terminal state: {1}.</value>
+  </data>
+  <data name="Auth_AccountBlocked" xml:space="preserve">
+    <value>The account has been blocked. Please contact the administrator.</value>
+  </data>
+  <data name="User_AlreadyBlocked" xml:space="preserve">
+    <value>The user account is already blocked.</value>
+  </data>
+  <data name="User_NotBlocked" xml:space="preserve">
+    <value>The user account is not blocked.</value>
+  </data>
+  <data name="User_IsAdmin" xml:space="preserve">
+    <value>This operation cannot be performed on an administrator account.</value>
+  </data>
+</root>

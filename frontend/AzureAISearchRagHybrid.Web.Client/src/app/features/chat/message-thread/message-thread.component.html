@@ -1,0 +1,71 @@
+<div class="thread-container">
+  @if (isLoading()) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="48" />
+      <span class="loading-text">{{ i18n.t('chat.thread.loading') }}</span>
+    </div>
+  }
+
+  <div class="messages-area" #messagesContainer>
+    @if (messages().length === 0 && !isLoading()) {
+      <div class="empty-thread">
+        <mat-icon class="empty-icon">sentiment_satisfied_alt</mat-icon>
+        <h3 class="empty-heading">{{ i18n.t('chat.thread.emptyTitle') }}</h3>
+        <p class="empty-hint">{{ i18n.t('chat.thread.emptyHint') }}</p>
+      </div>
+    }
+
+    @for (msg of messages(); track msg.id) {
+      <div class="message-wrapper" [class.user]="msg.role === MessageRole.User" [class.assistant]="msg.role === MessageRole.Assistant">
+        <div class="message-bubble">
+          @if (msg.role === MessageRole.Assistant) {
+            <div class="avatar">
+              <mat-icon>sentiment_satisfied_alt</mat-icon>
+            </div>
+          }
+
+          <div class="bubble-body">
+            <div class="message-content">{{ msg.content }}</div>
+
+            @if (msg.role === MessageRole.Assistant) {
+              <div class="message-meta">
+                @if (msg.processingTimeMs) {
+                  <span class="meta-item">
+                    <mat-icon class="meta-icon">schedule</mat-icon>
+                    {{ msg.processingTimeMs }}ms
+                  </span>
+                }
+                @if (msg.tokensUsed) {
+                  <span class="meta-item">
+                    <mat-icon class="meta-icon">token</mat-icon>
+                    {{ msg.tokensUsed }} {{ i18n.t('chat.thread.tokens') }}
+                  </span>
+                }
+              </div>
+
+              @if (msg.sources?.length) {
+                <app-source-citations [sources]="msg.sources!" />
+              }
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (isSending()) {
+      <div class="message-wrapper assistant">
+        <div class="message-bubble">
+          <div class="avatar">
+            <mat-icon>sentiment_satisfied_alt</mat-icon>
+          </div>
+          <div class="bubble-body typing-indicator">
+            <mat-spinner diameter="18" />
+            <span>{{ i18n.t('chat.thread.typing') }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <app-message-input [disabled]="isSending()" (messageSent)="onSendMessage($event)" />
+</div>

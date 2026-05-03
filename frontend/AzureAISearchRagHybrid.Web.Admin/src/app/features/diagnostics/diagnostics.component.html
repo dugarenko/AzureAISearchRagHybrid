@@ -1,0 +1,103 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>monitor_heart</mat-icon>
+      {{ i18n.t('page.diagnostics') }}
+    </h1>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="runTest()"
+      [disabled]="isTesting() || isLoading()">
+      @if (isTesting()) {
+        <ng-container>
+          <mat-spinner diameter="20" />
+          <span>{{ i18n.t('diagnostics.actions.testing') }}</span>
+        </ng-container>
+      } @else {
+        <ng-container>
+          <mat-icon>play_circle</mat-icon>
+          <span>{{ i18n.t('diagnostics.actions.testNow') }}</span>
+        </ng-container>
+      }
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-center">
+      <mat-spinner diameter="56" />
+    </div>
+  } @else if (diagnostics()) {
+    @let diag = diagnostics()!;
+
+    <div class="status-banner" [class.healthy]="diag.isHealthy" [class.unhealthy]="!diag.isHealthy">
+      <div class="banner-left">
+        <mat-icon class="banner-icon">{{ diag.isHealthy ? 'check_circle' : 'warning' }}</mat-icon>
+        <div class="banner-text">
+          <span class="banner-title">
+            {{ getBannerTitle(diag.isHealthy) }}
+          </span>
+          <span class="banner-sub">
+            {{ getHealthySummary() }}
+          </span>
+        </div>
+      </div>
+      <div class="banner-right">
+        <span class="banner-time">
+          <mat-icon>schedule</mat-icon>
+          {{ i18n.t('diagnostics.banner.lastTest') }}: {{ diag.checkedAt | date:'dd.MM.yyyy HH:mm:ss' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="components-grid">
+      @for (component of diag.components; track component.name) {
+        <mat-card class="component-card" [class.card-healthy]="component.isHealthy" [class.card-unhealthy]="!component.isHealthy">
+          <mat-card-content>
+            <div class="component-header">
+              <mat-icon [class]="component.isHealthy ? 'icon-healthy' : 'icon-unhealthy'">
+                {{ getComponentIcon(component) }}
+              </mat-icon>
+              <div class="component-info">
+                <span class="component-name">{{ getComponentDisplayName(component.name) }}</span>
+                @if (component.isHealthy) {
+                  <span class="response-time">{{ component.responseTimeMs }} ms</span>
+                } @else {
+                  <span class="component-status-bad">{{ i18n.t('diagnostics.component.unavailable') }}</span>
+                }
+              </div>
+              <div class="status-dot" [class.dot-healthy]="component.isHealthy" [class.dot-unhealthy]="!component.isHealthy"></div>
+            </div>
+
+            @if (!component.isHealthy && component.errorMessage) {
+              <mat-divider class="card-divider" />
+              <div class="error-section">
+                <mat-icon class="error-icon">error_outline</mat-icon>
+                <p class="error-text">{{ component.errorMessage }}</p>
+              </div>
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+
+      @empty {
+        <div class="empty-state">
+          <mat-icon>cable</mat-icon>
+          <span>{{ i18n.t('diagnostics.empty.noDataAfterTest') }}</span>
+        </div>
+      }
+    </div>
+
+  } @else {
+    <div class="empty-state">
+      <mat-icon>monitor_heart</mat-icon>
+      <span>{{ i18n.t('diagnostics.empty.promptRun') }}</span>
+      <button mat-stroked-button color="primary" (click)="runTest()">
+        <mat-icon>play_circle</mat-icon>
+        {{ i18n.t('diagnostics.actions.runDiagnostics') }}
+      </button>
+    </div>
+  }
+
+</div>

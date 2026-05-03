@@ -1,0 +1,69 @@
+CI/CD Pipeline w Azure DevOps — SkayTek Dev Wiki
+
+Kategoria: devops
+Typ: wiki
+Tagi: azure-devops, pipeline, yml, deployment, ci, cd, build, test
+
+== Przegląd architektury CI/CD ==
+
+W SkayTek stosujemy w pełni zautomatyzowany pipeline CI/CD oparty na Azure DevOps Pipelines. Każdy push do brancha feature lub bugfix uruchamia pipeline CI (Continuous Integration). Merge do develop uruchamia pipeline CD na środowisko testowe. Merge do main uruchamia pipeline CD na środowisko produkcyjne z wymaganym ręcznym zatwierdzeniem (approval gate).
+
+== Struktura pliku pipeline YAML ==
+
+Główny plik pipeline to azure-pipelines.yml w katalogu głównym repozytorium. Stosujemy strukturę wieloetapową (multi-stage pipeline):
+
+Etap 1 — Build and Test:
+- Przywrócenie zależności (dotnet restore, npm install)
+- Kompilacja (dotnet build --configuration Release)
+- Testy jednostkowe (dotnet test)
+- Budowa frontendu Angular (ng build --configuration production)
+- Publikacja artefaktów
+
+Etap 2 — Deploy to Test (tylko develop/main):
+- Pobranie artefaktów z etapu 1
+- Uruchomienie migracji bazy danych (sqlcmd z plikami Seed)
+- Deployment do Azure App Service (slot staging)
+- Smoke testy (podstawowe wywołania HTTP do endpointów health)
+- Swap slotów (staging → production slot środowiska testowego)
+
+Etap 3 — Deploy to Production (tylko main, wymaga approval):
+- Approval gate — wymagana akceptacja przez Tech Leada
+- Pobranie tych samych artefaktów co w etapie 1
+- Uruchomienie migracji produkcyjnych (z potwierdzeniem)
+- Deployment do Azure App Service — Production
+- Smoke testy produkcyjne
+- Powiadomienie na kanale Teams #deployments
+
+== Zmienne i sekrety ==
+
+Sekrety (connection stringi, klucze API) przechowywane są w Azure Key Vault, podłączonym do Library grupy zmiennych w Azure DevOps. Nigdy nie umieszczaj sekretów bezpośrednio w pliku YAML. W pliku pipeline odwołuj się przez: $(ConnectionString-SqlServer) lub $(AzureOpenAI-ApiKey).
+
+Zmienne środowiskowe (nie-sekretne) można definiować bezpośrednio w sekcji variables pliku YAML lub w grupie zmiennych Library.
+
+== Uruchamianie testów ==
+
+Pipeline uruchamia testy jednostkowe poleceniem dotnet test z parametrem --collect "XPlat Code Coverage". Wyniki coverage są publikowane jako artefakt i widoczne w zakładce Tests w Azure DevOps. Próg minimalnego pokrycia kodu wynosi 70% — pipeline zakończy się błędem jeśli próg nie zostanie osiągnięty. Testy integracyjne uruchamiane są tylko na środowisku testowym, nie blokują branchy feature.
+
+== Zarządzanie wersjami aplikacji ==
+
+Wersjonowanie bazuje na tagach Git w formacie SemVer: v1.2.3. Numer wersji jest automatycznie wstrzykiwany do artefaktu przez pipeline z GitVersion. Wersja jest widoczna w Swagger UI i na stronie /health backendu.
+
+== Rollback ==
+
+W przypadku problemów po deploymencie na produkcję:
+1. Natychmiastowy rollback: Azure Portal → App Service → Deployment slots → Swap (przywraca poprzedni slot)
+2. Rollback kodu: revert ostatniego merge commita w main, push do main, ponowny deploy przez pipeline
+3. Rollback bazy danych: przywrócenie z automatycznego backupu Azure SQL (RPO 5 minut dla planu Business Critical)
+
+Rollback bazy jest operacją ręczną i wymaga akceptacji CTO. Czas przywrócenia to zazwyczaj 15-30 minut.
+
+== Powiadomienia ==
+
+Pipeline wysyła powiadomienia do Teams:
+- Kanał #build-status: wszystkie buildy (sukces i błąd)
+- Kanał #deployments: wyłącznie deploymenty produkcyjne
+- E-mail do autora commita przy błędzie buildu na develop/main
+
+== Dobre praktyki ==
+
+Nie commituj do brancha main bezpośrednio — zawsze przez pull request. Nazwy branchy muszą zaczynać się od feature/, bugfix/, hotfix/ lub release/. Pipeline zakończy się błędem przy ostrzeżeniach kompilatora (TreatWarningsAsErrors=true). Dbaj o szybkie testy — całość CI powinna kończyć się w mniej niż 8 minut. Używaj cache'owania paczek NuGet i npm aby przyspieszyć buildy.

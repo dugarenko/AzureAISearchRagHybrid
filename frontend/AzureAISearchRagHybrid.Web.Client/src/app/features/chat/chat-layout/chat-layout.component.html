@@ -1,0 +1,93 @@
+<div class="chat-layout">
+  <mat-toolbar class="toolbar">
+    <div class="toolbar-brand" [class.mobile]="isMobileView()" [style.width.px]="isMobileView() ? null : sidebarWidth()">
+      @if (isMobileView()) {
+        <button mat-icon-button (click)="toggleSidebar()" class="menu-btn" [attr.aria-label]="i18n.t('toolbar.openMenu')">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <img class="brand-icon" src="favicon.svg" alt="RAG Client logo" />
+      <span class="app-title">{{ i18n.t('app.clientTitle') }}</span>
+    </div>
+    <span class="spacer"></span>
+
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="themeMenu"
+      [matTooltip]="i18n.t('toolbar.selectTheme')"
+      [attr.aria-label]="i18n.t('toolbar.selectTheme')">
+      <mat-icon>palette</mat-icon>
+    </button>
+
+    <mat-menu #themeMenu="matMenu" class="toolbar-picker-menu theme-picker-menu" xPosition="before">
+      <button mat-menu-item class="toolbar-picker-item theme-menu-item" (click)="selectTheme('light')">
+        <span class="theme-dot light"></span>
+        <span class="menu-item-label">{{ i18n.t('toolbar.theme.light') }}</span>
+        <span class="menu-item-trailing">
+          <mat-icon class="theme-type-icon">light_mode</mat-icon>
+          @if (currentTheme() === 'light') {
+            <mat-icon class="check-icon">check</mat-icon>
+          }
+        </span>
+      </button>
+      <button mat-menu-item class="toolbar-picker-item theme-menu-item" (click)="selectTheme('dark')">
+        <span class="theme-dot dark"></span>
+        <span class="menu-item-label">{{ i18n.t('toolbar.theme.dark') }}</span>
+        <span class="menu-item-trailing">
+          <mat-icon class="theme-type-icon">dark_mode</mat-icon>
+          @if (currentTheme() === 'dark') {
+            <mat-icon class="check-icon">check</mat-icon>
+          }
+        </span>
+      </button>
+    </mat-menu>
+
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="languageMenu"
+      [matTooltip]="i18n.t('toolbar.selectLanguage')"
+      [attr.aria-label]="i18n.t('toolbar.selectLanguage')">
+      <mat-icon>translate</mat-icon>
+    </button>
+
+    <mat-menu #languageMenu="matMenu" class="toolbar-picker-menu language-picker-menu" xPosition="before">
+      @for (locale of locales(); track locale) {
+        <button mat-menu-item class="toolbar-picker-item language-menu-item" (click)="selectLocale(locale)">
+          <span class="menu-item-label">{{ getLocaleLabel(locale) }}</span>
+          @if (currentLocale() === locale) {
+            <span class="menu-item-trailing">
+              <mat-icon class="check-icon">check</mat-icon>
+            </span>
+          }
+        </button>
+      }
+    </mat-menu>
+
+    <button mat-icon-button routerLink="/documents" [attr.aria-label]="i18n.t('toolbar.documents')" [matTooltip]="i18n.t('toolbar.documents')">
+      <mat-icon>description</mat-icon>
+    </button>
+    <button mat-icon-button routerLink="/settings" [attr.aria-label]="i18n.t('toolbar.settings')" [matTooltip]="i18n.t('toolbar.settings')">
+      <mat-icon>tune</mat-icon>
+    </button>
+    <button mat-icon-button routerLink="/change-password" [attr.aria-label]="i18n.t('toolbar.changePassword')" [matTooltip]="i18n.t('toolbar.changePassword')">
+      <mat-icon>lock_reset</mat-icon>
+    </button>
+    <button mat-icon-button (click)="onLogout()" [attr.aria-label]="i18n.t('toolbar.logout')" [matTooltip]="i18n.t('toolbar.logout')">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <mat-drawer-container class="container" autosize>
+    <mat-drawer [mode]="isMobileView() ? 'over' : 'side'" [opened]="sidebarOpen()" class="sidenav"
+                [style.width.px]="sidebarWidth()">
+      <app-conversation-sidebar (conversationSelected)="onConversationSelected($event)" />
+      @if (!isMobileView()) {
+        <div class="resize-handle" (mousedown)="onResizeStart($event)"></div>
+      }
+    </mat-drawer>
+
+    <mat-drawer-content class="main-content">
+      <router-outlet />
+    </mat-drawer-content>
+  </mat-drawer-container>
+</div>

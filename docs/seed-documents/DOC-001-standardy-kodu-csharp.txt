@@ -1,0 +1,46 @@
+Standardy pisania kodu w C# — SkayTek Dev Wiki
+
+Kategoria: development
+Typ: wiki
+Tagi: csharp, clean-code, naming, solid, code-review
+
+== Wprowadzenie ==
+
+Niniejszy dokument opisuje obowiązujące w firmie SkayTek standardy pisania kodu w języku C#. Przestrzeganie tych zasad jest wymagane od wszystkich deweloperów i podlega weryfikacji podczas code review. Celem jest utrzymanie jednolitego, czytelnego i łatwego do utrzymania kodu w całej organizacji.
+
+== Konwencje nazewnictwa ==
+
+Nazwy klas, interfejsów i enumów piszemy w stylu PascalCase. Metody publiczne i właściwości również PascalCase. Zmienne lokalne i parametry metod piszemy w camelCase. Stałe (const) piszemy UPPER_SNAKE_CASE lub PascalCase — dopuszczalne oba style, ale w obrębie jednego projektu należy zachować spójność. Pola prywatne poprzedzamy podkreślnikiem: _myField.
+
+Interfejsy zawsze zaczynają się od litery I: IRepository, ISearchService. Klasy generyczne powinny mieć opisowe parametry typów: TEntity, TResult, TKey — unikamy pojedynczego T jeśli kontekst jest jasny.
+
+== Zasady SOLID ==
+
+Single Responsibility Principle (SRP) — każda klasa ma dokładnie jeden powód do zmiany. Jeśli klasa obsługuje zarówno logikę biznesową, jak i zapis do bazy danych, należy ją rozdzielić. Open/Closed Principle (OCP) — klasy powinny być otwarte na rozszerzanie, ale zamknięte na modyfikacje. Stosuj wzorzec strategii lub wstrzykiwanie zależności zamiast if/switch po typie. Liskov Substitution Principle (LSP) — podklasy muszą być wymienne z klasami bazowymi. Interface Segregation Principle (ISP) — wiele wyspecjalizowanych interfejsów jest lepsze od jednego ogólnego. Dependency Inversion Principle (DIP) — zależności od abstrakcji, nie od konkretnych implementacji.
+
+== Wzorzec Clean Architecture ==
+
+Projekt stosuje architekturę warstwową: Core → Application → Infrastructure → API. Warstwa Core nie może zależeć od żadnej innej warstwy — zawiera encje, interfejsy i enumeracje. Warstwa Application implementuje logikę biznesową przy użyciu CQRS (MediatR). Warstwa Infrastructure implementuje interfejsy zdefiniowane w Core (repozytoria, serwisy zewnętrzne). Warstwa API to warstwa prezentacji — kontrolery przyjmują żądania i delegują do MediatR.
+
+Zabronione jest bezpośrednie odwoływanie się z Application do klasy z Infrastructure. Każda zależność zewnętrzna przechodzi przez interfejs z Core.Interfaces.
+
+== Obsługa błędów — wzorzec Result ==
+
+Zamiast rzucać wyjątki dla przewidywalnych błędów, używamy wzorca Result<T>. Metody zwracają Result.Success(value) lub Result.Failure(Error.NotFound(...)), Result.Failure(Error.ValidationError(...)). Wyjątki rzucamy tylko dla sytuacji naprawdę wyjątkowych (błędy infrastruktury, naruszenia kontraktu). W kontrolerach metoda HandleResult(result) automatycznie mapuje Result na odpowiedni kod HTTP.
+
+== Asynchroniczność ==
+
+Wszystkie operacje I/O (baza danych, HTTP, plik) muszą być asynchroniczne. Nazwy metod asynchronicznych kończą się na Async. Zawsze przekazuj CancellationToken do wywołań asynchronicznych. Unikaj .Result i .Wait() — mogą powodować deadlocki w ASP.NET Core.
+
+== Code review checklist ==
+
+Przed wysłaniem pull requesta upewnij się, że:
+- Nie ma ostrzeżeń kompilatora (warnings są traktowane jako błędy w CI)
+- Nowe klasy publiczne mają testy jednostkowe (coverage min. 80% dla Application layer)
+- Nie ma hardkodowanych connection stringów ani kluczy API
+- Wszystkie nowe endpointy mają atrybuty autoryzacji
+- Migracje EF Core są uwzględnione jeśli zmieniono model danych
+
+== Formatowanie kodu ==
+
+Projekt używa pliku .editorconfig i StyleCop. Wcięcia: 4 spacje (bez tabulatorów). Klamry otwierające na nowej linii (Allman style). Maksymalna długość linii: 140 znaków. Plik .cs kończy się pustą linią.

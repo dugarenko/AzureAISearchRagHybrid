@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Ressource nicht gefunden.</value>
+  </data>
+  <data name="Error_Unauthorized" xml:space="preserve">
+    <value>Nicht autorisiert.</value>
+  </data>
+  <data name="Error_Forbidden" xml:space="preserve">
+    <value>Zugriff verweigert.</value>
+  </data>
+  <data name="Error_Conflict" xml:space="preserve">
+    <value>Datenkonflikt.</value>
+  </data>
+  <data name="Error_InternalServer" xml:space="preserve">
+    <value>Interner Serverfehler.</value>
+  </data>
+  <data name="Error_ValidationFailed" xml:space="preserve">
+    <value>Eingabedaten sind ungültig.</value>
+  </data>
+  <data name="Error_ExternalService" xml:space="preserve">
+    <value>Fehler eines externen Dienstes.</value>
+  </data>
+  <data name="Title_NotFound" xml:space="preserve">
+    <value>Nicht gefunden</value>
+  </data>
+  <data name="Title_Unauthorized" xml:space="preserve">
+    <value>Nicht autorisiert</value>
+  </data>
+  <data name="Title_Conflict" xml:space="preserve">
+    <value>Konflikt</value>
+  </data>
+  <data name="Title_InternalServerError" xml:space="preserve">
+    <value>Interner Serverfehler</value>
+  </data>
+  <data name="Title_ValidationFailed" xml:space="preserve">
+    <value>Validierungsfehler</value>
+  </data>
+  <data name="Title_BadRequest" xml:space="preserve">
+    <value>Ungültige Anforderung</value>
+  </data>
+  <data name="Title_RequestCancelled" xml:space="preserve">
+    <value>Anfrage abgebrochen</value>
+  </data>
+  <data name="Detail_RequestCancelled" xml:space="preserve">
+    <value>Die Anfrage wurde abgebrochen.</value>
+  </data>
+  <data name="Detail_AccessDenied" xml:space="preserve">
+    <value>Zugriff verweigert.</value>
+  </data>
+  <data name="Detail_UnexpectedError" xml:space="preserve">
+    <value>Ein unerwarteter Fehler ist aufgetreten.</value>
+  </data>
+  <data name="Conversation_DefaultTitle" xml:space="preserve">
+    <value>Neues Gespräch</value>
+  </data>
+
+  <!-- RAG Prompt -->
+  <data name="Rag_ContextHeader" xml:space="preserve">
+    <value>=== KONTEXT AUS QUELLEN ===</value>
+  </data>
+  <data name="Rag_ContextSourceLabel" xml:space="preserve">
+    <value>[QUELLE {0}]: {1}</value>
+  </data>
+  <data name="Rag_ContextFooter" xml:space="preserve">
+    <value>=== ENDE DES KONTEXTS ===</value>
+  </data>
+  <data name="Rag_ContextInstruction" xml:space="preserve">
+    <value>Antworten Sie AUSSCHLIEßLICH auf Basis der obigen Quellen. Zitieren Sie diese mit [QUELLE N]. Erfinden Sie keine Informationen außerhalb des Kontexts.</value>
+  </data>
+</root>

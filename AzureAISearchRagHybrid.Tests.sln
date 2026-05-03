@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureAISearchRagHybrid.Tests.Integration", "tests\AzureAISearchRagHybrid.Tests.Integration\AzureAISearchRagHybrid.Tests.Integration.csproj", "{A25AF2C4-ECB2-048B-198A-3BB5BCFDD013}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureAISearchRagHybrid.Tests.Unit", "tests\AzureAISearchRagHybrid.Tests.Unit\AzureAISearchRagHybrid.Tests.Unit.csproj", "{858D84AF-EC48-D09B-B32A-5ED9C6F7AC98}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A25AF2C4-ECB2-048B-198A-3BB5BCFDD013}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A25AF2C4-ECB2-048B-198A-3BB5BCFDD013}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A25AF2C4-ECB2-048B-198A-3BB5BCFDD013}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A25AF2C4-ECB2-048B-198A-3BB5BCFDD013}.Release|Any CPU.Build.0 = Release|Any CPU
+		{858D84AF-EC48-D09B-B32A-5ED9C6F7AC98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{858D84AF-EC48-D09B-B32A-5ED9C6F7AC98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{858D84AF-EC48-D09B-B32A-5ED9C6F7AC98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{858D84AF-EC48-D09B-B32A-5ED9C6F7AC98}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B12EA9BF-7581-47EC-A4BF-092C612F69AE}
+	EndGlobalSection
+EndGlobal

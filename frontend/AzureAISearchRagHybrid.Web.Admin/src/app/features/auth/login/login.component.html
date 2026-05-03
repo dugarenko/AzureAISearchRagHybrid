@@ -1,0 +1,148 @@
+<div class="login-container">
+  <div class="login-shell">
+    <section class="login-hero">
+      <div class="hero-toolbar">
+        <button
+          mat-icon-button
+          [matMenuTriggerFor]="themeMenu"
+          [matTooltip]="i18n.t('toolbar.selectTheme')"
+          [attr.aria-label]="i18n.t('toolbar.selectTheme')">
+          <mat-icon>palette</mat-icon>
+        </button>
+
+        <mat-menu #themeMenu="matMenu" class="toolbar-picker-menu theme-picker-menu" xPosition="before">
+          @for (scheme of themeOptions; track scheme.name) {
+            <button mat-menu-item class="toolbar-picker-item theme-menu-item" (click)="selectTheme(scheme)">
+              <span class="theme-dot" [style.background]="scheme.primaryColor"></span>
+              <span class="menu-item-label">{{ getThemeDisplayName(scheme) }}</span>
+              <span class="menu-item-trailing">
+                <mat-icon class="theme-type-icon">{{ scheme.isDark ? 'dark_mode' : 'light_mode' }}</mat-icon>
+                @if (isSchemeSelected(scheme)) {
+                  <mat-icon class="check-icon">check</mat-icon>
+                }
+              </span>
+            </button>
+          }
+        </mat-menu>
+
+        <button
+          mat-icon-button
+          [matMenuTriggerFor]="languageMenu"
+          [matTooltip]="i18n.t('toolbar.selectLanguage')"
+          [attr.aria-label]="i18n.t('toolbar.selectLanguage')">
+          <mat-icon>translate</mat-icon>
+        </button>
+
+        <mat-menu #languageMenu="matMenu" class="toolbar-picker-menu language-picker-menu" xPosition="before">
+          @for (locale of locales(); track locale) {
+            <button mat-menu-item class="toolbar-picker-item language-menu-item" (click)="selectLocale(locale)">
+              <span class="menu-item-label">{{ getLocaleLabel(locale) }}</span>
+              @if (currentLocale() === locale) {
+                <mat-icon class="check-icon">check</mat-icon>
+              }
+            </button>
+          }
+        </mat-menu>
+      </div>
+
+      <span class="hero-eyebrow">{{ i18n.t('login.hero.eyebrow') }}</span>
+      <h1>{{ i18n.t('login.hero.title') }}</h1>
+      <p>{{ i18n.t('login.hero.description') }}</p>
+
+      <div class="hero-tags">
+        <span>{{ i18n.t('login.hero.tag.azureSearch') }}</span>
+        <span>{{ i18n.t('login.hero.tag.sqlVectors') }}</span>
+        <span>{{ i18n.t('login.hero.tag.hybrid') }}</span>
+      </div>
+
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="flow-node ingest">
+          <mat-icon>description</mat-icon>
+          <span>{{ i18n.t('login.hero.flow.ingest') }}</span>
+        </div>
+        <div class="flow-node index">
+          <mat-icon>hub</mat-icon>
+          <span>{{ i18n.t('login.hero.flow.index') }}</span>
+        </div>
+        <div class="flow-node answer">
+          <mat-icon>auto_awesome</mat-icon>
+          <span>{{ i18n.t('login.hero.flow.answer') }}</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span>{{ i18n.t('login.hero.stat.latencyLabel') }}</span>
+          <strong>{{ i18n.t('login.hero.stat.latencyValue') }}</strong>
+        </div>
+        <div class="stat-card">
+          <span>{{ i18n.t('login.hero.stat.recallLabel') }}</span>
+          <strong>{{ i18n.t('login.hero.stat.recallValue') }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <mat-card class="login-card">
+      <mat-card-header>
+        <div class="login-header">
+          <mat-icon class="login-icon">admin_panel_settings</mat-icon>
+          <mat-card-title>{{ i18n.t('login.title') }}</mat-card-title>
+          <mat-card-subtitle>{{ i18n.t('login.subtitle') }}</mat-card-subtitle>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('login.email') }}</mat-label>
+            <input matInput formControlName="email" type="email" autocomplete="email" />
+            <mat-icon matPrefix>email</mat-icon>
+            @if (emailControl.hasError('required') && emailControl.touched) {
+              <mat-error>{{ i18n.t('login.errors.emailRequired') }}</mat-error>
+            }
+            @if (emailControl.hasError('email') && emailControl.touched) {
+              <mat-error>{{ i18n.t('login.errors.emailInvalid') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('login.password') }}</mat-label>
+            <input
+              matInput
+              formControlName="password"
+              [type]="hidePassword() ? 'password' : 'text'"
+              autocomplete="current-password" />
+            <mat-icon matPrefix>lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" (click)="togglePassword()">
+              <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if (passwordControl.hasError('required') && passwordControl.touched) {
+              <mat-error>{{ i18n.t('login.errors.passwordRequired') }}</mat-error>
+            }
+            @if (passwordControl.hasError('minlength') && passwordControl.touched) {
+              <mat-error>{{ i18n.t('login.errors.passwordMinLength') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            class="submit-btn"
+            [disabled]="isLoading()">
+            <span class="btn-content">
+              @if (isLoading()) {
+                <mat-spinner diameter="20" />
+              } @else {
+                <mat-icon>login</mat-icon>
+              }
+              <span>{{ i18n.t('login.submit') }}</span>
+            </span>
+          </button>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

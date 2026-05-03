@@ -1,0 +1,184 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <button mat-stroked-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      {{ i18n.t('importJobDetail.back') }}
+    </button>
+    <h1 class="page-title">{{ i18n.t('importJobDetail.title') }}</h1>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-center">
+      <mat-spinner diameter="56" />
+    </div>
+  } @else if (job()) {
+    @let j = job()!;
+
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="title-icon">storage</mat-icon>
+          {{ j.dataSourceName || '—' }}
+        </mat-card-title>
+        <mat-card-subtitle>{{ i18n.t('importJobDetail.subtitle', { id: j.id }) }}</mat-card-subtitle>
+        <div class="header-chip">
+          <mat-chip [class]="getJobStatusCss(j)">
+            @if (isRunning(j)) {
+              <mat-spinner diameter="12" class="chip-spinner" />
+            }
+            {{ getJobStatusLabel(j) }}
+          </mat-chip>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>{{ i18n.t('importJobDetail.progress') }}</span>
+            <span class="progress-pct">{{ j.progressPercent }}%</span>
+          </div>
+          <mat-progress-bar
+            [mode]="isRunning(j) ? 'buffer' : 'determinate'"
+            [value]="j.progressPercent"
+            class="big-progress" />
+        </div>
+
+        <mat-divider class="divider" />
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">{{ i18n.t('importJobDetail.totalRecords') }}</span>
+            <span class="stat-value">{{ j.totalItems }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">{{ i18n.t('importJobDetail.processedRecords') }}</span>
+            <span class="stat-value text-green">{{ j.processedItems }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">{{ i18n.t('importJobDetail.failedRecords') }}</span>
+            <span class="stat-value" [class.text-red]="j.failedItems > 0">{{ j.failedItems }}</span>
+          </div>
+          @if (j.skippedItems > 0) {
+            <div class="stat-item">
+              <span class="stat-label">{{ i18n.t('importJobDetail.skippedRecords') }}</span>
+              <span class="stat-value text-muted">{{ j.skippedItems }}</span>
+            </div>
+          }
+        </div>
+
+        @if (isNothingToImport(j)) {
+          <mat-divider class="divider" />
+          <mat-card class="info-card">
+            <mat-card-content>
+              <div class="info-header">
+                <mat-icon>info</mat-icon>
+                <span>{{ i18n.t('importJobDetail.allIndexed') }}</span>
+              </div>
+              <p class="info-message">{{ i18n.t('importJobDetail.allIndexedHint') }}</p>
+            </mat-card-content>
+          </mat-card>
+        }
+
+        <mat-divider class="divider" />
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <mat-icon>schedule</mat-icon>
+            <div>
+              <span class="meta-label">{{ i18n.t('importJobDetail.createdAt') }}</span>
+              <span class="meta-value">{{ j.createdAt | date:'dd.MM.yyyy HH:mm:ss' }}</span>
+            </div>
+          </div>
+          @if (j.startedAt) {
+            <div class="meta-item">
+              <mat-icon>play_circle</mat-icon>
+              <div>
+                <span class="meta-label">{{ i18n.t('importJobDetail.startedAt') }}</span>
+                <span class="meta-value">{{ j.startedAt | date:'dd.MM.yyyy HH:mm:ss' }}</span>
+              </div>
+            </div>
+          }
+          @if (j.completedAt) {
+            <div class="meta-item">
+              <mat-icon>check_circle</mat-icon>
+              <div>
+                <span class="meta-label">{{ i18n.t('importJobDetail.completedAt') }}</span>
+                <span class="meta-value">{{ j.completedAt | date:'dd.MM.yyyy HH:mm:ss' }}</span>
+              </div>
+            </div>
+          }
+        </div>
+
+        @if (j.errorMessage || (j.failedItems > 0 && (!j.items || j.items.length === 0))) {
+          <mat-divider class="divider" />
+          <mat-card class="error-card">
+            <mat-card-content>
+              <div class="error-header">
+                <mat-icon>error</mat-icon>
+                <span>{{ i18n.t('importJobDetail.errorTitle') }}</span>
+              </div>
+              @if (j.errorMessage) {
+                <p class="error-message">{{ j.errorMessage }}</p>
+              } @else {
+                <p class="error-message">
+                  {{ i18n.t('importJobDetail.itemsFailedHint', { count: j.failedItems }) }}
+                </p>
+              }
+            </mat-card-content>
+          </mat-card>
+        }
+
+        @if (j.items && j.items.length > 0) {
+          <mat-divider class="divider" />
+          <div class="items-section">
+            <h3 class="items-title">
+              <mat-icon>list</mat-icon>
+              {{ i18n.t('importJobDetail.itemsTitle') }}
+            </h3>
+            <table mat-table [dataSource]="j.items" class="items-table">
+
+              <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef>{{ i18n.t('importJobDetail.itemDocument') }}</th>
+                <td mat-cell *matCellDef="let item">
+                  <span class="item-title" [matTooltip]="item.externalId">{{ item.title || item.externalId }}</span>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.status') }}</th>
+                <td mat-cell *matCellDef="let item">
+                  <mat-chip [class]="getItemStatusCss(item.status)">
+                    {{ getItemStatusLabel(item.status) }}
+                  </mat-chip>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="errorMessage">
+                <th mat-header-cell *matHeaderCellDef>{{ i18n.t('importJobDetail.itemError') }}</th>
+                <td mat-cell *matCellDef="let item">
+                  @if (item.errorMessage) {
+                    <span class="item-error" [matTooltip]="item.errorMessage">
+                      {{ item.errorMessage }}
+                    </span>
+                  } @else {
+                    <span class="item-ok">—</span>
+                  }
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="processingTimeMs">
+                <th mat-header-cell *matHeaderCellDef>{{ i18n.t('importJobDetail.itemTime') }}</th>
+                <td mat-cell *matCellDef="let item">{{ formatMs(item.processingTimeMs) }}</td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="itemColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: itemColumns;"></tr>
+            </table>
+          </div>
+        }
+
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

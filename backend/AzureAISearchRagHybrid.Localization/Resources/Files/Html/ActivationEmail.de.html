@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</head>
+<body style="margin:0;padding:0;background:#f4f6fb;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:40px 0;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0"
+             style="background:#ffffff;border-radius:12px;overflow:hidden;
+                    box-shadow:0 4px 24px rgba(0,0,0,0.08);">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:linear-gradient(135deg,#3f51b5,#5c6bc0);
+                     padding:36px 40px;text-align:center;">
+            <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;
+                       letter-spacing:-0.5px;">Azure AI Search RAG</h1>
+            <p style="margin:6px 0 0;color:rgba(255,255,255,0.8);font-size:13px;">
+              Hybrid Assistant
+            </p>
+          </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+          <td style="padding:40px;">
+            <p style="margin:0 0 16px;font-size:15px;color:#333;">
+              Hallo <strong>{{FullName}}</strong>,
+            </p>
+            <p style="margin:0 0 24px;font-size:15px;color:#555;line-height:1.6;">
+              Vielen Dank für Ihre Registrierung. Um Ihr Konto zu aktivieren und sich anzumelden,
+              klicken Sie bitte auf den folgenden Button.
+            </p>
+
+            <!-- CTA button -->
+            <table cellpadding="0" cellspacing="0" style="margin:0 auto 28px;">
+              <tr>
+                <td style="background:linear-gradient(135deg,#3f51b5,#5c6bc0);
+                           border-radius:10px;padding:0;">
+                  <a href="{{ActivationUrl}}"
+                     style="display:inline-block;padding:16px 40px;
+                            color:#ffffff;font-size:15px;font-weight:700;
+                            text-decoration:none;letter-spacing:0.3px;">
+                    Konto aktivieren
+                  </a>
+                </td>
+              </tr>
+            </table>
+
+            <p style="margin:0 0 8px;font-size:13px;color:#888;">
+              Falls der Button nicht funktioniert, kopieren Sie den folgenden Link in Ihren Browser:
+            </p>
+            <p style="margin:0 0 28px;word-break:break-all;">
+              <a href="{{ActivationUrl}}" style="color:#3f51b5;font-size:13px;">
+                {{ActivationUrl}}
+              </a>
+            </p>
+
+            <hr style="border:none;border-top:1px solid #eee;margin:0 0 20px;"/>
+
+            <p style="margin:0;font-size:12px;color:#aaa;line-height:1.5;">
+              Dieser Link ist {{ExpiryHours}}&nbsp;Stunden gültig.
+              Wenn Sie kein Konto in dieser Anwendung erstellt haben, ignorieren Sie diese Nachricht.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

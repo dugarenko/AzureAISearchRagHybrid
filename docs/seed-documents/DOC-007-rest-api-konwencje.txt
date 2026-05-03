@@ -1,0 +1,84 @@
+REST API — konwencje i standardy SkayTek
+
+Kategoria: development
+Typ: wiki
+Tagi: api, rest, http, versioning, swagger, openapi, naming, conventions
+
+== Wersjonowanie API ==
+
+Wszystkie publiczne API stosują wersjonowanie przez ścieżkę URL: /api/v1/zasób. Aktualnie obowiązuje wersja v1. Gdy konieczna jest zmiana łamiąca wsteczną kompatybilność, tworzymy v2 i przez minimum 6 miesięcy utrzymujemy obie wersje równolegle. Wycofanie wersji następuje po powiadomieniu wszystkich konsumentów API.
+
+== Nazewnictwo zasobów ==
+
+Nazwy zasobów zawsze w liczbie mnogiej, małymi literami, wyrazy rozdzielone myślnikiem:
+- /api/v1/users — lista użytkowników
+- /api/v1/users/{id} — konkretny użytkownik
+- /api/v1/conversations/{id}/messages — wiadomości w konwersacji
+- /api/v1/import-jobs — zadania importu (myślnik, nie camelCase)
+
+Nigdy: /api/v1/getUsers, /api/v1/usersList, /api/v1/User (wielka litera)
+
+== Metody HTTP i ich semantyka ==
+
+GET — pobieranie zasobu lub listy, idempotentne, bez side effectów. Nigdy nie używaj GET do operacji zmieniających stan.
+POST — tworzenie nowego zasobu (zwraca 201 Created z nagłówkiem Location). Może też służyć do operacji które nie pasują do innych metod (np. POST /login, POST /documents/search).
+PUT — pełna aktualizacja zasobu (zamiana wszystkich pól). Idempotentne.
+PATCH — częściowa aktualizacja (tylko zmienione pola). Używaj gdy klient wysyła tylko delta.
+DELETE — usunięcie zasobu. Zwraca 204 No Content. Idempotentne — DELETE na nieistniejącym zasobie zwraca też 204 (nie 404).
+
+== Kody odpowiedzi HTTP ==
+
+200 OK — operacja GET lub PUT zakończona sukcesem z body
+201 Created — zasób pomyślnie utworzony przez POST; nagłówek Location wskazuje na nowy zasób
+204 No Content — sukces bez body (DELETE, niektóre PUT/PATCH)
+400 Bad Request — niepoprawne dane wejściowe; body zawiera szczegółowy błąd walidacji
+401 Unauthorized — brak lub nieważny token uwierzytelnienia
+403 Forbidden — użytkownik jest uwierzytelniony, ale nie ma uprawnień do zasobu
+404 Not Found — zasób nie istnieje
+409 Conflict — zasób istnieje lub stan nie pozwala na operację (np. próba modyfikacji zablokowanego rekordu)
+422 Unprocessable Entity — dane syntaktycznie poprawne, ale semantycznie nieprawidłowe (np. data w przeszłości)
+429 Too Many Requests — rate limiting; nagłówek Retry-After wskazuje kiedy ponawiać
+500 Internal Server Error — nieoczekiwany błąd serwera; nie ujawniaj szczegółów stosu w odpowiedzi
+
+== Format odpowiedzi błędów ==
+
+Wszystkie błędy zwracają spójny JSON:
+{
+  "code": "Conversation.NotFound",
+  "message": "Conversation with id 123 was not found.",
+  "details": null
+}
+
+Dla błędów walidacji (400) details zawiera tablicę z detalami per pole:
+{
+  "code": "Validation.Failed",
+  "message": "One or more validation errors occurred.",
+  "details": [
+    { "field": "email", "message": "Email address is required." }
+  ]
+}
+
+== Paginacja ==
+
+Paginacja przez parametry query string: page (1-based) i pageSize (domyślnie 20, max 100). Odpowiedź opakowuje wyniki w obiekt PagedResult:
+{
+  "items": [...],
+  "totalCount": 150,
+  "page": 1,
+  "pageSize": 20,
+  "totalPages": 8
+}
+
+Nie stosujemy paginacji cursor-based (offset jest wystarczający dla naszych przypadków użycia).
+
+== Swagger / OpenAPI ==
+
+Każde API musi mieć kompletną dokumentację Swagger dostępną pod /swagger. Wszystkie endpointy muszą mieć XML comments z opisem, parametrami i możliwymi kodami odpowiedzi. Atrybuty [ProducesResponseType] są obowiązkowe dla każdego endpointu. Swagger UI jest dostępny na wszystkich środowiskach (dev, test) — na produkcji wyłączony z uwagi na bezpieczeństwo. Plik OpenAPI JSON eksportowany jest jako artefakt w pipeline i używany do generowania SDK klienta.
+
+== Uwierzytelnianie ==
+
+API używa JWT Bearer tokens. Token przekazujemy w nagłówku Authorization: Bearer {token}. Token zawiera: userId, email, roles, expiry. Czas życia tokenu: 60 minut (access token). Odświeżanie: refresh token z czasem życia 7 dni.
+
+== Rate limiting ==
+
+Domyślny limit: 100 requestów na minutę per IP. Endpointy AI (chat, embedding): 20 requestów na minutę per użytkownik. Przy przekroczeniu limitu: 429 Too Many Requests z nagłówkiem Retry-After.

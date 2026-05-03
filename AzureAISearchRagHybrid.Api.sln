@@ -1,0 +1,66 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{C2D3E4F5-A6B7-8901-CDEF-012345678901}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AzureAISearchRagHybrid.Tests.Unit", "tests\AzureAISearchRagHybrid.Tests.Unit\AzureAISearchRagHybrid.Tests.Unit.csproj", "{D3E4F5A6-B7C8-9012-DEFA-123456789012}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AzureAISearchRagHybrid.Api", "backend\AzureAISearchRagHybrid.Api\AzureAISearchRagHybrid.Api.csproj", "{1A2B3C4D-5E6F-7890-ABCD-EF0123456789}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureAISearchRagHybrid.Application", "backend\AzureAISearchRagHybrid.Application\AzureAISearchRagHybrid.Application.csproj", "{5D952F74-B111-81F3-8D1F-94B80C74DD8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureAISearchRagHybrid.Core", "backend\AzureAISearchRagHybrid.Core\AzureAISearchRagHybrid.Core.csproj", "{ECC70109-F7C5-F238-C61E-3240D0B270D4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureAISearchRagHybrid.Infrastructure", "backend\AzureAISearchRagHybrid.Infrastructure\AzureAISearchRagHybrid.Infrastructure.csproj", "{782A2756-CF4A-5944-10D9-BDDCCFF00C07}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AzureAISearchRagHybrid.Localization", "backend\AzureAISearchRagHybrid.Localization\AzureAISearchRagHybrid.Localization.csproj", "{3DCE2D9C-3EFB-84BC-BA79-39D5D9813B56}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1A2B3C4D-5E6F-7890-ABCD-EF0123456789}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A2B3C4D-5E6F-7890-ABCD-EF0123456789}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A2B3C4D-5E6F-7890-ABCD-EF0123456789}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A2B3C4D-5E6F-7890-ABCD-EF0123456789}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D952F74-B111-81F3-8D1F-94B80C74DD8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D952F74-B111-81F3-8D1F-94B80C74DD8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D952F74-B111-81F3-8D1F-94B80C74DD8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D952F74-B111-81F3-8D1F-94B80C74DD8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ECC70109-F7C5-F238-C61E-3240D0B270D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECC70109-F7C5-F238-C61E-3240D0B270D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECC70109-F7C5-F238-C61E-3240D0B270D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECC70109-F7C5-F238-C61E-3240D0B270D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{782A2756-CF4A-5944-10D9-BDDCCFF00C07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{782A2756-CF4A-5944-10D9-BDDCCFF00C07}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{782A2756-CF4A-5944-10D9-BDDCCFF00C07}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{782A2756-CF4A-5944-10D9-BDDCCFF00C07}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DCE2D9C-3EFB-84BC-BA79-39D5D9813B56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DCE2D9C-3EFB-84BC-BA79-39D5D9813B56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DCE2D9C-3EFB-84BC-BA79-39D5D9813B56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DCE2D9C-3EFB-84BC-BA79-39D5D9813B56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D3E4F5A6-B7C8-9012-DEFA-123456789012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3E4F5A6-B7C8-9012-DEFA-123456789012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3E4F5A6-B7C8-9012-DEFA-123456789012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3E4F5A6-B7C8-9012-DEFA-123456789012}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{1A2B3C4D-5E6F-7890-ABCD-EF0123456789} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{5D952F74-B111-81F3-8D1F-94B80C74DD8C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{ECC70109-F7C5-F238-C61E-3240D0B270D4} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{782A2756-CF4A-5944-10D9-BDDCCFF00C07} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{3DCE2D9C-3EFB-84BC-BA79-39D5D9813B56} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{D3E4F5A6-B7C8-9012-DEFA-123456789012} = {C2D3E4F5-A6B7-8901-CDEF-012345678901}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C4CF484D-039B-45CB-8930-7CD6A3A60D9E}
+	EndGlobalSection
+EndGlobal

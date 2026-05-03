@@ -1,0 +1,32 @@
+<mat-expansion-panel class="sources-panel" hideToggle>
+  <mat-expansion-panel-header class="sources-header">
+    <mat-panel-title class="sources-title">
+      <mat-icon class="sources-icon">source</mat-icon>
+      {{ i18n.t('chat.sources.title', { count: sources.length }) }}
+    </mat-panel-title>
+    <mat-panel-description class="sources-desc">
+      {{ i18n.t('chat.sources.expand') }}
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <div class="sources-list">
+    @for (source of sources; track source.id) {
+      <mat-card class="source-card" appearance="outlined">
+        <mat-card-content class="source-content">
+          <div class="source-header">
+            <span class="source-title">{{ source.title }}</span>
+            <div class="source-badges">
+              @if (source.sourceType) {
+                <mat-chip class="type-chip" highlighted>{{ source.sourceType }}</mat-chip>
+              }
+              <span class="score-badge">{{ formatScore(source.score) }}</span>
+            </div>
+          </div>
+          @if (source.excerpt) {
+            <p class="source-excerpt">{{ truncateExcerpt(source.excerpt) }}</p>
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</mat-expansion-panel>

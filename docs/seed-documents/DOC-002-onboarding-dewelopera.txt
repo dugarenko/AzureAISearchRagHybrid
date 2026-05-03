@@ -1,0 +1,68 @@
+Onboarding dewelopera — pierwsze kroki w SkayTek
+
+Kategoria: hr
+Typ: wiki
+Tagi: onboarding, setup, git, vscode, środowisko, nowy-pracownik
+
+== Witamy w SkayTek! ==
+
+Ten dokument jest przewodnikiem dla nowych deweloperów dołączających do zespołu. Znajdziesz tutaj wszystkie informacje potrzebne do skonfigurowania środowiska pracy w pierwszym dniu.
+
+== Wymagane oprogramowanie ==
+
+Zainstaluj następujące narzędzia przed pierwszym dniem:
+
+1. Visual Studio 2022 (wersja 17.8+) lub JetBrains Rider — licencje dostarcza dział IT drogą e-mailową przed pierwszym dniem pracy.
+2. .NET SDK 9.0 — pobierz z dotnet.microsoft.com. Sprawdź wersję komendą: dotnet --version
+3. Node.js 22 LTS — wymagane do projektów Angular. Sprawdź: node --version
+4. Git — pobierz z git-scm.com. Skonfiguruj: git config --global user.name "Imię Nazwisko" oraz git config --global user.email "email@skaytek.pl"
+5. Docker Desktop — wymagany do uruchomienia lokalnych serwisów (SQL Server, Redis).
+6. Azure CLI — do zarządzania zasobami Azure.
+7. SQL Server Management Studio (SSMS) lub Azure Data Studio.
+
+== Dostępy i konta ==
+
+W pierwszym dniu pracy administrator IT skonfiguruje Ci:
+- Konto Microsoft 365 (email, Teams, SharePoint)
+- Dostęp do Azure DevOps (repozytoria, pipeline, backlog)
+- Dostęp do Azure Portal (środowisko deweloperskie i testowe)
+- Konto VPN (wymagane do pracy zdalnej)
+
+Zgłoś się do swojego team leada po dane dostępowe do środowisk deweloperskich (connection stringi, klucze API). Nigdy nie commituj tych danych do repozytorium.
+
+== Klonowanie repozytoriów ==
+
+Wszystkie projekty znajdują się w organizacji SkayTek na Azure DevOps. Po uzyskaniu dostępu sklonuj główne repozytorium:
+
+git clone https://dev.azure.com/skaytek/[projekt]/_git/[repo]
+
+Następnie skonfiguruj plik appsettings.Development.json bazując na appsettings.Development.json.example. Plik z prawdziwymi wartościami jest w dzielonym sejfie zespołu (LastPass / Vault).
+
+== Lokalna baza danych ==
+
+Uruchom SQL Server przez Docker Compose: docker-compose up -d sqlserver. Następnie wykonaj migracje: dotnet ef database update --project src/[Projekt].Infrastructure. Skrypty seed data znajdują się w folderze database/Scripts/Seed — uruchom je w kolejności numerycznej przez SSMS lub sqlcmd.
+
+== Uruchomienie projektu lokalnie ==
+
+Backend: ustaw projekt API jako projekt startowy w Visual Studio i uruchom (F5). Swagger UI dostępny pod adresem https://localhost:7001/swagger. Frontend Angular: przejdź do folderu frontend/[Projekt].Web.Client i uruchom npm install, a następnie ng serve. Aplikacja dostępna pod http://localhost:4200.
+
+== Workflow Git ==
+
+Używamy Git Flow uproszczonego:
+- Branch main — produkcja, chroniony, wymaga pull requesta i 2 approvals
+- Branch develop — integracja, wymaga 1 approval
+- Feature branches — format: feature/[numer-zadania]-krotki-opis (np. feature/1234-login-page)
+- Bugfix branches — format: bugfix/[numer-zadania]-krotki-opis
+
+Commit messages po angielsku, zwięzłe, w trybie rozkazującym: "Add user login endpoint", "Fix null reference in ConversationService".
+
+== Pierwsze zadanie ==
+
+Pierwsze zadanie znajdziesz oznaczone tagiem "onboarding" na tablicy Azure DevOps. Jest to zazwyczaj drobna zmiana UI lub mała poprawka — celem jest przejście przez cały flow od klonowania przez kod do merge'a. Twój buddy (przypisany senior deweloper) pomoże Ci przez cały pierwszy tydzień.
+
+== Gdzie szukać pomocy ==
+
+- Dokumentacja techniczna: ten system RAG (właśnie z niego korzystasz!)
+- Pytania do zespołu: kanał #dev-general w Teams
+- Zgłoszenia do IT: portal helpdesk pod it.skaytek.pl
+- Pilne problemy: bezpośrednio do team leada przez Teams

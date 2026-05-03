@@ -1,0 +1,56 @@
+Polityka bezpieczeństwa haseł i dostępów — SkayTek
+
+Kategoria: security
+Typ: policy
+Tagi: security, hasła, 2fa, ldap, active-directory, dostępy, polityka
+
+== Cel dokumentu ==
+
+Niniejszy dokument określa obowiązującą w SkayTek politykę zarządzania hasłami, uwierzytelnianiem i kontrolą dostępu do zasobów firmowych. Wszyscy pracownicy są zobowiązani do przestrzegania niniejszych zasad. Naruszenie polityki bezpieczeństwa może skutkować postępowaniem dyscyplinarnym.
+
+== Wymagania dotyczące haseł ==
+
+Hasło do konta firmowego musi spełniać następujące kryteria:
+- Minimalna długość: 14 znaków
+- Wymagane: duże litery, małe litery, cyfry oraz przynajmniej jeden znak specjalny (!@#$%^&*)
+- Zakaz używania imienia, nazwiska, nazwy firmy ani daty urodzenia
+- Zakaz powtarzania ostatnich 12 haseł
+- Obowiązkowa zmiana hasła co 90 dni (wymuszana przez Active Directory)
+
+Hasła nie mogą być zapisywane w plikach tekstowych, e-mailach ani notatkach. Firma udostępnia menedżer haseł (LastPass Enterprise) — korzystanie z niego jest obowiązkowe dla wszystkich pracowników.
+
+== Uwierzytelnianie wieloskładnikowe (MFA) ==
+
+MFA jest obowiązkowe dla wszystkich kont firmowych bez wyjątku. Akceptowane metody drugiego składnika:
+1. Microsoft Authenticator (preferowana) — powiadomienie push na telefon
+2. Klucz sprzętowy FIDO2 (YubiKey) — dostępny na wniosek do IT
+3. Kod SMS (jednorazowy) — tylko jako metoda awaryjna, wymaga rejestracji numeru w IT
+
+Logowanie bez MFA jest możliwe wyłącznie z sieci wewnętrznej firmy i tylko dla kont technicznych (service accounts) — wymaga pisemnego uzasadnienia i akceptacji CISO.
+
+== Zarządzanie dostępami (IAM) ==
+
+Dostępy przyznawane są zgodnie z zasadą najmniejszych uprawnień (Principle of Least Privilege). Wniosek o dostęp składa manager pracownika przez portal HR. Dostęp powinien być przyznany w ciągu 2 dni roboczych. Przegląd dostępów odbywa się co kwartał — managerowie muszą potwierdzić, że każdy pracownik w zespole ma tylko te dostępy, które są mu niezbędne.
+
+Przy odejściu pracownika: konto musi zostać zablokowane tego samego dnia, dostępy cofnięte w ciągu 24 godzin, sprzęt zwrócony w ciągu 5 dni roboczych.
+
+== Zasady korzystania z systemów zewnętrznych ==
+
+Dane produkcyjne klientów nie mogą być kopiowane na lokalne urządzenia. Korzystanie z osobistych urządzeń do pracy (BYOD) wymaga zainstalowania MDM (Mobile Device Management) i jest możliwe wyłącznie po akceptacji przez IT. Połączenie z zasobami firmy spoza biura wymaga użycia VPN (GlobalProtect). Korzystanie z publicznych sieci Wi-Fi bez aktywnego VPN jest zabronione.
+
+== Klucze API i sekrety ==
+
+Klucze API, connection stringi i hasła serwisowe nigdy nie mogą być commitowane do repozytorium Git — nawet do prywatnych repozytoriów. Wszystkie sekrety przechowywane są w Azure Key Vault lub HashiCorp Vault. Jeśli przypadkowo skomitujesz sekret, natychmiast zgłoś to do działu IT — klucz musi zostać unieważniony i wygenerowany ponownie. Historia Git nie chroni — sekret musi być traktowany jako skompromitowany.
+
+== Zgłaszanie incydentów bezpieczeństwa ==
+
+Każde podejrzane zdarzenie należy natychmiast zgłosić:
+- E-mail: security@skaytek.pl (monitorowany 24/7)
+- Telefon awaryjny: podany na intranecie w sekcji Bezpieczeństwo
+- Teams: kanał #security-incidents
+
+Przykłady zdarzeń wymagających zgłoszenia: phishing, podejrzany e-mail z załącznikiem, zgubienie urządzenia służbowego, podejrzenie włamania na konto, nieautoryzowany dostęp do danych.
+
+== Szkolenia ==
+
+Obowiązkowe szkolenie z cyberbezpieczeństwa raz w roku (platforma KnowBe4). Symulowane ataki phishingowe — pracownicy, którzy klikną w link, muszą odbyć dodatkowe szkolenie. Nowi pracownicy muszą ukończyć szkolenie w ciągu pierwszych 7 dni pracy.

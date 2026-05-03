@@ -1,0 +1,93 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      {{ i18n.t('page.promptTemplates') }}
+    </h1>
+    <button mat-raised-button color="primary" (click)="navigateToNew()">
+      <mat-icon>add</mat-icon>
+      {{ i18n.t('promptTemplates.actions.new') }}
+    </button>
+  </div>
+
+  <mat-card class="table-card">
+    <mat-card-content>
+
+      @if (isLoading()) {
+        <div class="loading-center">
+          <mat-spinner diameter="48" />
+        </div>
+      } @else if (templates().length === 0) {
+        <div class="empty-state">
+          <mat-icon>chat_bubble_outline</mat-icon>
+          <span>{{ i18n.t('promptTemplates.empty.title') }}</span>
+          <button mat-stroked-button color="primary" (click)="navigateToNew()">{{ i18n.t('promptTemplates.empty.cta') }}</button>
+        </div>
+      } @else {
+        <table mat-table [dataSource]="templates()" class="full-table">
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.name') }}</th>
+            <td mat-cell *matCellDef="let t">
+              <span class="template-name">{{ t.name }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.description') }}</th>
+            <td mat-cell *matCellDef="let t">
+              <span class="description-text">{{ truncate(t.description) }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="isDefault">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.default') }}</th>
+            <td mat-cell *matCellDef="let t">
+              @if (t.isDefault) {
+                <mat-chip class="chip-default">
+                  <mat-icon>star</mat-icon>
+                  {{ i18n.t('common.default') }}
+                </mat-chip>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="isActive">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.status') }}</th>
+            <td mat-cell *matCellDef="let t">
+              <mat-chip [class]="t.isActive ? 'chip-active' : 'chip-inactive'">
+                {{ t.isActive ? i18n.t('common.active') : i18n.t('common.inactive') }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="modifiedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('promptTemplates.table.modifiedAt') }}</th>
+            <td mat-cell *matCellDef="let t">
+              {{ (t.modifiedAt ?? t.createdAt) | date:'dd.MM.yyyy HH:mm' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.actions') }}</th>
+            <td mat-cell *matCellDef="let t">
+              <div class="actions-cell">
+                <button mat-icon-button color="primary" (click)="navigateToEdit(t.id)" [matTooltip]="i18n.t('common.edit')">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteTemplate(t)" [matTooltip]="i18n.t('common.delete')">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      }
+
+    </mat-card-content>
+  </mat-card>
+</div>

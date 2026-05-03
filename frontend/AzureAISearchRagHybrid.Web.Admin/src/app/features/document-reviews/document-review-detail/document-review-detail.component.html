@@ -1,0 +1,175 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <button mat-icon-button (click)="onBack()" [attr.aria-label]="i18n.t('documentReviewDetail.back')">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1 class="page-title">
+      <mat-icon>rate_review</mat-icon>
+      {{ i18n.t('documentReviewDetail.title') }}
+    </h1>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-center">
+      <mat-spinner diameter="48" />
+    </div>
+  }
+
+  @if (!isLoading() && document(); as doc) {
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="title-icon">description</mat-icon>
+          {{ doc.fileName }}
+        </mat-card-title>
+        <mat-card-subtitle>
+          <mat-chip [class]="DOCUMENT_REVIEW_STATUS_CSS[doc.status]">
+            {{ getStatusLabel(doc.status) }}
+          </mat-chip>
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-divider />
+      <mat-card-content class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">{{ i18n.t('documentReviews.table.user') }}</span>
+          <span class="meta-value">{{ doc.uploadedByEmail }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ i18n.t('documentReviewDetail.fileSize') }}</span>
+          <span class="meta-value">{{ formatFileSize(doc.fileSizeBytes) }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ i18n.t('documentReviewDetail.fileType') }}</span>
+          <span class="meta-value">{{ doc.contentType }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">{{ i18n.t('documentReviews.table.uploadedAt') }}</span>
+          <span class="meta-value">{{ doc.createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+        </div>
+        @if (doc.reviewedAt) {
+          <div class="meta-item">
+            <span class="meta-label">{{ i18n.t('documentReviewDetail.reviewedAt') }}</span>
+            <span class="meta-value">{{ doc.reviewedAt | date:'dd.MM.yyyy HH:mm' }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">{{ i18n.t('documentReviewDetail.reviewer') }}</span>
+            <span class="meta-value">{{ doc.reviewedByEmail ?? '—' }}</span>
+          </div>
+        }
+        @if (doc.rejectionReason) {
+          <div class="meta-item full-width">
+            <span class="meta-label rejection-label">
+              <mat-icon>info</mat-icon>
+              {{ i18n.t('documentReviewDetail.rejectionReason') }}
+            </span>
+            <span class="meta-value rejection-value">{{ doc.rejectionReason }}</span>
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="content-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="title-icon">article</mat-icon>
+          {{ i18n.t('documentReviewDetail.contentTitle') }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-divider />
+      <mat-card-content>
+        <pre class="content-preview">{{ doc.rawContent }}</pre>
+      </mat-card-content>
+    </mat-card>
+
+    @if (isAwaitingReview) {
+      <mat-card class="actions-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon class="title-icon">gavel</mat-icon>
+            {{ i18n.t('documentReviewDetail.decisionTitle') }}
+          </mat-card-title>
+        </mat-card-header>
+        <mat-divider />
+        <mat-card-content class="actions-content">
+
+          @if (!showRejectForm()) {
+            <mat-form-field appearance="outline" class="data-source-field">
+              <mat-label>{{ i18n.t('documentReviews.approve.selectDataSource') }}</mat-label>
+              <mat-select
+                [value]="selectedDataSourceId()"
+                (valueChange)="selectedDataSourceId.set($event)">
+                @for (ds of dataSources(); track ds.id) {
+                  <mat-option [value]="ds.id">{{ ds.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <div class="decision-buttons">
+              <button mat-raised-button color="primary"
+                (click)="approve()"
+                [disabled]="isActing() || !selectedDataSourceId()">
+                @if (isActing()) {
+                  <mat-spinner diameter="18" class="btn-spinner" />
+                } @else {
+                  <ng-container>
+                    <mat-icon>check_circle</mat-icon>
+                    <span>{{ i18n.t('documentReviews.approve.confirm') }}</span>
+                  </ng-container>
+                }
+              </button>
+              <button mat-raised-button color="warn"
+                (click)="toggleRejectForm()"
+                [disabled]="isActing()">
+                <mat-icon>cancel</mat-icon>
+                <span>{{ i18n.t('documentReviewDetail.reject') }}</span>
+              </button>
+            </div>
+          }
+
+          @if (showRejectForm()) {
+            <form [formGroup]="rejectForm" (ngSubmit)="submitReject()" class="reject-form">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ i18n.t('documentReviewDetail.rejectionReason') }}</mat-label>
+                <textarea
+                  matInput
+                  formControlName="reason"
+                  rows="4"
+                  [placeholder]="i18n.t('documentReviewDetail.rejectionPlaceholder')"
+                  maxlength="1000"></textarea>
+                <mat-hint align="end">
+                  {{ rejectForm.get('reason')?.value?.length ?? 0 }}/1000
+                </mat-hint>
+                @if (rejectForm.get('reason')?.hasError('required')) {
+                  <mat-error>{{ i18n.t('documentReviewDetail.errors.reasonRequired') }}</mat-error>
+                }
+                @if (rejectForm.get('reason')?.hasError('maxlength')) {
+                  <mat-error>{{ i18n.t('documentReviewDetail.errors.reasonMax') }}</mat-error>
+                }
+              </mat-form-field>
+              <div class="reject-actions">
+                <button mat-button type="button" (click)="toggleRejectForm()" [disabled]="isActing()">
+                  {{ i18n.t('common.cancel') }}
+                </button>
+                <button mat-raised-button color="warn"
+                  type="submit"
+                  [disabled]="rejectForm.invalid || isActing()">
+                  @if (isActing()) {
+                    <mat-spinner diameter="18" class="btn-spinner" />
+                  } @else {
+                    <ng-container>
+                      <mat-icon>cancel</mat-icon>
+                      <span>{{ i18n.t('documentReviewDetail.confirmReject') }}</span>
+                    </ng-container>
+                  }
+                </button>
+              </div>
+            </form>
+          }
+
+        </mat-card-content>
+      </mat-card>
+    }
+
+  }
+
+</div>

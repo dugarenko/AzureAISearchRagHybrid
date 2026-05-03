@@ -1,0 +1,18 @@
+<div class="nav-menu">
+  <div class="nav-logo">
+    <img class="logo-icon" src="favicon.svg" alt="RAG Admin logo" />
+    <span class="logo-text">{{ i18n.t('app.title') }}</span>
+  </div>
+
+  <mat-nav-list>
+    @for (item of menuItems(); track item.route) {
+      <mat-list-item
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+        (click)="onItemClick()">
+        <mat-icon matListItemIcon [class.chat-bubble-icon]="item.icon === 'chat_bubble_outline'">{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </mat-list-item>
+    }
+  </mat-nav-list>
+</div>

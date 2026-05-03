@@ -1,0 +1,43 @@
+.page-container { display: flex; flex-direction: column; gap: 20px; }
+
+.page-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+  mat-icon { color: var(--accent-500); }
+}
+
+.spacer { flex: 1; }
+
+.loading-center { display: flex; justify-content: center; padding: 64px; }
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px;
+  color: var(--text-muted);
+  mat-icon { font-size: 48px; width: 48px; height: 48px; }
+}
+
+.table-wrapper {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-color) 23%, transparent);
+}
+
+// chip-active / chip-inactive colours defined globally in styles.scss
+
+

@@ -1,0 +1,245 @@
+<div class="dashboard">
+
+  @if (incidents().length > 0) {
+    <div class="incidents-section">
+      <div class="incidents-header">
+        <mat-icon class="incidents-icon">security</mat-icon>
+        <span class="incidents-title">{{ i18n.t('incidents.title') }}</span>
+        <mat-chip class="chip-red incidents-count">{{ incidents().length }}</mat-chip>
+      </div>
+      <div class="incidents-list">
+        @for (incident of incidents(); track incident.id) {
+          <mat-card class="incident-card" [class.incident-acknowledged]="incident.status === 'Acknowledged'">
+            <mat-card-content>
+              <div class="incident-content">
+                <div class="incident-icon-wrapper">
+                  <mat-icon [class]="incident.status === 'Active' ? 'icon-red' : 'icon-orange'">
+                    {{ incident.status === 'Active' ? 'gpp_bad' : 'warning' }}
+                  </mat-icon>
+                </div>
+                <div class="incident-info">
+                  <span class="incident-type">{{ i18n.t('incidents.type.tokenTheft') }}</span>
+                  <span class="incident-user">{{ incident.userEmail }}</span>
+                  <span class="incident-meta">
+                    {{ incident.detectedAt | date:'dd.MM.yyyy HH:mm:ss' }}
+                    @if (incident.ipAddress) {
+                      &nbsp;·&nbsp;IP: {{ incident.ipAddress }}
+                    }
+                  </span>
+                </div>
+                <div class="incident-actions">
+                  <mat-chip [class]="getIncidentStatusCss(incident)">
+                    {{ i18n.t(incident.status === 'Active' ? 'incidents.status.active' : 'incidents.status.acknowledged') }}
+                  </mat-chip>
+                  @if (incident.status === 'Active') {
+                    <button mat-stroked-button (click)="acknowledgeIncident(incident)"
+                      [matTooltip]="i18n.t('incidents.actions.acknowledgeTooltip')">
+                      <mat-icon>visibility</mat-icon>
+                      {{ i18n.t('incidents.actions.acknowledge') }}
+                    </button>
+                  }
+                  <button mat-raised-button color="warn" (click)="openResolveDialog(incident)">
+                    <mat-icon>check_circle</mat-icon>
+                    {{ i18n.t('incidents.actions.resolve') }}
+                  </button>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </div>
+  }
+
+  @if (diagnostics(); as diag) {
+    <div class="status-banner" [class.healthy]="diag.isHealthy" [class.unhealthy]="!diag.isHealthy">
+      <mat-icon>{{ diag.isHealthy ? 'check_circle' : 'warning' }}</mat-icon>
+      <span>{{ getBannerTitle(diag.isHealthy) }}</span>
+      <span class="banner-time">{{ i18n.t('dashboard.banner.lastTest') }}: {{ diag.checkedAt | date:'dd.MM.yyyy HH:mm:ss' }}</span>
+    </div>
+  }
+
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon-wrapper green">
+            <mat-icon>{{ diagnostics()?.isHealthy ? 'check_circle' : 'error' }}</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ i18n.t('dashboard.stats.systemStatus') }}</span>
+            @if (isLoadingDiagnostics()) {
+              <mat-spinner diameter="20" />
+            } @else {
+              <span class="stat-value" [class.text-green]="diagnostics()?.isHealthy" [class.text-red]="!diagnostics()?.isHealthy">
+                {{ getSystemStatusLabel() }}
+              </span>
+            }
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon-wrapper blue">
+            <mat-icon>sync</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ i18n.t('dashboard.stats.lastImport') }}</span>
+            @if (isLoadingJobs()) {
+              <mat-spinner diameter="20" />
+            } @else if (recentJobs().length > 0) {
+              <span class="stat-value">{{ getLastImportStatusLabel() }}</span>
+              <span class="stat-sub">{{ recentJobs()[0].createdAt | date:'dd.MM.yyyy HH:mm' }}</span>
+            } @else {
+              <span class="stat-value">{{ i18n.t('dashboard.lastImport.none') }}</span>
+            }
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon-wrapper purple">
+            <mat-icon>storage</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ i18n.t('dashboard.stats.components') }}</span>
+            @if (isLoadingDiagnostics()) {
+              <mat-spinner diameter="20" />
+            } @else {
+              <span class="stat-value">
+                {{ getConnectedComponentsLabel() }}
+              </span>
+              <span class="stat-sub">
+                {{ getHealthyComponentsLabel() }}
+              </span>
+            }
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card action-card" (click)="runDiagnostics()">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon-wrapper orange">
+            @if (isRunningTest()) {
+              <mat-spinner diameter="24" />
+            } @else {
+              <mat-icon>monitor_heart</mat-icon>
+            }
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">{{ i18n.t('page.diagnostics') }}</span>
+            <span class="stat-value action-link">{{ i18n.t('dashboard.stats.runTest') }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="dashboard-grid">
+    <mat-card class="section-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>history</mat-icon>
+          {{ i18n.t('dashboard.recentImports.title') }}
+        </mat-card-title>
+        <button mat-button color="primary" (click)="navigateTo('/import-jobs')">
+          {{ i18n.t('dashboard.recentImports.viewAll') }}
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        @if (isLoadingJobs()) {
+          <div class="loading-center">
+            <mat-spinner diameter="40" />
+          </div>
+        } @else if (recentJobs().length === 0) {
+          <div class="empty-state">
+            <mat-icon>inbox</mat-icon>
+            <span>{{ i18n.t('dashboard.recentImports.empty') }}</span>
+          </div>
+        } @else {
+          <table mat-table [dataSource]="recentJobs()" class="jobs-table">
+            <ng-container matColumnDef="dataSourceName">
+              <th mat-header-cell *matHeaderCellDef>{{ i18n.t('dashboard.recentImports.source') }}</th>
+              <td mat-cell *matCellDef="let job">{{ job.dataSourceName }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>{{ i18n.t('common.status') }}</th>
+              <td mat-cell *matCellDef="let job">
+                <mat-chip [class]="getJobStatusCss(job)">
+                  {{ getJobStatusLabel(job) }}
+                </mat-chip>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="progress">
+              <th mat-header-cell *matHeaderCellDef>{{ i18n.t('dashboard.recentImports.progress') }}</th>
+              <td mat-cell *matCellDef="let job">
+                <div class="progress-cell">
+                  <mat-progress-bar mode="determinate" [value]="job.progressPercent" />
+                  <span>{{ job.progressPercent }}%</span>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdAt">
+              <th mat-header-cell *matHeaderCellDef>{{ i18n.t('dashboard.recentImports.date') }}</th>
+              <td mat-cell *matCellDef="let job">{{ job.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="jobColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: jobColumns;"></tr>
+          </table>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="section-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>cable</mat-icon>
+          {{ i18n.t('dashboard.connections.title') }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @if (isLoadingDiagnostics()) {
+          <div class="loading-center">
+            <mat-spinner diameter="40" />
+          </div>
+        } @else if (!diagnostics() || diagnostics()!.components.length === 0) {
+          <div class="empty-state">
+            <mat-icon>cable</mat-icon>
+            <span>{{ i18n.t('dashboard.connections.empty') }}</span>
+          </div>
+        } @else {
+          <div class="components-list">
+            @for (component of diagnostics()!.components; track component.name) {
+              <div class="component-item">
+                <mat-icon [class]="component.isHealthy ? 'icon-green' : 'icon-red'">
+                  {{ getComponentIcon(component) }}
+                </mat-icon>
+                <div class="component-info">
+                  <span class="component-name">{{ getComponentDisplayName(component.name) }}</span>
+                  @if (component.isHealthy) {
+                    <span class="component-sub">{{ component.responseTimeMs }} ms</span>
+                  } @else {
+                    <span class="component-error">{{ component.errorMessage }}</span>
+                  }
+                </div>
+                <div class="component-dot" [class.dot-green]="component.isHealthy" [class.dot-red]="!component.isHealthy"></div>
+              </div>
+            }
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- E-Mail -->
+  <data name="Email_Sending" xml:space="preserve">
+    <value>E-Mail wird gesendet an {Email}, Betreff: {Subject}</value>
+  </data>
+  <data name="Email_Sent" xml:space="preserve">
+    <value>E-Mail erfolgreich gesendet an {Email}</value>
+  </data>
+
+  <!-- Chat / OpenAI -->
+  <data name="Chat_CallingCompletion" xml:space="preserve">
+    <value>Chat-Vervollständigung mit {MessageCount} Nachrichten auf Deployment {Deployment} aufrufen</value>
+  </data>
+  <data name="Chat_Completed" xml:space="preserve">
+    <value>Chat-Vervollständigung auf Deployment {Deployment}: {PromptTokens} Prompt + {CompletionTokens} Completion = {TotalTokens} Token insgesamt</value>
+  </data>
+  <data name="Chat_Failed" xml:space="preserve">
+    <value>Chat-Vervollständigung fehlgeschlagen auf Deployment {Deployment}</value>
+  </data>
+
+  <!-- Embedding -->
+  <data name="Embedding_Generated" xml:space="preserve">
+    <value>Embedding der Dimension {Dimension} für Text der Länge {Length} generiert</value>
+  </data>
+  <data name="EmbeddingBatch_Generated" xml:space="preserve">
+    <value>{Count} Embeddings im Batch generiert</value>
+  </data>
+  <data name="Embedding_Failed" xml:space="preserve">
+    <value>Fehler beim Generieren des Embeddings für Text der Länge {Length}</value>
+  </data>
+  <data name="EmbeddingBatch_Failed" xml:space="preserve">
+    <value>Fehler beim Batch-Generieren von Embeddings für {Count} Texte</value>
+  </data>
+
+  <!-- RAG -->
+  <data name="Rag_SourcesFound" xml:space="preserve">
+    <value>RAG-Suche hat {Count} Quellen für Konversation {ConversationId} gefunden</value>
+  </data>
+
+  <!-- Azure Search -->
+  <data name="Search_IndexDocumentIndexed" xml:space="preserve">
+    <value>Dokument {DocumentId} im Index {IndexName} indiziert</value>
+  </data>
+  <data name="Search_DocumentDeleted" xml:space="preserve">
+    <value>Dokument {DocumentId} aus Index {IndexName} gelöscht</value>
+  </data>
+  <data name="Search_BatchChunkIndexed" xml:space="preserve">
+    <value>Batch von {Count} Dokumenten im Index {IndexName} indiziert (Offset {Offset})</value>
+  </data>
+  <data name="Search_IndexNotExistsSkipDeletion" xml:space="preserve">
+    <value>Suchindex {IndexName} existiert nicht — Löschung wird übersprungen</value>
+  </data>
+  <data name="Search_IndexExistsSkipCreation" xml:space="preserve">
+    <value>Suchindex {IndexName} existiert bereits — Erstellung wird übersprungen</value>
+  </data>
+  <data name="Search_HybridResults" xml:space="preserve">
+    <value>Hybridsuche im Index {IndexName} lieferte {Count} Ergebnisse für Anfrage der Länge {QueryLength}</value>
+  </data>
+  <data name="Search_HybridFailed" xml:space="preserve">
+    <value>Azure AI Search Hybridsuche fehlgeschlagen im Index {IndexName}</value>
+  </data>
+  <data name="Search_IndexDocumentFailed" xml:space="preserve">
+    <value>Fehler beim Indizieren von Dokument {DocumentId} im Index {IndexName}</value>
+  </data>
+  <data name="Search_BatchIndexed" xml:space="preserve">
+    <value>{TotalCount} Dokumente im Index {IndexName} batch-indiziert</value>
+  </data>
+  <data name="Search_BatchIndexFailed" xml:space="preserve">
+    <value>Batch-Indizierung im Index {IndexName} fehlgeschlagen</value>
+  </data>
+  <data name="Search_DeleteDocumentFailed" xml:space="preserve">
+    <value>Fehler beim Löschen von Dokument {DocumentId} aus Index {IndexName}</value>
+  </data>
+  <data name="Search_IndexExistsFailed" xml:space="preserve">
+    <value>Fehler beim Prüfen der Existenz von Index {IndexName}</value>
+  </data>
+  <data name="Search_IndexDeleted" xml:space="preserve">
+    <value>Suchindex {IndexName} aus Azure AI Search gelöscht</value>
+  </data>
+  <data name="Search_IndexDeleteFailed" xml:space="preserve">
+    <value>Fehler beim Löschen des Suchindex {IndexName} aus Azure AI Search</value>
+  </data>
+  <data name="Search_DocumentCountFailed" xml:space="preserve">
+    <value>Fehler beim Abrufen der Dokumentanzahl für Index {IndexName}</value>
+  </data>
+  <data name="Search_IndexCreated" xml:space="preserve">
+    <value>Suchindex {IndexName} aus Schema erstellt</value>
+  </data>
+  <data name="Search_IndexCreateFailed" xml:space="preserve">
+    <value>Fehler beim Sicherstellen des Suchindex aus Schema</value>
+  </data>
+
+  <!-- Import -->
+  <data name="Import_DocumentSkippedNoContent" xml:space="preserve">
+    <value>Dokument {DocumentId} (ExternalId: {ExternalId}) hat keinen Inhalt, wird übersprungen</value>
+  </data>
+  <data name="Import_DocumentIndexed" xml:space="preserve">
+    <value>Dokument {DocumentId} mit {ChunkCount} Fragmenten für Auftrag {JobId} indiziert</value>
+  </data>
+  <data name="Import_DocumentFailed" xml:space="preserve">
+    <value>Fehler beim Verarbeiten von Dokument {DocumentId} im Auftrag {JobId}</value>
+  </data>
+  <data name="Import_JobCompleted" xml:space="preserve">
+    <value>Importauftrag {JobId} abgeschlossen: {Processed} verarbeitet, {Failed} fehlgeschlagen, Status={Status}</value>
+  </data>
+  <data name="Import_JobStarted" xml:space="preserve">
+    <value>Importauftrag {JobId} gestartet für Datenquelle {DataSourceId} ({DataSourceName})</value>
+  </data>
+  <data name="Import_JobFailed" xml:space="preserve">
+    <value>Importauftrag {JobId} mit unbehandelter Ausnahme fehlgeschlagen</value>
+  </data>
+  <data name="Import_BackgroundJobFailed" xml:space="preserve">
+    <value>ImportJobBackgroundService: Auftrag {JobId} fehlgeschlagen — {Error}.</value>
+  </data>
+  <data name="Import_BackgroundJobFinished" xml:space="preserve">
+    <value>ImportJobBackgroundService: Auftrag {JobId} mit Status {Status} abgeschlossen.</value>
+  </data>
+  <data name="Exception_Unhandled" xml:space="preserve">
+    <value>Nicht behandelte Ausnahme für {Method} {Path}</value>
+  </data>
+  <data name="Log_HandlingRequest" xml:space="preserve">
+    <value>Verarbeitung {RequestName} | Daten: {RequestData}</value>
+  </data>
+  <data name="Log_RequestFailed" xml:space="preserve">
+    <value>Anfrage {RequestName} ist nach {ElapsedMs}ms mit einem Ausnahmefehler fehlgeschlagen</value>
+  </data>
+  <data name="Log_RequestSucceeded" xml:space="preserve">
+    <value>{RequestName} erfolgreich in {ElapsedMs}ms verarbeitet</value>
+  </data>
+  <data name="Log_RequestWithFailure" xml:space="preserve">
+    <value>{RequestName} mit Fehler in {ElapsedMs}ms verarbeitet</value>
+  </data>
+  <data name="Log_LongRunningRequest" xml:space="preserve">
+    <value>Lang laufende Anfrage erkannt: {RequestName} dauerte {ElapsedMs}ms (Schwellenwert: {ThresholdMs}ms). Anfragedaten: {@Request}</value>
+  </data>
+
+  <!-- ImportJobBackgroundService -->
+  <data name="ImportBgs_Started" xml:space="preserve">
+    <value>ImportJobBackgroundService wurde gestartet.</value>
+  </data>
+  <data name="ImportBgs_Stopped" xml:space="preserve">
+    <value>ImportJobBackgroundService wurde gestoppt.</value>
+  </data>
+  <data name="ImportBgs_UnhandledError" xml:space="preserve">
+    <value>Unbehandelter Fehler im Abfragezyklus von ImportJobBackgroundService.</value>
+  </data>
+  <data name="ImportBgs_FoundPendingJobs" xml:space="preserve">
+    <value>ImportJobBackgroundService: {Count} ausstehende(r) Auftrag/-träge gefunden.</value>
+  </data>
+  <data name="ImportBgs_StartingJob" xml:space="preserve">
+    <value>ImportJobBackgroundService: Auftrag {JobId} für Datenquelle {DataSourceId} wird gestartet.</value>
+  </data>
+
+  <!-- Diagnostics -->
+  <data name="Diagnostics_CheckFailed" xml:space="preserve">
+    <value>Diagnoseprüfung fehlgeschlagen.</value>
+  </data>
+  <data name="Diagnostics_DatabaseCheckFailed" xml:space="preserve">
+    <value>Datenbankintegritätsprüfung fehlgeschlagen.</value>
+  </data>
+  <data name="Diagnostics_SearchCheckFailed" xml:space="preserve">
+    <value>Azure Search-Integritätsprüfung fehlgeschlagen.</value>
+  </data>
+  <data name="Diagnostics_OpenAiCheckFailed" xml:space="preserve">
+    <value>Azure OpenAI-Integritätsprüfung fehlgeschlagen.</value>
+  </data>
+</root>

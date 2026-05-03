@@ -1,0 +1,90 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <h1 class="page-title">
+      <mat-icon>{{ isEditMode() ? 'edit' : 'add_circle' }}</mat-icon>
+      {{ isEditMode() ? i18n.t('dataSourceForm.titleEdit') : i18n.t('dataSourceForm.titleNew') }}
+    </h1>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+
+      @if (isLoading()) {
+        <div class="loading-center">
+          <mat-spinner diameter="48" />
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('common.name') }}</mat-label>
+            <input matInput formControlName="name" [placeholder]="i18n.t('dataSourceForm.namePlaceholder')" />
+            @if (nameControl.hasError('required') && nameControl.touched) {
+              <mat-error>{{ i18n.t('dataSourceForm.errors.nameRequired') }}</mat-error>
+            }
+            @if (nameControl.hasError('minlength') && nameControl.touched) {
+              <mat-error>{{ i18n.t('dataSourceForm.errors.nameMin') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ i18n.t('common.description') }}</mat-label>
+            <textarea matInput formControlName="description" rows="3" [placeholder]="i18n.t('dataSourceForm.descriptionPlaceholder')"></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ i18n.t('dataSourceForm.type') }}</mat-label>
+            <mat-select formControlName="dataSourceTypeId">
+              @for (typeOption of dataSourceTypes(); track typeOption.id) {
+                <mat-option [value]="typeOption.id">{{ typeOption.displayName }}</mat-option>
+              }
+            </mat-select>
+            @if (typeIdControl.hasError('required') && typeIdControl.touched) {
+              <mat-error>{{ i18n.t('dataSourceForm.errors.typeRequired') }}</mat-error>
+            }
+            @if (typeIdControl.hasError('min') && typeIdControl.touched) {
+              <mat-error>{{ i18n.t('dataSourceForm.errors.typeRequired') }}</mat-error>
+            }
+          </mat-form-field>
+
+          @if (showConfig) {
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ i18n.t('dataSourceForm.config') }}</mat-label>
+              <textarea
+                matInput
+                formControlName="configuration"
+                rows="6"
+                [placeholder]="i18n.t('dataSourceForm.configPlaceholder')"
+                class="mono-textarea"></textarea>
+              <mat-hint>{{ i18n.t('dataSourceForm.configHint') }}</mat-hint>
+            </mat-form-field>
+          }
+
+          <div class="toggle-row">
+            <mat-slide-toggle formControlName="isActive" color="primary">
+              {{ i18n.t('dataSourceForm.active') }}
+            </mat-slide-toggle>
+          </div>
+
+          <div class="form-actions">
+            <button mat-stroked-button type="button" (click)="onCancel()">
+              <mat-icon>arrow_back</mat-icon>
+              {{ i18n.t('common.cancel') }}
+            </button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="isSaving()">
+              @if (isSaving()) {
+                <mat-spinner diameter="20" />
+              } @else {
+                <mat-icon>save</mat-icon>
+              }
+              <span>{{ i18n.t('common.save') }}</span>
+            </button>
+          </div>
+
+        </form>
+      }
+
+    </mat-card-content>
+  </mat-card>
+</div>

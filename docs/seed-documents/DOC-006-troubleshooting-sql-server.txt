@@ -1,0 +1,85 @@
+Troubleshooting SQL Server — typowe błędy i rozwiązania
+
+Kategoria: database
+Typ: wiki
+Tagi: sql-server, błędy, performance, deadlock, timeout, indeksy, diagnostyka
+
+== Wprowadzenie ==
+
+Ten dokument opisuje najczęstsze problemy z SQL Server spotykane w projektach SkayTek wraz z metodami diagnostyki i rozwiązania. Jest uzupełnieniem do oficjalnej dokumentacji Microsoft i skupia się na przypadkach rzeczywiście napotkanych w naszych systemach.
+
+== Błąd: Timeout expired. The timeout period elapsed prior to completion ==
+
+Przyczyny: długo działające zapytanie, brakujący indeks, blokada (lock) przez inną transakcję, przeciążony serwer.
+
+Diagnostyka:
+1. Sprawdź aktywne zapytania: SELECT * FROM sys.dm_exec_requests CROSS APPLY sys.dm_exec_sql_text(sql_handle)
+2. Sprawdź blokady: SELECT * FROM sys.dm_exec_requests WHERE blocking_session_id > 0
+3. Sprawdź brakujące indeksy: SELECT * FROM sys.dm_db_missing_index_details
+
+Rozwiązania:
+- Jeśli brakujący indeks — utwórz indeks pokrywający (covering index) z kolumnami INCLUDE
+- Jeśli długie zapytanie — sprawdź plan wykonania (Estimated Execution Plan w SSMS), szukaj Table Scan zamiast Index Seek
+- Jeśli blokada — zidentyfikuj blokujące zapytanie i oceń czy wymaga optymalizacji
+- Tymczasowo możesz zwiększyć CommandTimeout w aplikacji, ale to nie jest rozwiązanie — to maskowanie problemu
+
+== Błąd: Deadlock victim ==
+
+Deadlock powstaje gdy dwie transakcje wzajemnie blokują swoje zasoby. SQL Server automatycznie wybiera jedną z nich jako "ofiarę" i ją cofa.
+
+Diagnostyka:
+1. Włącz Deadlock Trace Flag: DBCC TRACEON (1222, -1)
+2. Sprawdź Extended Events lub SQL Server Profiler dla zdarzenia deadlock graph
+3. W Azure SQL Database: Deadlock grafy są dostępne w Query Store i przez Azure Portal (Intelligent Insights)
+
+Rozwiązania:
+- Upewnij się, że wszystkie transakcje piszą do tabel w tej samej kolejności
+- Minimalizuj czas trwania transakcji — nie trzymaj transakcji otwartej podczas wywołań zewnętrznych (HTTP, pliki)
+- Rozważ niższy poziom izolacji (READ COMMITTED SNAPSHOT) dla operacji odczytu
+- Implementuj retry logic w aplikacji (Polly) — deadlock to transient error, który warto powtórzyć
+
+== Błąd: Cannot drop the table because it is referenced by a FOREIGN KEY constraint ==
+
+Musisz najpierw usunąć lub wyłączyć ograniczenia klucza obcego przed usunięciem tabeli.
+
+Zapytanie do znalezienia zależności:
+SELECT name, object_name(parent_object_id) as ParentTable
+FROM sys.foreign_keys
+WHERE referenced_object_id = object_id('NazwaTabeli')
+
+Następnie: DROP lub ALTER TABLE [tabela] NOCHECK CONSTRAINT [nazwa_FK]
+
+== Problem: Aplikacja nie startuje po aktualizacji — błąd migracji EF Core ==
+
+Najczęstsze przyczyny:
+1. Migracja EF Core nie została uruchomiona — sprawdź logi startu aplikacji
+2. Brak uprawnienia do ALTER TABLE — service account bazy danych musi mieć rolę db_owner lub db_ddladmin na środowisku deweloperskim
+3. Sprzeczność między stanem modelu EF a bazą — uruchom dotnet ef migrations list i porównaj z __EFMigrationsHistory
+
+== Problem: Wolne zapytania pomimo istniejącego indeksu ==
+
+Przyczyny:
+- Statystyki nieaktualne: uruchom UPDATE STATISTICS [tabela] WITH FULLSCAN
+- Fragmentacja indeksu: sprawdź sys.dm_db_index_physical_stats, jeśli >30% wykonaj REBUILD
+- Parameter Sniffing: plan zapytania skompilowany dla atypowych parametrów. Rozwiązanie: OPTION (RECOMPILE) lub sp_recompile
+- Zbyt duży rozmiar strony (fill factor za niski) — sprawdź konfigurację indeksu
+
+== Problem: Wzrost rozmiaru bazy danych —Transaction Log ==
+
+Transaction Log rośnie gdy:
+- Recovery Model jest FULL, a backup logu nie jest wykonywany regularnie
+- Długo trwająca transakcja blokuje obcięcie logu
+
+Diagnostyka: DBCC SQLPERF(LOGSPACE)
+Rozwiązanie krótkoterminowe: BACKUP LOG [db] TO DISK = 'NUL' (tylko dev/test!)
+Rozwiązanie docelowe: skonfiguruj regularne backupy logu (co 15-30 min na produkcji)
+
+== Monitoring i alerty ==
+
+Na środowiskach produkcyjnych Azure SQL mamy skonfigurowane alerty:
+- CPU > 80% przez 5 minut → alert na Teams #db-alerts
+- DTU/vCore usage > 90% → alert + automatyczne skalowanie
+- Deadlock count > 10/godzinę → alert do DBA
+- Storage > 85% → alert do DevOps
+
+Dostęp do metryk: Azure Portal → SQL Database → Monitoring → Metrics

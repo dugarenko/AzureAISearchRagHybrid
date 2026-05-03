@@ -1,0 +1,72 @@
+Architektura mikroserwisów — ADR-001: Podział na serwisy domenowe
+
+Kategoria: architecture
+Typ: adr
+Tagi: microservices, api, decyzja-architektoniczna, ddd, domain-driven-design, event-bus
+
+== Nagłówek ADR ==
+
+Numer: ADR-001
+Tytuł: Podział systemu na serwisy domenowe oparte o DDD
+Data: 2024-03-15
+Status: Zaakceptowany
+Autorzy: Zespół Architektury SkayTek
+Recenzenci: CTO, Tech Lead Backend, Tech Lead Frontend
+
+== Kontekst ==
+
+Dotychczasowa aplikacja monolityczna osiągnęła punkt, w którym dalszy rozwój staje się utrudniony. Kilka obszarów problemowych:
+
+1. Czas buildu przekroczył 12 minut — każda zmiana wymaga pełnego buildowania całości.
+2. Różne moduły wymagają różnego skalowania (moduł raportów vs. moduł transakcyjny).
+3. Zmiany w jednym module często powodują regresje w innych z powodu silnych zależności.
+4. Kilka zespołów pracuje na tym samym kodzie, co powoduje konflikty i spowalnia dostarczanie.
+
+== Decyzja ==
+
+Podzielić system na autonomiczne serwisy domenowe oparte o zasady Domain-Driven Design (DDD). Każdy serwis posiada własną bazę danych, własne API i jest deployowany niezależnie.
+
+Wyróżnione domeny (bounded contexts):
+- IdentityService — zarządzanie użytkownikami, uwierzytelnianie, autoryzacja
+- DocumentService — upload, przetwarzanie i przechowywanie dokumentów
+- SearchService — indeksowanie w Azure AI Search i wyszukiwanie hybrydowe
+- ConversationService — historia rozmów, kontekst sesji
+- NotificationService — e-maile, powiadomienia push, Teams webhooks
+- AuditService — logi audytowe, historia operacji (write-only, append-only)
+
+Komunikacja między serwisami:
+- Synchroniczna (REST/gRPC): zapytania wymagające natychmiastowej odpowiedzi
+- Asynchroniczna (Azure Service Bus): zdarzenia domenowe, operacje długotrwałe
+
+== Uzasadnienie ==
+
+Niezależny deployment każdego serwisu eliminuje ryzyko regresji między domenami. Każdy zespół jest właścicielem swojego serwisu — zmniejsza to koordynację i przyspiesza dostarczanie. Różne serwisy mogą być skalowane niezależnie według potrzeb (np. SearchService skaluje się poziomo podczas dużego ruchu). Technologia może być dobrana do domeny — DocumentService może użyć Azure Blob Storage, SearchService opiera się na Azure AI Search.
+
+== Konsekwencje ==
+
+Pozytywne:
+- Niezależność zespołów i szybszy time-to-market
+- Lepsza skalowalność i resilience
+- Możliwość używania różnych technologii dla różnych serwisów
+
+Negatywne:
+- Wyższy koszt operacyjny (więcej instancji do zarządzania)
+- Wzrost złożoności infrastruktury (Service Mesh, distributed tracing)
+- Potrzeba implementacji wzorców: Saga, Outbox Pattern, Circuit Breaker
+- Trudniejsze debugowanie i tracing przez granice serwisów
+
+== Plan migracji ==
+
+Migracja przebiega stopniowo — Strangler Fig Pattern. W pierwszej kolejności wydzielamy serwisy o najniższych zależnościach (NotificationService, AuditService). Następnie serwisy z własnymi domenami danych (IdentityService, DocumentService). Monolit pozostaje działający przez cały czas migracji. Szacowany czas migracji: 18 miesięcy.
+
+== Narzędzia infrastruktury ==
+
+- Azure Kubernetes Service (AKS) — orchestracja kontenerów
+- Azure Service Bus — message broker dla zdarzeń asynchronicznych
+- Azure API Management — unified gateway, rate limiting, auth
+- Azure Application Insights — distributed tracing i monitoring
+- Dapr — runtime dla mikroserwisów (service discovery, pub/sub, state management)
+
+== Alternatywy rozważone ==
+
+Modularny monolit (Modular Monolith): tańszy operacyjnie, ale nie rozwiązuje problemu skalowalności per-moduł. Odrzucony. Serverless (Azure Functions): dobry dla serwisów bezstanowych, nieodpowiedni dla ConversationService z wymaganym niskim latency. Możliwy dla NotificationService w przyszłości.

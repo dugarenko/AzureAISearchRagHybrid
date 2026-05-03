@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <!-- Background glow -->
+  <circle cx="200" cy="150" r="130" fill="url(#glow2)" opacity="0.15"/>
+
+  <!-- Neural network connections -->
+  <g stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+    <!-- Layer 1 to 2 -->
+    <line x1="100" y1="80" x2="170" y2="100"/>
+    <line x1="100" y1="80" x2="170" y2="150"/>
+    <line x1="100" y1="80" x2="170" y2="200"/>
+    <line x1="100" y1="160" x2="170" y2="100"/>
+    <line x1="100" y1="160" x2="170" y2="150"/>
+    <line x1="100" y1="160" x2="170" y2="200"/>
+    <line x1="100" y1="240" x2="170" y2="100"/>
+    <line x1="100" y1="240" x2="170" y2="150"/>
+    <line x1="100" y1="240" x2="170" y2="200"/>
+    <!-- Layer 2 to 3 -->
+    <line x1="170" y1="100" x2="240" y2="120"/>
+    <line x1="170" y1="100" x2="240" y2="180"/>
+    <line x1="170" y1="150" x2="240" y2="120"/>
+    <line x1="170" y1="150" x2="240" y2="180"/>
+    <line x1="170" y1="200" x2="240" y2="120"/>
+    <line x1="170" y1="200" x2="240" y2="180"/>
+    <!-- Layer 3 to output -->
+    <line x1="240" y1="120" x2="310" y2="150"/>
+    <line x1="240" y1="180" x2="310" y2="150"/>
+  </g>
+
+  <!-- Active signal paths -->
+  <g stroke="rgba(96,165,250,0.5)" stroke-width="2.5">
+    <line x1="100" y1="160" x2="170" y2="150"/>
+    <line x1="170" y1="150" x2="240" y2="120"/>
+    <line x1="240" y1="120" x2="310" y2="150"/>
+  </g>
+
+  <!-- Layer 1 nodes (input) -->
+  <circle cx="100" cy="80" r="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+  <circle cx="100" cy="160" r="14" fill="rgba(96,165,250,0.3)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+  <circle cx="100" cy="240" r="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+  <!-- Layer 2 nodes (hidden) -->
+  <circle cx="170" cy="100" r="11" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+  <circle cx="170" cy="150" r="13" fill="rgba(96,165,250,0.35)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+  <circle cx="170" cy="200" r="11" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+  <!-- Layer 3 nodes -->
+  <circle cx="240" cy="120" r="13" fill="rgba(96,165,250,0.35)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+  <circle cx="240" cy="180" r="11" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+  <!-- Output node -->
+  <circle cx="310" cy="150" r="20" fill="rgba(96,165,250,0.25)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+  <circle cx="310" cy="150" r="10" fill="rgba(96,165,250,0.5)"/>
+
+  <!-- Brain outline hint -->
+  <path d="M180 50c30-15 60-12 80 5 18 15 22 40 15 60" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M140 60c-20 10-35 35-30 65" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Sparkle accents -->
+  <g fill="rgba(255,255,255,0.5)">
+    <path d="M320 110l2 6 2-6 6-2-6-2-2-6-2 6-6 2z" transform="scale(0.6) translate(400 110)"/>
+    <path d="M320 110l2 6 2-6 6-2-6-2-2-6-2 6-6 2z" transform="scale(0.5) translate(180 380)"/>
+  </g>
+
+  <!-- Floating data particles -->
+  <circle cx="130" cy="120" r="2.5" fill="rgba(255,255,255,0.25)"/>
+  <circle cx="205" cy="85" r="2" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="275" cy="200" r="3" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="145" cy="210" r="2" fill="rgba(255,255,255,0.15)"/>
+
+  <!-- Label -->
+  <rect x="138" y="282" width="124" height="26" rx="13" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  <text x="200" y="299" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="11" font-weight="600" font-family="sans-serif" letter-spacing="0.05em">AZURE OPENAI</text>
+
+  <defs>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

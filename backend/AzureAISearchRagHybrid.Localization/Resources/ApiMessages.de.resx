@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Api_ConversationCreated" xml:space="preserve">
+    <value>Unterhaltung wurde erstellt.</value>
+  </data>
+  <data name="Api_ConversationDeleted" xml:space="preserve">
+    <value>Unterhaltung wurde gelöscht.</value>
+  </data>
+  <data name="Api_MessageSent" xml:space="preserve">
+    <value>Nachricht wurde gesendet.</value>
+  </data>
+  <data name="Api_ImportJobStarted" xml:space="preserve">
+    <value>Importauftrag wurde gestartet.</value>
+  </data>
+  <data name="Api_ImportJobCancelled" xml:space="preserve">
+    <value>Importauftrag wurde abgebrochen.</value>
+  </data>
+  <data name="Api_SettingsSaved" xml:space="preserve">
+    <value>Einstellungen wurden gespeichert.</value>
+  </data>
+  <data name="Api_DataSourceCreated" xml:space="preserve">
+    <value>Datenquelle wurde erstellt.</value>
+  </data>
+  <data name="Api_DataSourceUpdated" xml:space="preserve">
+    <value>Datenquelle wurde aktualisiert.</value>
+  </data>
+  <data name="Api_DataSourceDeleted" xml:space="preserve">
+    <value>Datenquelle wurde gelöscht.</value>
+  </data>
+  <data name="Api_PromptTemplateCreated" xml:space="preserve">
+    <value>Prompt-Vorlage wurde erstellt.</value>
+  </data>
+  <data name="Api_PromptTemplateUpdated" xml:space="preserve">
+    <value>Prompt-Vorlage wurde aktualisiert.</value>
+  </data>
+  <data name="Api_RagSettingsUpdated" xml:space="preserve">
+    <value>RAG-Einstellungen wurden aktualisiert.</value>
+  </data>
+  <data name="Api_DiagnosticsOk" xml:space="preserve">
+    <value>Alle Dienste sind betriebsbereit.</value>
+  </data>
+  <data name="Api_DiagnosticsPartialFailure" xml:space="preserve">
+    <value>Einige Dienste sind nicht verfügbar.</value>
+  </data>
+  <data name="Api_RefreshNotImplemented" xml:space="preserve">
+    <value>Die Refresh-Token-Rotation ist noch nicht implementiert.</value>
+  </data>
+  <data name="Health_SearchStatusUnknown" xml:space="preserve">
+    <value>Der Status der Azure Search-Komponente konnte nicht ermittelt werden.</value>
+  </data>
+  <data name="Health_SearchHealthy" xml:space="preserve">
+    <value>Azure AI Search ist betriebsbereit.</value>
+  </data>
+  <data name="Health_SearchDegraded" xml:space="preserve">
+    <value>Azure AI Search ist beeinträchtigt.</value>
+  </data>
+  <data name="Health_SearchUnhealthy" xml:space="preserve">
+    <value>Azure AI Search ist nicht verfügbar.</value>
+  </data>
+  <data name="Health_SearchException" xml:space="preserve">
+    <value>Der Azure AI Search-Integritätscheck hat eine Ausnahme ausgelöst.</value>
+  </data>
+  <data name="Swagger_ApiDescription" xml:space="preserve">
+    <value>RAG Hybrid Search API auf Basis von Azure AI Search und Azure OpenAI.</value>
+  </data>
+  <data name="Swagger_JwtBearerDescription" xml:space="preserve">
+    <value>Geben Sie Ihr JWT Bearer-Token in das Feld unten ein.</value>
+  </data>
+
+  <!-- Diagnostics -->
+  <data name="Diagnostics_DatabaseConnected" xml:space="preserve">
+    <value>Datenbankverbindung erfolgreich.</value>
+  </data>
+  <data name="Diagnostics_DatabaseConnectFailed" xml:space="preserve">
+    <value>Verbindung zur Datenbank nicht möglich.</value>
+  </data>
+  <data name="Diagnostics_IndexAccessible" xml:space="preserve">
+    <value>Index '{0}' ist erreichbar.</value>
+  </data>
+  <data name="Diagnostics_EmbeddingResponsive" xml:space="preserve">
+    <value>Embedding-Dienst antwortet (Modell: {0}).</value>
+  </data>
+
+  <!-- Email -->
+  <data name="Email_ActivationSubject" xml:space="preserve">
+    <value>Kontoaktivierung — Azure AI Search RAG</value>
+  </data>
+</root>

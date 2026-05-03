@@ -1,0 +1,73 @@
+<div class="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">{{ i18n.t('chat.sidebar.title') }}</span>
+    <button
+      mat-icon-button
+      (click)="onCreateNew()"
+      [matTooltip]="i18n.t('chat.sidebar.newConversation')"
+      [attr.aria-label]="i18n.t('chat.sidebar.newConversation')">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-center">
+      <mat-spinner diameter="32" />
+    </div>
+  } @else {
+    <mat-nav-list class="conv-list">
+      @for (conv of conversations(); track conv.id) {
+        <mat-list-item
+          [activated]="selectedId() === conv.id"
+          (click)="onItemClick(conv.id)"
+          class="conv-item"
+          [class.editing]="editingId() === conv.id">
+          <mat-icon matListItemIcon class="conversation-icon">chat_bubble_outline</mat-icon>
+
+          @if (editingId() === conv.id) {
+            <span matListItemTitle>
+              <input
+                class="edit-input"
+                [value]="editingTitle()"
+                (input)="editingTitle.set($any($event.target).value)"
+                (keydown.enter)="onConfirmEdit(conv.id)"
+                (keydown.escape)="onCancelEdit($event)"
+                (blur)="onEditBlur(conv.id)" />
+            </span>
+          } @else {
+            <span matListItemTitle class="conv-title">{{ conv.title }}</span>
+          }
+          @if (editingId() !== conv.id) {
+            <span matListItemLine class="conv-date">{{ conv.createdAt | date:'dd.MM.yyyy' }}</span>
+          }
+          @if (editingId() !== conv.id) {
+            <span matListItemMeta class="item-actions">
+              <button
+                mat-icon-button
+                class="rename-btn"
+                (click)="onStartEdit(conv.id, conv.title, $event)"
+                [matTooltip]="i18n.t('chat.sidebar.renameConversation')"
+                [attr.aria-label]="i18n.t('chat.sidebar.renameConversation')">
+                <mat-icon class="action-icon">edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                class="delete-btn"
+                (click)="onDeleteConversation(conv.id, $event)"
+                [matTooltip]="i18n.t('chat.sidebar.deleteConversation')"
+                [attr.aria-label]="i18n.t('chat.sidebar.deleteConversation')">
+                <mat-icon class="delete-icon">delete_outline</mat-icon>
+              </button>
+            </span>
+          }
+        </mat-list-item>
+      } @empty {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">forum</mat-icon>
+          <p class="empty-label">{{ i18n.t('chat.sidebar.empty') }}</p>
+          <p class="hint">{{ i18n.t('chat.sidebar.emptyHint') }}</p>
+        </div>
+      }
+    </mat-nav-list>
+  }
+</div>

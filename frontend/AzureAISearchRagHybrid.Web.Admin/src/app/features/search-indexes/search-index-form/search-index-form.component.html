@@ -1,0 +1,69 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <a mat-icon-button routerLink="/search-indexes" [matTooltip]="i18n.t('common.backToList')">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <h1 class="page-title">
+      <mat-icon>manage_search</mat-icon>
+      {{ isEdit() ? i18n.t('searchIndexes.form.titleEdit') : i18n.t('searchIndexes.form.titleNew') }}
+    </h1>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-center"><mat-spinner diameter="56" /></div>
+  } @else {
+    <mat-card class="form-card">
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-body">
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ i18n.t('searchIndexes.form.name') }}</mat-label>
+            <input matInput formControlName="name" [placeholder]="i18n.t('searchIndexes.form.namePlaceholder')" />
+            <mat-hint>{{ i18n.t('searchIndexes.form.nameHint') }}</mat-hint>
+            @if (form.get('name')?.hasError('required')) {
+              <mat-error>{{ i18n.t('searchIndexes.form.errors.nameRequired') }}</mat-error>
+            }
+            @if (form.get('name')?.hasError('maxlength')) {
+              <mat-error>{{ i18n.t('searchIndexes.form.errors.nameMax') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ i18n.t('searchIndexes.form.sortOrder') }}</mat-label>
+            <input matInput type="number" formControlName="sortOrder" min="0" />
+          </mat-form-field>
+
+          <div class="toggle-row">
+            <mat-slide-toggle formControlName="isActive" color="primary">
+              {{ i18n.t('searchIndexes.form.active') }}
+            </mat-slide-toggle>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ i18n.t('searchIndexes.form.indexSchema') }}</mat-label>
+            <textarea matInput formControlName="indexSchema"
+                      rows="16"
+                      class="index-schema-textarea"
+                      [placeholder]="i18n.t('searchIndexes.form.indexSchemaPlaceholder')"></textarea>
+            <mat-hint>{{ i18n.t('searchIndexes.form.indexSchemaHint') }}</mat-hint>
+          </mat-form-field>
+
+          <div class="form-actions">
+            <a mat-stroked-button routerLink="/search-indexes">{{ i18n.t('common.cancel') }}</a>
+            <button mat-raised-button color="primary" type="submit" [disabled]="isSaving()">
+              @if (isSaving()) {
+                <mat-spinner diameter="20" />
+              } @else {
+                <mat-icon>save</mat-icon>
+              }
+              <span>{{ isEdit() ? i18n.t('common.saveChanges') : i18n.t('searchIndexes.form.create') }}</span>
+            </button>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+
+</div>

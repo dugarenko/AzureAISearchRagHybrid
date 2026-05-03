@@ -1,0 +1,71 @@
+<div class="page-container">
+
+  <div class="page-toolbar">
+    <a mat-icon-button routerLink="/ai-models" [matTooltip]="i18n.t('common.backToList')">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <h1 class="page-title">
+      <mat-icon>psychology</mat-icon>
+      {{ isEdit() ? i18n.t('aiModels.form.titleEdit') : i18n.t('aiModels.form.titleNew') }}
+    </h1>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-center"><mat-spinner diameter="56" /></div>
+  } @else {
+    <mat-card class="form-card">
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-body">
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ i18n.t('aiModels.form.name') }}</mat-label>
+            <input matInput formControlName="name" [placeholder]="i18n.t('aiModels.form.namePlaceholder')" />
+            @if (form.get('name')?.hasError('required')) {
+              <mat-error>{{ i18n.t('aiModels.form.errors.nameRequired') }}</mat-error>
+            }
+            @if (form.get('name')?.hasError('maxlength')) {
+              <mat-error>{{ i18n.t('aiModels.form.errors.nameMax') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ i18n.t('aiModels.form.type') }}</mat-label>
+            <mat-select formControlName="typeId">
+              @for (type of modelTypes(); track type.id) {
+                <mat-option [value]="type.id">{{ type.typeName }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('typeId')?.hasError('min')) {
+              <mat-error>{{ i18n.t('aiModels.form.errors.typeRequired') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ i18n.t('aiModels.form.sortOrder') }}</mat-label>
+            <input matInput type="number" formControlName="sortOrder" min="0" />
+          </mat-form-field>
+
+          <div class="toggle-row">
+            <mat-slide-toggle formControlName="isActive" color="primary">
+              {{ i18n.t('aiModels.form.active') }}
+            </mat-slide-toggle>
+          </div>
+
+          <div class="form-actions">
+            <a mat-stroked-button routerLink="/ai-models">{{ i18n.t('common.cancel') }}</a>
+            <button mat-raised-button color="primary" type="submit" [disabled]="isSaving()">
+              @if (isSaving()) {
+                <mat-spinner diameter="20" />
+              } @else {
+                <mat-icon>save</mat-icon>
+              }
+              <span>{{ isEdit() ? i18n.t('common.saveChanges') : i18n.t('aiModels.form.create') }}</span>
+            </button>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+
+</div>
